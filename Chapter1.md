@@ -1,6 +1,8 @@
-# Chapter 1
+# Chapter 1:  The Basics Using the SageCell Server.
 
-Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You enter commands, Sage will interpret your command and execute.  You do this via the SageCell Server at <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>.  Follow the link and experiment, hitting the "Evaluate" button after each command (or typing shift+Enter).
+Sage Math is an open source computer algebra system.  The Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  For persistent and collaborative work, you can use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this Chapter, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  Note the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a>.
+
+Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You enter commands, Sage will interpret your command and execute.  To get started, go to <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>, type in one or more Sage commends, and then hit the "Evaluate" button (or type shift+Enter).  To get started, try the following:
 
 ### Some Quick Examples to Get Familar
 1.  `2+3`  &emsp; //evaluate 2 + 3
@@ -20,5 +22,78 @@ Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You en
 5.  Many functions have optional arguments.  For example, try the following four different square-root commands:  `sqrt(4)`, `sqrt(4, all=True)`, `sqrt(-4)`, `sqrt(-4, all=True)`
 
 ## Basic Graphing
+
+You can draw simple 2-D graphs in Sage using the `plot` command.  By default, you ** must use x ** as the independent variable.  There are ways around this that will be discussed later, but for now we will stick with using *x* as the independent variable.
+
+## Graphing Examples Using `plot`
+
+1.  `plot(x^3 - 2*x)`  &emsp;  // note the `*`.  Implied multiplication not allowed.
+2.  `plot(x^3 - 2*x, -2, 2.5)`  &emsp; // set domain
+3.  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; // constrain the range
+4.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; // Graph with asymptotes.  Generally the default range will procuce a very bad viewing window.
+5.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )`  &emsp  // constrain the range for a better viewing window.  Note that the "asymptote" at *x* = 1 is merely the plot connecting two points across a discontinuity.  This is why the asymptote as *x* = -1 is not being drawn.  To detect and draw asymptotes, see next two examples.
+6.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  &emsp; // Detect discontinuities -- points won't be connected across continuity.
+7.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )`  &emsp; // Detect asymptotes and draw them in.  Note that Sage was not smart enough to detect the asymptote at *x*=-1.  We'll figure out how to add in that asymptote a bit later.
+
+## Multiple Plots On the Same Axes
+
+In the following examples, we'll plot multiple plots on the same axes.  We'll start by plotting a function along with the tangent line at *x* = 1.
+
+1.  `plot( 2*x,-2,2) + plot(x^2+1,-2,2)`  &emsp; //Important that the two plot commands are written on the same line.
+2.  `plot( 2*x,-2,2, gridlines='minor') + plot(x^2+1,-2,2) + point( (1,2), size = 30)` &emsp; // Add a dot at the point of tangency and add some gridlines.
+
+We can make the code more readable and easier to edit by assigning each individual plot to a variable and then using the `show' command to combine the plots.
+
+> ## Combining Plots using `show`
+>  `p1 = plot( 2*x,-2,2, gridlines='minor')`  
+>  `p2 = plot(x^2+1,-2,2)`   
+>  `p3 = point( (1,2), size = 30)`   
+>  `combinedPlot = p1 + p2 + p3`  
+>  `combinedPlot.show()`   
+
+
+## Matrices
+
+There are two common ways to enter a matrix in Sage.  In the following example, will assign the same 4x5 matrix to the variables *A* and *B* respectively and print the result.
+
+>**Method 1:**
+>>  1. `A = matrix(4, 5, [-1, 2, 1, -5, 6, 0, 0, -1, 1, -5, 1, 3, 3, -1, 0, -1, 5, -1, 0, -1] )`   &emsp; // Assign matrix to variable A
+>>  3. `print("Matrix A:)`
+>>  2. `print(A)`  &emsp;  // Display matrix A
+>
+>**Method 2:**
+>>  1. `B = matrix([ [-1, 2, 1, -5, 6], [0, 0, -1, 1, -5], [1, 3, 3, -1, 0], [-1, 5, -1, 0, -1] ] )`    &emsp; // Assign same matrix to variable B
+>> 2.  `print("Matrix B:")`
+>> 3.  `print(B)`
+
+<br>
+
+**Important:**  
+Note that in Sage, matrix rows and columns start numbering at zero.  So, for example, to obtain the element in matrix **B** at row 1, column 5, we would need to type `B[0][4]`.  Try adding the following code to the SageCell after printing out matrix B.  If you've already deleted the previous code, you'll need to redefine matrix **B** since the SageCell server doesn't "clears" its memory between evaluations.
+
+1.  `B[0][4]`  &emsp; // Output is 6
+2.  `B[0][4] + B[3][1]` &emsp; // Output is 11   (6 + 5)
+3.  `B[1][5]`  &emsp;  // Causes an error -- array index out of bounds
+
+Finally, the RREF form of a matrix can be obtained using the `rref()` method.  For example, to print the RREF of matrix *B*, you could execute the command
+> ### RREF form of a matrix
+>>`print( B.rref() )`  &emsp;  // display the RREF of matrix *B*
+
+ ## Defining Functions
+
+ In Sage, defining a function is done using the same notation that we use in mathematics.  For example, try the following:
+
+ > **Example 1:**
+ >> 1. `f(x)=x^3 - x`
+ >> 2.  `print("f(2) =", f(2))`
+
+ > **Example 2:**
+ >> 1. `g(x) = sqrt(1 - x^2)`
+ >> 2. `print("g(0.1) =", g(0.1) )`
+ >> 3. `print("g(1) =", g(1) )`
+ >> 4. `print("g(-0.5) =", g(-0.5) )`
+
+ <br>
+ Once a function is defined, it can be used as an argument to the `plot` function.  See the following examples.
 
 
