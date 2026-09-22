@@ -14,6 +14,21 @@ Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You en
 7.  `n(e)`   &emsp; `e` is a built-in constant
 8.  `n(2*pi, digits=3)`  &emsp;  
 
+### Numeric vs. Symbolic Computations
+
+Note that when doing computations, Sage will treat fractions symbolically, whereas decimal numbers (numbers with decimal point explicitly included) with be treated numerically.  To see what I'm talking about, try the following:
+
+> ### Numeric vs Symbolic Computations
+>> 1. `a = 2/5`
+>> 2.  `b = .4`
+>> 3.  `print(a + 7/9)`  &emsp; // prints: 53/45
+>> 4.  `print(b + 7/9)'  &emsp; // prints:  1.17777777777778
+>> 5.  `print(4*a + log(7) )` &emsp;  /prints:  log(7) + 8/5
+>> 5.  `print(4*a + log(e^5) )`  &emsp; // prints:  33/5
+>> 6.  `print(4.0*a + log(e^5))`  &emsp; // prints:  6.60000000000000
+
+
+
 ### Some Additional Built-In Functions
 
 1.  Some other useful built-in math functions:  `sin( )`, `cos( )`, `tan( )`, `cot( )`, `csc( )`, `sec( )`.  For each of these trigonometric functions, there is a built-in corresponding trig function (e.g. `arcsin()` or `asin()` ).
@@ -95,5 +110,14 @@ Finally, the RREF form of a matrix can be obtained using the `rref()` method.  F
 
  <br>
  Once a function is defined, it can be used as an argument to the `plot` function.  See the following examples.
+
+ > ### Plotting Function Examples
+ >> `f(x)=x^3 - x` &emsp; // Define f   
+ >>  `plot( f(x), -2, 2)`  &emsp;  // Plot y = f(x) on [-2,2]  
+ >>   `plot( f, -2, 2)`  &emsp;  //  this works too  
+ >>  `plot( f )`   &emsp;  // graph y = f(x) on default interval [-1, 1]
+
+
+
 
 
