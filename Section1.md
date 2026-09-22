@@ -1,4 +1,4 @@
-# Chapter 1:  The Basics Using the SageCell Server.
+# Section 1:  The Basics Using the SageCell Server.
 
 Sage Math is an open source computer algebra system.  The Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  For persistent and collaborative work, you can use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this Chapter, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  Note the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a>.
 
