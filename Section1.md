@@ -108,6 +108,12 @@ Finally, the RREF form of a matrix can be obtained using the `rref()` method.  F
  >> 3. `print("g(1) =", g(1) )`
  >> 4. `print("g(-0.5) =", g(-0.5) )`
 
+ > **Example 3:**
+ >> 1.  `f(x,y) = (2*x^2 + y)^2`
+ >> 2.  `print( "f(1, 2) =", f(1,2))`
+ >> 3.  `print( "f(-1, 2) =", f(-1,2))`
+ >> 4.  `print( "f(-1, -2) =", f(-1,-2))`
+
  <br>
  Once a function is defined, it can be used as an argument to the `plot` function.  See the following examples.
 
@@ -116,6 +122,66 @@ Finally, the RREF form of a matrix can be obtained using the `rref()` method.  F
  >>  `plot( f(x), -2, 2)`  &emsp;  // Plot y = f(x) on [-2,2]  
  >>   `plot( f, -2, 2)`  &emsp;  //  this works too  
  >>  `plot( f )`   &emsp;  // graph y = f(x) on default interval [-1, 1]
+
+ <br>
+ There are several functions that allow you to work with and manipulate polynomial functions.  Try the following.
+
+ >### Manipulating Polynomials
+ >>  `a(x) = 2*x^2 - 10*x + 12`  
+ >>   `b(x) = x^2 - 8*x + 15`  
+ >>  `g(x) = a(x)*b(x)`   
+ >>  `print( g(x) )`  
+ >>   `print( expand(g(x)) )  # expand is a function that takes arguments`  
+ >>  `print( g(x).expand() ) # expand is also a method that can be called by Expression objects`  
+>>  `print( factor( a(x) ) )`   
+>>  `print( factor( b(x) ) )`  
+>>  `print( gcd( (a(x), b(x) ) ) )  # greatest common divisor`  
+>>  `print( expand( g(x)*a(x)*b(x) ) )`  
+>>  `print( factor( g(x)*a(x)*b(x) ) )`  
+
+## Solving Equations Symbolically
+
+Use the `solve` command to solve an equation symbollically
+
+>  Default variable is *x* and default right-hand-side of equation is 0
+>> `solve( x^2 - 2*x - 7 )` # Output: [x == -2*sqrt(2) + 1, x == 2*sqrt(2) + 1]  
+
+> More explicitly, we could have written the following to get the same output:
+>> `solve( x^2 - 2*x - 7 == 0, x )` 
+
+<br>
+Note that typing the following won't work.
+
+>> `solve( sin(a) == 1, a)`
+
+The reason the above code doesn't work is because the variable *a* has not been declared.  In Sage, if you introduce a variable whose initial value is unknown, you need to declare it.  Sage assumes *x* is a variable (i.e. it's predeclared), so you do not need to declare it.  In the above code, since the value of *a* doesn't have a value initially assigned to it, it needs to be declared as a variable first.  To fix the code above, type:
+
+>> `var('a')`  
+>> `solve( sin(a) == 1, a)`
+
+As you might expect, the above solve command only finds the solution $\pi/2$.
+
+Now that we understand variables, let's get Sage to give us the quadratic formula:
+
+>> `var('a b c')`  
+>> `solve(a*x^2 + b*x + c == 0, x)`  
+
+## Solving Systems of Linear Equations
+
+You can solve a system of linear equations using the `solve` command.  The first argument should be a list of equations, and the subsequent arguments should be each equation in the list.
+
+> ### Example 1:  
+>> `var('a b')`    
+>> `solve([a+b == 6, a-b == 4], a, b)`  \#  Output:  a == 5, b == 1
+
+>### Example 2:
+>> `var('x y z')  # Note, no harm in redeclaring x`    
+>> `solve( [x + y + z == 13, x - y - z == -3, 2*x - y + 4*z == -8], x, y, z)`
+
+>### Example 3 (Infinitely Many Solutions):
+>> `var('x y z')`   
+>> `solve( [x + y + z == 13, x - y - z == -3, 3*x + y +z == 23], x, y, z)`    
+ 
 
 
 
