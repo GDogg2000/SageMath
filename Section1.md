@@ -1,12 +1,14 @@
 # Section 1:  The Basics Using the SageCell Server.
 
-Sage Math is an open source computer algebra system.  The Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  For persistent and collaborative work, you can use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this Chapter, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  Note the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a>.
+Sage Math is an open source computer algebra system.  There are 3 primary ways to interact with Sage:  (1) the Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user goes to the Sage Cell server, enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  (2)  Another option is to download and install Sage and associated tools (once again, for free) onto your own computer.  Running from your own computer allows you to save your work.  (3)  Finally, a 3rd option is to use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this section, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  Note the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a> along with the [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/about.html).
 
-Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You enter commands, Sage will interpret your command and execute.  To get started, go to <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>, type in one or more Sage commends, and then hit the "Evaluate" button (or type shift+Enter).  To get started, try the following:
+## SageMathCell
 
-### Some Quick Examples to Get Familar
-1.  `2+3`  &emsp; //evaluate 2 + 3
-2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; //$10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.  Also, note the underscore instead of a comma.  The underscore may be ommitted, but can be added for readability.  Using a comma as a place seperator in a number will cause a syntax error.
+SageMathCell is a web interface to SageMath and allows you to use SageMath as a simple calculator (similar to Wolfram Alpha).  You enter one or more Sage commands into the web interface and SageMath will interpret your commands and execute.  To get started, go to <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>, type in one or more Sage commends, and then hit the "Evaluate" button (or type shift+Enter).  To get started, try the following:
+
+### Some Quick Getting Started Examples
+1.  `2+3`  &emsp; // evaluate 2 + 3
+2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; // $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.  Also, note the underscore instead of a comma.  The underscore may be ommitted, but can be added for readability.  Using a comma as a place seperator in a number will cause a syntax error.
 3.  `sqrt(144)`
 4.  `sqrt(8)`
 5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; The N/n function will convert what is inside the parenthesis to a real number (if possible).
@@ -16,16 +18,17 @@ Sage Math can be used as a simple calculator (similar to Wolfram Alpha).  You en
 
 ### Numeric vs. Symbolic Computations
 
-Note that when doing computations, Sage will treat fractions symbolically, whereas decimal numbers (numbers with decimal point explicitly included) with be treated numerically.  To see what I'm talking about, try the following:
+Note that when doing computations, Sage will treat fractions symbolically, whereas decimal numbers (numbers with decimal point explicitly included) with be treated numerically.  To see what I'm talking about, try executing the code below.  Note that in the `print` commands, the argument is evaluated and the result is what is printed.  Note that what is printed is either symbolic or numeric based upon the format of the input.
 
 > ### Numeric vs Symbolic Computations
->> 1. `a = 2/5`
->> 2.  `b = .4`
->> 3.  `print(a + 7/9)`  &emsp; // prints: 53/45
->> 4.  `print(b + 7/9)'  &emsp; // prints:  1.17777777777778
->> 5.  `print(4*a + log(7) )` &emsp;  /prints:  log(7) + 8/5
->> 5.  `print(4*a + log(e^5) )`  &emsp; // prints:  33/5
->> 6.  `print(4.0*a + log(e^5))`  &emsp; // prints:  6.60000000000000
+>> `a = 2/5`  
+>> `b = .4`  
+>> `print(a + 7/9) # prints: 53/45`     
+>> `print(b + 7/9) # prints: 1.17777777777778`   
+>> `print( 4*a + log(7) ) # prints: log(7) + 8/5`   
+>> `print( 4*a + log(7.0) ) # prints: 3.54591014905531`  
+>> `print( 4*a + log(e^5) ) # prints: 33/5`   
+>> `print( 4.0*a + log(e^5) ) # prints: 6.60000000000000`       
 
 
 
@@ -180,7 +183,36 @@ You can solve a system of linear equations using the `solve` command.  The first
 
 >### Example 3 (Infinitely Many Solutions):
 >> `var('x y z')`   
->> `solve( [x + y + z == 13, x - y - z == -3, 3*x + y +z == 23], x, y, z)`    
+>> `solve( [x + y + z == 13, x - y - z == -3, 3*x + y +z == 23], x, y, z)`  
+
+## Techniques for Solving Non-Linear Systems
+
+First consider the equation $x^6 - 21x^5 + 175x^4-735x^3+164x^2-1764x+720 = 0$.  In Sage, we can solve by typing: 
+>`solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )` 
+
+and the resulting out is:  
+>[x == 5, x == 6, x == 4, x == 2, x == 3, x == 1]
+
+We can assign the results of the solve command to a variable in the following way:
+
+> `answer = solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )`
+
+The variable *answer* is a list that stores solution equation as a list element.  We can thus get the number of solutions using the *len()* function, we can get a particular solution equation by accessing the list via its index, and we can access the solution value by ... .  Here's an example that shows you how this works:
+
+> ### Example:  Working With Solution Sets
+>> 1.  `answer = solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )`
+>> 2. `print( answer )`
+>> 3. `len(answer)  # evaluates to 6 since there are six solutions`
+>> 4. `answer[0]  # evaluates to 'x == 5', the first solution equation in the list`
+>> 5. `answer[0].rhs() # evaluates to 5, the right-hand side of the solution equation at index 0` 
+
+<br>
+A few things worth mentioning about the code above: 
+
+1. Sage is built on top of Python, and so much of the code above is standard Python code.  For example, the `solve` command returns a list.  The `len()` function is the standard way to get the length of a list in Python.  Furthermore, `answer[0]` is the standard way to get the 1st element in a Python list.  If you don't know how to do something in Sage, often googling how to do that thing in Python can be helpful.
+2.  In the code above, lines 3 - 5 are evaluations.  In SageMathCell, only the last line evaluated is output, thus you won't see the output generated by lines 3 & 4.  If you'd like to see that output, you can enclose that line of code as the argument to the `print` function.   For example, if you want to output the evaluation of line #3, you would change that line of code to `print( len(answer) )`.  As you may have guessed, `print(...)` is a Python function.
+
+
  
 
 
