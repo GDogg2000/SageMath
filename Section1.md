@@ -1,6 +1,6 @@
 # Section 1:  The Basics Using the SageCell Server
 
-Sage Math is an open source computer algebra system.  There are 3 primary ways to interact with Sage:  (1) the Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user goes to the Sage Cell server, enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  (2)  Another option is to download and install Sage and associated tools (once again, for free) onto your own computer.  Running from your own computer allows you to save your work.  (3)  Finally, a 3rd option is to use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this section, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  Note the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a> along with the [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/about.html).
+Sage Math is an open source computer algebra system.  There are 3 primary ways to interact with Sage:  **(1)** the Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user goes to the Sage Cell server, enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  **(2)**  Another option is to download and install Sage and associated tools (once again, for free) onto your own computer.  Running from your own computer allows you to save your work.  You can work from the command-line (similar to SageCellServer) or you can work via tools like Jupyter Notebook.  **(3)**  Finally, a 3rd option is to use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this section, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  The [SageMath Help Page](https://www.sagemath.org/help.html) contains a lot of ueful information, including instructions on how to install SageMath on your personal machine and also how to get started in CoCalc.  Also note that the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a> along with the [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/about.html).
 
 ## SageMathCell
 
@@ -251,6 +251,43 @@ For fun, you can see what the equations for a generic cubic and quartic polynomi
 I've heard there is no known formula for a generic 5th degree polynomial equation.  Let's see what Sage does when asked to try:
 
 >> `solve(a5*x^5 + a4*x^4 + a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)`
+
+
+## Using Sage to Numerically Solve Equations ##
+
+As we see above, SageMath might difficulty solving certain equations symbollically.  For example, if we try to solve the equation $x^5+x^4+x^3-x^2+x-1 = 0$ by typing `solve(x^5+x^4+x^3-x^2+x-1 == 0, x)`, we see that SageMath is unable to solve (it simply outputs the given equation).  If define the function $f(x)= x^5+x^4+x^3-x^2+x-1$ and graph, we see that there is clearly a root between 0 and 1.  SageMath has a function `find_root` that will numerically find a root of a function between two given boundary values.  The form of the command is `find_root( expression, left-bound, right-bound )`.  So, to find the root described above, we could do the following:
+
+>>  `f(x)= x^5+x^4+x^3-x^2+x-1`   
+>>  `find_root( f(x), 0, 1)`
+
+The output of running the above code should be Share
+`0.7104342557869125`.
+
+Interestingly, the find_root function can take either an expression (as above) or an equation as the first argument.  For example, the equation $4x = 5$ has a single root at 1.25.  Using 1 as the left-bound and 3 as the righ-bound, you could solve this equation in using the `find_root` command in two different ways:
+
+> ### Method 1:
+>>  `find_root(4*x - 5, 1, 3 )`   
+> ### Method 2:  
+>>  `find_root( 4*x == 5, 1, 3)`
+
+## Getting Help from Within Sage
+
+There are many help features that can be used from within SageMath.  Here are some of them.
+
+### Tab Completion   
+If you can't quite remember the name of a command, **tab completion** may be helpful.  For example, suppose you can't remember if the root find command is `find_root`, `findroot`, `find_roots`, `rootFind`, or something else.  You can type `find` and then the TAB key.  At that point, a list of choices will pop-up which will hopefully allow you to recognize the correct option.  Note that tab-completion won't work in SageMathCell, but will work in other implementations (e.g. commond-line or within Jupyter Notebook).
+
+### ??
+Once again, when running from the command line or from within a platform like Jupyter Notebook, if you type `N??`, sage will open and display the source-code (usually written in Python) for the `N()`.  Looking at the source code allows one to possibly see how Sage accomplishes a particular mathematical task.
+
+###  List of Useful References
+
+The following is a list of useful online documentation, tutorials, and references:
+
+1.  [Sage Help And Support Page](https://www.sagemath.org/help.html):  Includes a useful "Tour of Sage" along with several tutorials based upon various themes.
+2.  [Sage Installation Guide](https://doc.sagemath.org/html/en/installation/index.html):  Includes installation guides for various operating systems along with information on how to run Sage in the cloud.
+3.  [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/index.html)
+
 
 
  
