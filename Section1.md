@@ -333,8 +333,76 @@ Note that when you execute example 1, the output is `2*x^2 + 3*x`. Sage **does n
 > ### Example 2 (The Definite Integral):
 >> `integral( 2*x, x, 0, 3) # integrate from 0 to 3`
 
+### Numeric Integration
+
+To perform a numeric integration, use the command `numerical_integral( f(x), lower, upper)`.  Sage will output a pair of numbers -- the first is an approximate value for the definite integral and the second number is an error bound.
+
+> ### Example 3 (Numeric Integration):
+>> `f(x)=8*e^(-x/5)*x^7`
+>> `exactSoln = integral(f(x),x, 1, 10)`
+>> `exactHighPrecision = N(exactSoln, digits = 35)`  
+>> `numericSoln = numerical_integral(f(x), 1, 10)`  
+>> 
+>> `print( "f(x) = e^(-x^3)*sin(x^2)")`   
+>> `print( "Integral of f(x) from 1 to 3 exact:", exactSoln )`   
+>> `print( "Integral of f(x) from 1 to 3 numeric:", numericSoln )`   
+>> `print( "Error Bound: ", N( numericSoln[1] ) )`
+>> `print( "Actual Error: ", N(abs( exactHighPrecision - numericSoln[0] )) )`   
 
 
+## Miscelaneous Integration Facts
+
+### Partial Fractions
+
+Note that to integrate a function like $f(x) = \frac{x^3-x}{x^2+5*x+6}$  by hand, one would use the method of partial fractions.  While Sage will have no problems integrating this function using the `integral` command, it's worth noting that you can get the partial fraction expansion of $f$ by typing `f.partialfraction()`.
+
+### Improper Integrals
+
+Note that the function $f(x)=\frac{1}{x^2}$ is not continuous at $x=0$ and that the following integral diverges: $\int_{-1}^{1} \frac{1}{x^2} \,dx$.  Sage will often recognize this fact if you in fact try to integrate.  To see what happens, try the following:
+
+> ### Example:  A Divergent Integral
+>> `integral(1/x^2,x,-1,1)` 
+
+Depending upon your environment, different things may happen.  For example, in SageMathCell this causes a runtime exception.  If you're running Sage from the command-line, the message `ValueError: Integral is divergetnt.` isthe output of the command.  Regardless of the environment, Sage recognizes that this integral should not be evaluated.  Be aware that `numerical_integral` may not recognize the integral as divergent.  For example, when computing the given integral using `numerical_integral` instead of `integral`, the following was output: `(23211.919887763896, nan)`.  While the error bound gives an indication that this is a dangerous integral, there is nothing as dramatic as the ValueError message or runtime error that occurs with `integral`.
+
+### Limits at Infinity
+
+To compute a limit at infinity, use "oo" (two lower-case o's) or "-oo" for infinity and -infinity.
+
+> ### Example 1 (Limits at Infinity):
+>> `print( "integral( 1/x^3,x,1,oo) = ", integral( 1/x^3,x,1,oo)  )`  
+>> `print("")`   
+>> `print( "integral( e^(-x^2),x, -oo,oo) = ", integral( e^(-x^2),x, -oo,oo)  )`   
+
+### Definite Integrals with Variable Limits of Integration
+
+Consider the following integral:  $\int_{1}^{x} t^2\ dt$ .  This integral is simple enough to compute in Sage as follows:
+
+> `var('t')`  
+>  `integrate(t^2,t,1,x)`
+
+In this case, the correct result `1/3*x^3 - 1/3` is output.  Note, however, that the following causes a problem:
+
+> ### Example -- This Doesn't Work
+>> `var('t')`   
+>>  `integral(1/t^2,t,1,x)`
+
+Here, we are trying to compute $\int_{1}^{x} \frac{1}{t^2}\ dt$.  If you look at the error message output (look at the end -- that's usually where the useful information is), you'll see the message: 
+
+>>"ValueError: Computation failed since Maxima requested additional constraints; using the 'assume' command before evaluation *may* help (example of legal syntax is 'assume(x-1>0)', see 'assume?' for more details)
+>> Is x-1 positive, negative or zero?"
+
+The error message clues us in on the fact that the given definite integral is improper for certain values of *x*, in this case for $x \leq 0$.  This happens because as x -> 0, the integrand blows up.  However, if we assume the upper-bound is to the right of the lower-bound (i.e. x > 1), this clearly won't happen.  We can get Sage to compute this integral by explicitly stating that we are assuming that $x > 1$ using the `assume` command.
+
+### Example -- Fixed
+>> `var('t')`  
+>> `assume( x>1 )`   
+>> `integral(1/t^2,t,1,x)`  
+
+
+### Summary
+
+In this section we learned about the SageMath, how to do basic computations, draw simple graphs, and got a general understanding of the language philosophy and structure.  In subsequent sections, we will learn how to use CoCalc, which will allow us to create Sage worksheets that can be saved, edited, and shared.  Additionally, we will take a deeper dive into graphing and other aspects of Sage.  Down below is a list of useful references I have found through my work.  Several of the examples and information from these sources have been incorporated into this document.
 
 
 ###  List of Useful References
