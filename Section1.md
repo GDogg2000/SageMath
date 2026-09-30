@@ -318,6 +318,23 @@ To take the derivative of a function, use the `diff` command.  Try each of the f
 >> `print( "f'''(x) =", diff( f(x), x, 3) )`
 >> `print( "f^(4)(x) =", diff( f(x), x, 4) )` 
 
+## Integrals
+
+There are three types of integrals that can be done in Sage:  a numerical approximate integral, an exact definite integral, and an indefinite integral.  The following examples demonstrate how to perform each type of integral.
+
+> Example 1 (Indefinite Integral):
+>> `integral(4*x+3,x)`
+
+Note that when you execute example 1, the output is `2*x^2 + 3*x`. Sage **does not** output the "+ C".  It is up to the user to realize that the output is in fact a family of functions, and where relevant, choose the appropriate value of C.  Note also that because Sage treats the output as a single function and not a family of functions, it is possible to do the following:
+
+>>  `f(x) = integral(4*x+3,x)`
+>>  `f(4) # the output is 44`  
+
+> ### Example 2 (The Definite Integral):
+>> `integral( 2*x, x, 0, 3) # integrate from 0 to 3`
+
+
+
 
 
 ###  List of Useful References
