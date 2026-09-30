@@ -280,6 +280,46 @@ If you can't quite remember the name of a command, **tab completion** may be hel
 ### ??
 Once again, when running from the command line or from within a platform like Jupyter Notebook, if you type `N??`, sage will open and display the source-code (usually written in Python) for the `N()`.  Looking at the source code allows one to possibly see how Sage accomplishes a particular mathematical task.
 
+###  Derivatives and Integrals  
+
+Sage can be used to take derivatives and compute integrals.
+
+To take the derivative of a function, use the `diff` command.  Try each of the following in SageCell.
+
+> ### Example 1:
+>> `diff(x^3-5*x+3,x)`
+
+> ### Example 2:
+>>  `var('t')`    
+     `diff( ( sin(2*t) )^2, t)`
+
+> ### Example 3:
+>>  `var('t')`     
+>>   `g(t) = e^(-2*t)`   
+>>   `print( "g'(t) = ", diff(g(t), t) )`  
+>>   `print( "dg/dx = ", diff(g(t),x) )`
+
+> ### Example 4:
+>> `f(x) = (x-3)*(x-1)*(x+2)`  
+>> `fPrime(x) = diff(f(x), x)`  
+>> `xMin = -3`  
+>> `xMax = 4`   
+>> `yMin = -12`   
+>> `yMax = 15`   
+>> `fPlot = plot( f(x),xMin, xMax, ymin = yMin, ymax = yMax, color='black', thickness = 1.5)`   
+>> `fPrimePlot = plot(fPrime(x), xMin, xMax, color = 'red', thickness = 2)`   
+>> `combinedPlot = fPlot + fPrimePlot`   
+>> `combinedPlot.show()`   
+
+> ### Example 5 (Higher Order Derivatives):
+>> `f(x) = x^3 - 5*x^2`
+>> `print( "f'(x) =", diff( f(x), x) )`
+>> `print( "f''(x) =", diff( f(x), x, 2) )` 
+>> `print( "f'''(x) =", diff( f(x), x, 3) )`
+>> `print( "f^(4)(x) =", diff( f(x), x, 4) )` 
+
+
+
 ###  List of Useful References
 
 The following is a list of useful online documentation, tutorials, and references:
