@@ -1,19 +1,19 @@
 # Section 1:  The Basics Using the SageCell Server
 
-Sage Math is an open source computer algebra system.  There are 3 primary ways to interact with Sage:  **(1)** the Sage Cell server can be used (for free), and is similar to Wolfram Alpha.  The user goes to the Sage Cell server, enters one or more commands, executes those commands, and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  **(2)**  Another option is to download and install Sage and associated tools (once again, for free) onto your own computer.  Running from your own computer allows you to save your work.  You can work from the command-line (similar to SageCellServer) or you can work via tools like Jupyter Notebook.  **(3)**  Finally, a 3rd option is to use CoCalc (available in both free and paid versions).  CoCalc allows the user to create and save Sage Math worksheets.  Additionally, these worksheets can shared and worked on collaboratively (similar to GoogleDocs or github) with other CoCalc users. In this section, we will use the SageCell server to learn and experiment with the basic functionality and syntax of Sage Math.  Later, we will learn how to get started in CoCalc and take a deeper dive into Sage Math capabilities.  The [SageMath Help Page](https://www.sagemath.org/help.html) contains a lot of ueful information, including instructions on how to install SageMath on your personal machine and also how to get started in CoCalc.  Also note that the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a> along with the [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/about.html).
+SageMath is an open source computer algebra system.  There are 3 ways to interact with Sage that I will discuss throughout this document:  **(1)** the SageCell server can be used (for free), and is similar to Wolfram Alpha.  The user goes to the SageCell server webpage, enters one or more commands on that page, executes those commands (via SageMath that lives on a server somewhere), and then the output is displayed on the screen.  Outputted graphs, etc. can be copied and pasted into documents, etc.  The biggest benefit of the SageCell server is it's simplicity.  There is no software to install, no additional tools to connect, no configuration issues, etc.  The downside is that is that your input is not persistent.  You essentially have a single execution group and no way to save (other than copy and paste into another file) your work.  **(2)**  Another option is to download and install Sage and associated tools (once again, for free) onto your own computer.  Running from your own computer allows you to save your work.  You can work from the command-line (similar to SageCellServer) or you can work via tools like Jupyter Notebook.  The benefit is being able to work with tools like Jupyter Notebook that allow you to save and share your work.  The downside is that installing SageMath and the associated tools can be a little intimidating at first.  **(3)**  Finally, a 3rd option is to use CoCalc (available in both free and paid versions).  CoCalc gives the user a worksspace in the cloud with access to tools like Jupyter notebook and access to servers that run SageMath.  In other words, with a CoCalc account, the user doesn't need to install any tools on their own machine, but instead works on these tools in the cloud. Additionally, these workspaces can shared (similar to GoogleDocs or github) allowing easy collaboration. In this section, we will use the SageCell server to learn and experiment with the basic functionality and syntax of SageMath.  Later, we will learn how to get started in CoCalc and take a deeper dive into SageMath capabilities.  The [SageMath Help Page](https://www.sagemath.org/help.html) contains a lot of ueful information, including instructions on how to install SageMath on your personal machine and also how to get started in CoCalc.  Also note that the most of information in these pages was learned from Gregory Bard's excellent text *Sage for Undergraduates* <a href="http://www.sageforundergraduates.org/"> http://www.sageforundergraduates.org/ </a> along with the [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/about.html).
 
 ## SageMathCell
 
 SageMathCell is a web interface to SageMath and allows you to use SageMath as a simple calculator (similar to Wolfram Alpha).  You enter one or more Sage commands into the web interface and SageMath will interpret your commands and execute.  To get started, go to <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>, type in one or more Sage commends, and then hit the "Evaluate" button (or type shift+Enter).  To get started, try the following:
 
 ### Some Quick Getting Started Examples
-1.  `2+3`  &emsp; // evaluate 2 + 3
-2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; // $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.  Also, note the underscore instead of a comma.  The underscore may be ommitted, but can be added for readability.  Using a comma as a place seperator in a number will cause a syntax error.
+1.  `2+3`  &emsp; <span style="color:green">// evaluate 2 + 3
+2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; <span style="color:green">// $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.  Also, note the underscore instead of a comma.  The underscore may be ommitted, but can be added for readability.  Using a comma as a place seperator in a number will cause a syntax error.
 3.  `sqrt(144)`
 4.  `sqrt(8)`
-5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; The N/n function will convert what is inside the parenthesis to a real number (if possible).
-6.  `sqrt(3.4)` &emsp; Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).
-7.  `n(e)`   &emsp; `e` is a built-in constant
+5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; <span style="color:green">// The N/n function will convert what is inside the parenthesis to a real number (if possible).
+6.  `sqrt(3.4)` &emsp; <span style="color:green">// Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).
+7.  `n(e)`   &emsp; <span style="color:green">// `e` is a built-in constant
 8.  `n(2*pi, digits=3)`  &emsp;  
 
 ### Numeric vs. Symbolic Computations
@@ -47,11 +47,11 @@ You can draw simple 2-D graphs in Sage using the `plot` command.  By default, yo
 
 1.  `plot(x^3 - 2*x)`  &emsp;  // note the `*`.  Implied multiplication not allowed.
 2.  `plot(x^3 - 2*x, -2, 2.5)`  &emsp; // set domain
-3.  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; // constrain the range
-4.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; // Graph with asymptotes.  Generally the default range will procuce a very bad viewing window.
+3.  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; <span style="color:green"># constrain the range
+4.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; <span style="color:green"># Graph with asymptotes.  Generally the default range will procuce a very bad viewing window.
 5.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )`  &emsp  // constrain the range for a better viewing window.  Note that the "asymptote" at *x* = 1 is merely the plot connecting two points across a discontinuity.  This is why the asymptote as *x* = -1 is not being drawn.  To detect and draw asymptotes, see next two examples.
-6.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  &emsp; // Detect discontinuities -- points won't be connected across continuity.
-7.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )`  &emsp; // Detect asymptotes and draw them in.  Note that Sage was not smart enough to detect the asymptote at *x*=-1.  We'll figure out how to add in that asymptote a bit later.
+6.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  &emsp; <span style="color:green"># Detect discontinuities -- points won't be connected across continuity.
+7.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )`  &emsp; <span style="color:green"># Detect asymptotes and draw them in.  Note that Sage was not smart enough to detect the asymptote at *x*=-1.  We'll figure out how to add in that asymptote a bit later.
 
 ## Multiple Plots On the Same Axes
 
@@ -207,7 +207,8 @@ The variable *answer* is a list that stores solution equation as a list element.
 >> 5. `answer[0].rhs() # evaluates to 5, the right-hand side of the solution equation at index 0` 
 
 <br>
-A few things worth mentioning about the code above: 
+
+**A few things worth mentioning about the code above:**     
 
 1. Sage is built on top of Python, and much of the code above is standard Python code.  For example, the `solve` command returns a list.  The `len()` function is the standard way to get the length of a list in Python.  Furthermore, `answer[0]` is the standard way to get the 1st element in a Python list.  If you don't know how to do something in Sage, often googling how to do that thing in Python can be helpful.
 2.  In the code above, lines 3 - 5 are evaluations.  In SageMathCell, only the last line evaluated is output, thus you won't see the output generated by lines 3 & 4.  If you'd like to see that output, you can enclose that line of code as the argument to the `print` function.   For example, if you want to output the evaluation of line #3, you would change that line of code to `print( len(answer) )`.  As you may have guessed, `print(...)` is a Python function.
