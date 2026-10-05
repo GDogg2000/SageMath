@@ -57,10 +57,43 @@ The way your axes look and are labelled are controlled primarily via the `gridli
 For more control, another option for gridlines is `gridlines = [x_list, y_list]`.  Using the python function function `range(...)` to generate lists is especially useful.  Here are some examples without images that you can experiment with on your own:
 
 > ### Example 1:
-> Draw x-gridlines from 0 to 7.  
-> Draw y-gridlines at -1, -.5, .5, 1. 
+> * Draw x-gridlines from 0 to 7.  
+> * Draw y-gridlines at -1, -.5, .5, 1. 
 >> 
 >> `plot( sin(x), -2*pi, 2*pi, gridlines = [range(7), [-1,-.5,.5,1]])`
+
+> ### Example 2:
+> * Draw x-gridlines from -6 to 6 with step-size = 2.  
+> * Draw y-gridlines at -1, -.5, .5, 1. 
+>> 
+>> `plot( sin(x), -2*pi, 2*pi, gridlines = [range(-6, 6, 2), [-1,-.5,.5,1]])`
+
+A couple of things to note about the `range` function:
+1.  It technically returns an object of type *range* which in some situations will automatically be converted to a list (as happens in this case).
+2.  The function is overloaded with either 1, 2, or 3 parameters.  In **all** cases, the three parameters must be integers.  Thus, a decimal value step-size in not possible.
+
+In order to use a decimal value for start, stop, or step-size, one must use the `arange` function that is part of the NumpPy package.  `arange` works just like range with 3 notable exceptions.
+1.  To use the NumPy package, you must first import the package by executing the command `import numpy`.
+2.  `arange` can take decimal parameters in addition to integer parameters.
+3.  `arange` returns an object of type `ndarray` that is **not** automatically cast as a list.  So, if you want to use this command to generate a list, you must explicitly cast the return value using the `list(...)` function.  The following example demonstrates how to use:
+
+> ### Example 3 (Gridlines at Decimal Values):
+> * Draw x-gridlines from -6 to 6 with step-size = 2.  
+> * Draw y-gridlines from -1 to 1 with step-size = 0.25.
+>> `import numpy`
+>> `plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])`
+
+> Example 4 (Gridlines at Decimal Values):
+> * Draw x-gridlines from $-2\pi$ to $2\pi$ with step-size = $\pi/6$.  
+> * Draw y-gridlines from -1 to 1 with step-size = 0.25.
+>>  `# assume numpy is already imported`  
+>>   `plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])`
+
+## Tickmark Labeling
+
+If you notice in the previous examples, the tickmark labeling did not coincide with the placement of the gridlines.  You can control wich tickmarks are labeled via the `ticks` option.
+
+
 
 
 
