@@ -143,8 +143,18 @@ There are 5 different linstyle options in SageMath that can be accessed by eithe
 
 The linestyle option can be used in the `plot` function along with other functions like `line` and `circle`.  To see what these various linestyles look like, try the following:
 
-> ## Example:  Using Option `linestyle`
->>  
+> ### Example:  Using Option `linestyle`
+>>  `p1 = plot(x^2, -2,2, gridlines = "major", color="red")`  
+>> `p2 = plot(x^3, -2,2, color = "blue", linestyle="-")`  
+>> `p3 = plot(x^4, -2,2, color = "green", linestyle="-.")`  
+>> `p4 = plot(x^5, -2,2, color = "purple", linestyle=":")`  
+>> `p5 = plot(x^6, -2,2, color = "orange", linestyle="--")`  
+>> `finalPlot = p1+p2+p3+p4+p5`  
+>> `finalPlot.show(xmin=0, xmax = 1.2, ymin=-.2, ymax=3, title="Using `linestyle`")`  
+
+<p align="center">
+  <img src="./Images/section3_lineStylePlot.png" alt="plot of a definite integral" width="400">
+</p>
 
 
 
