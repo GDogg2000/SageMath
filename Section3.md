@@ -91,7 +91,45 @@ In order to use a decimal value for start, stop, or step-size, one must use the 
 
 ## Tickmark Labeling
 
-If you notice in the previous examples, the tickmark labeling did not coincide with the placement of the gridlines.  You can control wich tickmarks are labeled via the `ticks` option.
+If you notice in the previous examples, the tickmark labeling did not coincide with the placement of the gridlines.  You can control wich tickmarks are labeled via the `ticks` option.  The `ticks` option accepts a list with two elements: `ticks = [x_list, y_list]`.  For the lists, the following 3 options are allowed:
+* **none:** let SageMath decide
+* **single number:** place tickmarks at regular intervals
+* **list:** place tickmarks at specified values 
+
+> ### Example 4 (Gridlines at Decimal Values):
+> * Draw x-tickmarks from $-2\pi$ to $2\pi$ with step-size = $\pi/6$.  
+> * Draw y-tickmarks from -1 to 1 with step-size = 0.25.
+> * Draw gridlines at tickmarks.
+>>  `# assume numpy is already imported`  
+>>   `plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])`
+
+## Adding Arrows and Text to Label Graph Features
+
+The `text` command can be used to add text to a plot and the `arrow` command can be used to draw an arrow in a plot.  In the following example, we draw a curve, mark a point, and draw an arrow pointing to the point with a some text to describe the point.
+
+> ### Example:  Annotating a Graph
+>> `tangentLine = plot( 2*x, -2,2, gridlines = 'minor')`   
+>> `curve = plot(x^2 + 1, -2, 2)
+>> `bigDot = point( (1, 2), size = 60)`  
+>> `theArrow = arrow( (.2, 2.8), (.9, 2.1) )`  
+>> `theLabel = text( '$f(x)=x^2 + 1$ and tangen line at $(1,2)$.', (.5, -2.75), fontsize = 15)`  
+>> `combinedImage = tangentLine + curve + bigDot + theArrow + theLabel`  
+>> `combinedImage.show()`  
+
+In the example above, where theLine is defined, note that we can embed LaTex within the text string by enclosind text within an opening $ and closing $ symbol.
+
+Another common graphing task is to draw a graphical representation of a definite integral.  The following example, using the `fill` command shows how this can be done:
+
+> ## Example: Graphical Representation of a Definite Integral
+>> `f(x) = -1 + sqrt(x)`  # define function to be graphed
+>> `pText = text('$\\int_0^2 (-1 +\\sqrt{x}) \\, dx$', (.5, .3), fontsize = 20)`   #text label 
+>> `pImage = plot( f(x), 0, 2, fill=True)`  
+>> `finalPlot = pText + pImage`  
+>> `finalPlot.show()`  
+
+<p align="center">
+  <img src="./Images/section3_integralPlot.png" alt="plot of a definite integral" width="350">
+</p>
 
 
 
