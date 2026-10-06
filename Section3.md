@@ -131,6 +131,21 @@ Another common graphing task is to draw a graphical representation of a definite
   <img src="./Images/section3_integralPlot.png" alt="plot of a definite integral" width="350">
 </p>
 
+## Dotted and Dashed Lines Using `linestyle` Option
+
+There are 5 different linstyle options in SageMath that can be accessed by either its symbol or by its name:
+
+* `'-'` or `'solid'` -- solid line (default)
+* `'``'` or `dashed` -- dashed line
+* `-.`' or `dash dot` -- dash-dot line
+* `':`' or `dotted` -- dotted line
+* `"None"` or `""` -- invisible line (invisible)
+
+The linestyle option can be used in the `plot` function along with other functions like `line` and `circle`.  To see what these various linestyles look like, try the following:
+
+> ## Example:  Using Option `linestyle`
+>>  
+
 
 
 
