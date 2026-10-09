@@ -156,6 +156,32 @@ The linestyle option can be used in the `plot` function along with other functio
   <img src="./Images/section3_lineStylePlot.png" alt="plot of a definite integral" width="400">
 </p>
 
+## Polar Plots
+
+To graph a polar function in SageMath, use the command `polar_plot`.  Here is the perhaps the simplest form of using this function:
+
+> ### Example: Poloar_Plot
+>> `var("theta")`  
+>>  `polar_plot( 2*cos(5*theta), (theta, 0, 2*pi))`  
+
+Some plots require a large number of points to be plotted in order to look good.  By default, 200 points are used.  To change that, use the `plot_points` option.
+
+> ### Example: Specifying # of Points to Plot
+>> `polar_plot( exp(theta/10), (theta, -2*pi, 2*pi), plot_points=10_000)`
+
+## Graphing Implicit Functions
+
+We can graph implicity functions like $(x-1)^2 + (y-2)^2=9$ using the function `implicit_plot`.
+
+> ### Example: Graphing an Implicit Function
+>>  `var("y")`  
+>>  `implicit_plot( (x-1)^2+(y-2)^2 == 9,(x,-4,5) , (y,-2,6), gridlines="minor", axes=True, title="$(x-1)^2 + (y-2)^2=9$" )`  
+
+Try removing the `axes=True` argument in the command above to see the effect.  By default, the axes in an `implicit_plot` are not shown in SageMath.
+
+Note that in are regular 2-D plots, we would typically type something like `plot(2*x, -3,3)`.  This is a short-hand option that SageMath understands, but it is also acceptable to type `plot(2*x, (x,-3,3))`, which one might prefer since it makes the syntax more consistent across different types of plots.
+
+
 
 
 
