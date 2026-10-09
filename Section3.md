@@ -181,6 +181,29 @@ Try removing the `axes=True` argument in the command above to see the effect.  B
 
 Note that in are regular 2-D plots, we would typically type something like `plot(2*x, -3,3)`.  This is a short-hand option that SageMath understands, but it is also acceptable to type `plot(2*x, (x,-3,3))`, which one might prefer since it makes the syntax more consistent across different types of plots.
 
+## Countour Plots
+
+Sage can graph contour plots.  The simplest form of the command is:
+>>  `countour_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))`  
+By default, the number of contours drawn will be about 5, but the user can control either the number of contours drawn or pass in a list of the specific contours to draw.  The examples below demonstrate this along with some of the other options that are typically adjusted.
+
+> ### Countour Plot Examples:
+
+>> `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10))` &emsp; <span style="color:green"># default contour_plot
+
+>> `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True)` &emsp; <span style="color:green"># remove shading, add countour labels
+
+>> `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True)` &emsp; <span style="color:green"># add axes
+
+>> `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True, contours=20)` &emsp; <span style="color:green"># specify that 20 contours be drawn
+
+>>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True, contours=[-85, -73, -40, -10, 5, 23, 55, 78, 92])` &emsp; <span style="color:green"># specify the contour values via a list
+
+>> `contourList = list( range(-90, 91, 10) )`  &emsp; <span style="color:green">#create a list of contours
+>> `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True, contours=contourList)` &emsp; <span style="color:green">#use create contour list in plot
+
+Note in the last example, we specified the upper value in the range function as 91.  That is because the upper value in the range function is not included, so if we wanted a contour drawn at 90 we needed the upper bound to be greater than 90.
+
 
 
 
