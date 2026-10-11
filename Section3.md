@@ -208,25 +208,26 @@ Note in the last example, we specified the upper value in the range function as 
 
 You can add color to a contourplot by using the `cmap` parameter.  Additionally, you can add a color key next to the plot so that a graph reader will know which colors correspond to which values.
 
-> ### Examples: Using cmap
-> To add color to your contour plot, set the cmap value parameter to either one of the predefined color maps or use the rgb 3-tuple of floats in the interval [0, 1.0].   
+### Examples: Using cmap
 
->> **#1:**  
+To add color to your contour plot, set the cmap value parameter to either a predefined color maps or a list of rgb 3-tuple of floats in the interval [0, 1.0].   
+
+>> **Example #1:**  
 >> `sorted(colormaps)` # output a sorted list of color maps
 
->>  **#2:**  
+>>  **Example #2:**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap='coolwarm')`
 
->>  **#3:  Add a Color Key**
+>>  **Example #3:  Add a Color Key**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap='coolwarm', colorbar=True)`  
 
->>  **#4:  Add Contour Labels to a Shaded Plot**  
+>>  **Example #4:  Add Contour Labels to a Shaded Plot**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap='cividis', labels=True)`  
 
->>  **#5:  Remove Shading, but Keep Colors** 
+>>  **Example #5:  Remove Shading, but Keep Colors**   
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap='hsv', fill = False, labels=True)`  
 
->>  **#6:  Using a list of rgb 3-Tuples**  
+>>  **Example #6:  Using a List of rgb 3-Tuples**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap=[(1,.5,.5), (.9,.4,.6), (.8,.3,.7), (.7, .2, .8), (.6, .2, .8), (.5, .1, .9), (.4, 0, 1)],  labels=True, label_colors = "black", colorbar=True)`  
 
 
