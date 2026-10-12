@@ -11,7 +11,7 @@ The following example demonstrates combining plots, labeling the axes, adding a 
 
 The graph produced by executing the code above is:  
 <p align="center">
-  <img src="./Images/section3_comginedSineAndCosineCurve.png" alt="Multiple graphs on single axes" width="350">
+  <img src="./Images/section3_combinedSineAndCosineCurve.png" alt="Multiple graphs on single axes" width="350">
 </p>
 
 ## Gridlines and Graph Frames
@@ -229,6 +229,36 @@ To add color to your contour plot, set the cmap value parameter to either a pred
 
 >>  **Example #6:  Using a List of rgb 3-Tuples**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap=[(1,.5,.5), (.9,.4,.6), (.8,.3,.7), (.7, .2, .8), (.6, .2, .8), (.5, .1, .9), (.4, 0, 1)],  labels=True, label_colors = "black", colorbar=True)`  
+
+## Other Types Of Plots
+
+Parametric Equations can be graphed using the `parametric_plot` command.  Here are some examples you can try:
+
+>  ### Example:  Parametric Plot
+>> `var("y t")`  
+>> `f(t) = sin(2*t)`  
+>> `g(t) = sin(3*t)`  
+>>   
+>> `parametric_plot( (f(t), g(t)),(t, 0, 2*pi), color="purple", thickness=3)`
+
+You can draw a vector field using the `plot_vector_field` command.  For example, suppose we wanted to graph the vector field for the following vector-valued function:  
+$$\vec{f}(x, y) = \begin{bmatrix} \sin x \\ \cos x \end{bmatrix}$$
+
+
+> ### Example: Vector Field
+>>>   `plot_vector_field( (sin(x), cos(x)), (x,-10,10), (y,-10,10), plot_points = 30)`  
+
+In the example above, note that the `plot_points` option is the number of points to plot on each row and each column of the plot.  As a reminder, to get more information on what options are available, you can execute the command `help( plot_vector_field)`.  Also note that in the plot produced, the length of the arrows drawn is a rough representation of the magnitude of that vector.
+
+In order to help visualize a function of two variables, you might want to combine a contour plot along with a vector field plot.  For example, suppose we wanted to visualize 
+$$f(x,y) = cos(x)-2sin(y)$$
+>### Example: Combining a Vector Field With a Contour Plot
+>> `f(x,y)=cos(x)-2*sin(y)`   
+>> `gradient = derivative( f )`  
+>> `p1 = plot_vector_field( gradient, (x,-5,5), (y,-5,5))`  
+>> `p2 = contour_plot( f(x,y), (x,-5,5),(y,-5,5), fill=False, cmap='winter')`  
+>> `show(p1 + p2)`  
+
 
 
 
