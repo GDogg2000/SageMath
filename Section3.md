@@ -259,6 +259,25 @@ $$f(x,y) = cos(x)-2sin(y)$$
 >> `p2 = contour_plot( f(x,y), (x,-5,5),(y,-5,5), fill=False, cmap='winter')`  
 >> `show(p1 + p2)`  
 
+## Log-Log and Semi-Log Plots
+
+Sage allows you to plot on log-log and semi-log graph paper.  See the following examples:
+
+> ### Example:  Log-Log and Semi-Log Plots
+>> <span style="color:green">// plot drawn on standard graph-paper    
+>>  `plot(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 81), (5, 625), (10, 10_000) ], facecolor='red')`  
+
+>>  <span style="color:green">// plot drawn on standard log-log graph paper    
+>>  `plot_loglog(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 81), (5, 625), (10, 10_000) ], facecolor='red')`   
+
+>>  <span style="color:green">// Only scale the x-axis
+>>  `plot_semilogx(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 81), (5, 625), (10, 10_000) ], facecolor='red')`   
+
+>> <span style="color:green">// Only scale the y-axis    
+>> `plot_semilogy(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 81), (5, 625), (10, 10_000) ], facecolor='red')`
+
+
+
 
 
 
