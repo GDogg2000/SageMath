@@ -103,6 +103,30 @@ If you notice in the previous examples, the tickmark labeling did not coincide w
 >>  `# assume numpy is already imported`  
 >>   `plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])`
 
+##  Simple Graphs That Produce Error Messages and Possible Fixes
+Consider what you would assume to be a simple plot:  
+
+`plot(x^(1/3),(x,-5,5))` 
+
+When the above code is executed, a graph is drawn only for $x>0$ and an error message is output.  The problem is that for negative values of $x$, there are complex roots and SageMath is complaining that those cannot be graphed.  In general, if you try to plot functions that produce complex values at a given value of $x$, no point will be plotted for those $x$ values and an error message will be output to the screen.
+
+
+
+One solution is to use the built-in function real_nth_root.  For $x^{(1/3)}$ this works perfectly:  
+
+`plot(real_nth_root(x,3),(x,-5,5))`  
+
+But now consider the following plot:
+
+`plot(x^(1/2), (x,-5,5) )`
+
+Once again, the graph is only drawn for $x>0$ and an error message is output, but this typing `plot(real_nth_root(x,2), (x,-5,5) )` doesn't fix the issue.  In this case, the problem is that there are no real values of $y$ when $x$ is negative.  In this case, you really need to understand that the domain is $x>=0$ and use plot-options if you want your axes to show negative values of $x$.  In this case, we might do something like the following:
+
+`p=plot(x^(1/2), (x,0,5))`  
+`p.show(xmin=-2, xmax=5, ymin=-1,ymax=3)`  
+In general, when graphing functions that are undefined at certain $x$ values, SageMath will not suppress the warning messages.  You may choose to ignore the warning message, but take this as a sign that you might need to think a little more deeply about the function that you are graphing.
+
+
 ## Adding Arrows and Text to Label Graph Features
 
 The `text` command can be used to add text to a plot and the `arrow` command can be used to draw an arrow in a plot.  In the following example, we draw a curve, mark a point, and draw an arrow pointing to the point with a some text to describe the point.
