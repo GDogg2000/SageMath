@@ -14,6 +14,10 @@ The graph produced by executing the code above is:
   <img src="./Images/section3_combinedSineAndCosineCurve.png" alt="Multiple graphs on single axes" width="350">
 </p>
 
+## Plot Drawing Order
+
+Note that when multiple plots are combined, the plots are drawn in the order that the appear.  Thus, for example, in the plot above the red plot is drawn first and then the green plot is drawn second and is drawn on top of the previous plots.
+
 ## Gridlines and Graph Frames
 
 The way your axes look and are labelled are controlled primarily via the `gridlines` and `frame` option. For gridlines, the basic options are "major", "minor", or "False".  For the frame option, the choices are "True" or "False".  For both of these options, there is a default option, so one may omit specifying an option if the default look is sufficient.  So that we can get a feel for the different options, here are the 6 possibilities that are obtainable by choosing the different possibilities for these options:
@@ -106,7 +110,7 @@ If you notice in the previous examples, the tickmark labeling did not coincide w
 ##  Simple Graphs That Produce Error Messages and Possible Fixes
 Consider what you would assume to be a simple plot:  
 
-`plot(x^(1/3),(x,-5,5))` 
+> `plot(x^(1/3),(x,-5,5))` 
 
 When the above code is executed, a graph is drawn only for $x>0$ and an error message is output.  The problem is that for negative values of $x$, there are complex roots and SageMath is complaining that those cannot be graphed.  In general, if you try to plot functions that produce complex values at a given value of $x$, no point will be plotted for those $x$ values and an error message will be output to the screen.
 
@@ -114,16 +118,16 @@ When the above code is executed, a graph is drawn only for $x>0$ and an error me
 
 One solution is to use the built-in function real_nth_root.  For $x^{(1/3)}$ this works perfectly:  
 
-`plot(real_nth_root(x,3),(x,-5,5))`  
+> `plot(real_nth_root(x,3),(x,-5,5))`  
 
 But now consider the following plot:
 
-`plot(x^(1/2), (x,-5,5) )`
+> `plot(x^(1/2), (x,-5,5) )`
 
 Once again, the graph is only drawn for $x>0$ and an error message is output, but this typing `plot(real_nth_root(x,2), (x,-5,5) )` doesn't fix the issue.  In this case, the problem is that there are no real values of $y$ when $x$ is negative.  In this case, you really need to understand that the domain is $x>=0$ and use plot-options if you want your axes to show negative values of $x$.  In this case, we might do something like the following:
 
-`p=plot(x^(1/2), (x,0,5))`  
-`p.show(xmin=-2, xmax=5, ymin=-1,ymax=3)`  
+> `p=plot(x^(1/2), (x,0,5))`  
+> `p.show(xmin=-2, xmax=5, ymin=-1,ymax=3)`  
 In general, when graphing functions that are undefined at certain $x$ values, SageMath will not suppress the warning messages.  You may choose to ignore the warning message, but take this as a sign that you might need to think a little more deeply about the function that you are graphing.
 
 
