@@ -209,10 +209,13 @@ Try removing the `axes=True` argument in the command above to see the effect.  B
 
 Note that in are regular 2-D plots, we would typically type something like `plot(2*x, -3,3)`.  This is a short-hand option that SageMath understands, but it is also acceptable to type `plot(2*x, (x,-3,3))`, which one might prefer since it makes the syntax more consistent across different types of plots.
 
-## Countour Plots
+## Countour Plots & Density Plots
+
+### Contour Plots
 
 Sage can graph contour plots.  The simplest form of the command is:
 >>  `countour_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))`  
+
 By default, the number of contours drawn will be about 5, but the user can control either the number of contours drawn or pass in a list of the specific contours to draw.  The examples below demonstrate this along with some of the other options that are typically adjusted.
 
 > ### Countour Plot Examples:
@@ -257,6 +260,29 @@ To add color to your contour plot, set the cmap value parameter to either a pred
 
 >>  **Example #6:  Using a List of rgb 3-Tuples**  
 >>  `contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap=[(1,.5,.5), (.9,.4,.6), (.8,.3,.7), (.7, .2, .8), (.6, .2, .8), (.5, .1, .9), (.4, 0, 1)],  labels=True, label_colors = "black", colorbar=True)`  
+
+### Density Plots
+
+Drawing density plots in SageMath is very similar to drawing a contour plot.  The simplest form of the command is:
+
+>>  `density_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))` 
+
+A countour-plot will change color/shade discretely at the contour values whereas the density plot changes colors in a continuous fashion.  The two images below allow you to compare:
+
+
+| A Contour Plot | A Density Plot |
+| :---: | :---: |
+| ![A Contour Plot](./Images/section3_contourPlotImage.png) | ![A Density Plot](./Images/section3_densityPlotImage.png) |
+
+You an get a nice picture by combining a density plot with a contour plot.  In the example below, we add black contour lines to the density plot image.
+
+>> `p1 = density_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap = 'spring')`  
+>> `p2 = contour_plot(x^2 - y^2, (x,-10,10), (y,-10,10), cmap=['black'], fill=False)`   
+>> `plot(p1+p2)`  
+
+<p align="center">
+  <img src="./Images/section3_densityPlotWithContours.png" alt="plot of a definite integral" width="400">
+</p>
 
 ## Other Types Of Plots
 
