@@ -42,3 +42,10 @@ By default, for a 3D plot, the image is framed and the axes are not drawn.  You 
 > ### Example: Frame and Axes
 >> `plot3d( f(x,y), (x, xmin, xmax), (y, ymin, ymax), frame=False, axes=True)`  
 
+You can draw axes with arrows and control the color via the `axes(length, radius)` where `length` is the length of the axes in each direction and `radius` is the radius of the arrow.  In order to use `axes`, you must import the `axes` function.
+
+> ### Example: Using `axes(...,...)`
+>> `from sage.plot.plot3d.plot3d import axes`  
+>> `p1 = plot3d( f(x,y), (x, -2, 1.5), (y, -2, 2), color='purple', opacity=.7)`   
+>> `a = axes(4,1.5, color='black')`   
+>> `show(p1 + a, aspect_ratio=[1,1,.5])`   
