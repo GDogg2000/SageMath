@@ -2,7 +2,7 @@
 
 This section will go over some of the more commonly used 3-D image generation in SageMath.  For a more complete and detailed look, go to the [3-D Graphics Page](https://doc.sagemath.org/html/en/reference/plot3d/) at SageMath.
 
-## Plotting Functions
+## Plotting Functions with `plot3d`
 
 Producing a 3-D plot of a function in SageMath can be done by using the `plot3d` command.
 
@@ -48,4 +48,24 @@ You can draw axes with arrows and control the color via the `axes(length, radius
 >> `from sage.plot.plot3d.plot3d import axes`  
 >> `p1 = plot3d( f(x,y), (x, -2, 1.5), (y, -2, 2), color='purple', opacity=.7)`   
 >> `a = axes(4,1.5, color='black')`   
->> `show(p1 + a, aspect_ratio=[1,1,.5])`   
+>> `show(p1 + a, aspect_ratio=[1,1,.5])` 
+
+## Plotting using `implicit_plot3d`
+
+You've probably wondered if you are able to control the range of values on the z-axis.  Unfortunately when using `plot3d`, there is no easy way to do this.  If you want to control the range of values shown on the z-axis, one way to do this is to use the `implicit_plot3d` command instead.
+
+To compare `plot3d` with 'implicit_plot3d`, let's start by graphing the function $f(x,y) =\frac{1}{x^2+y^2}$.
+
+If you try executing the following code, you will get a very horrible looking picture.
+
+>> `var('x, y')`  
+>> `f(x,y)=1/(x^2+y^2)`  
+>> `plot3d(f(x,y), (x,-2,2), (y,-2,2))`  
+
+The reason for this is that as x and y go to zero, the values of x go to infinity.  SageMath automatically chooses the z-axis to try to fit all the data points and as a result, the max value on the z-axis is quite large and thus makes the graph unreadaable.  We can fix this using the `implicit_plot3d` command.  
+
+In the example below, we've restriced the z-axis to the interval [-1, 4].  Note that we need to introduce the variable z so that SageMath can recognize it.
+
+> ### Example:  Using `implicit_plot3d` 
+>> `var('x, y, z')`  
+>> `implicit_plot3d( z==1/(x^2+y^2), (x,-2,2), (y,-2,2), (z,-1,4))`   
