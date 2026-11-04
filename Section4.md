@@ -95,3 +95,5 @@ Note that the default number of points to be plotted for a curve is 75, so we us
 >> <span style="color:green"># plot surface using our color function </span>   
 >> `parametric_plot3d((cos(u), sin(v), cos(v)+sin(u)), (u,0,2*pi), (v,-pi,pi), color=(cf, colormaps.winter), plot_points=[150,150])`
 
+In the above example, we used `plot_points=[150,150]` to smooth the surface.  For `parametric_plot3d`, the default value is `plot_points=[40,40]`.
+
