@@ -1,0 +1,49 @@
+# Section 5:  Course Specific Applications
+
+In this section we'll focus on tasks by subject.  Here we'll try to generate examples of the types of commands an instructor might likely want to employ in their classes.  These tasks might be to generating examples for in-class discussions or might simply be tasks like generating graphs for exams.  I've organized by subject since I thought that might be the easiest ways for an instructor to find what they are looking for.
+
+## Precalculus
+
+### Defining and Graphing Piecewise Functions
+...
+
+### Graphing Functions With Particular Points Marked and Labelled
+...
+
+### Controlling Ticmarks on the Axes
+...
+
+### Multiple Curves on the Same Graph
+...
+
+## Calculus
+
+### Computing the Derivative Function and the Derivative at a Point
+...
+
+### Computing the Indefinite and Definite Integral
+...
+
+### Visualizing the Definite Integral
+...
+
+### Plotting Surfaces and Volumes of Revolution
+...
+
+<strong>Video: </strong>[revolution_plot3d](https://www.google.com/search?q=How+to+use+implicit_plot3d+in+SageMath&sca_esv=2aeedff93178b226&sxsrf=AKL5yDjyrdzLX5-JtjdW9QUYr5EuWl6xNA%3A1793808245456&ei=dVfratWhG8Xi0PEP68e2kAo&uact=5&oq=How+to+use+implicit_plot3d+in+SageMath&gs_lp=Egxnd3Mtd2l6LXNlcnAiJkhvdyB0byB1c2UgaW1wbGljaXRfcGxvdDNkIGluIFNhZ2VNYXRoMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABSMVkUM8IWPlicAd4AJABAJgB9gGgAa0fqgEHMjEuMTIuM7gBA8gBAPgBAZgCKqAC2jLCAgoQABhHGNYEGLADwgIOEAAYgAQYigUYkQIYtAfCAgsQABiABBiKBRiRAsICCxAAGIAEGLEDGLQHwgIIEAAYgAQYtAfCAgUQABiABMICCxAAGIAEGIoFGIYDwgIGEAAYFhgewgIIEAAYFhgeGArCAgoQABiABBgNGLQHwgIHEAAYgAQYDcICBhAAGB4YDcICBRAAGO8FwgIIEAAYiQUYogTCAggQABiABBiiBMICBRAhGKsCmAMAiAYBkAYIkgcINy4yNi44LjGgB4i8AbIHCDAuMjYuOC4xuAeXMMIHBzMtMzEuMTHIB4EGgAgB&sclient=gws-wiz-serp#fpstate=ive&vld=cid:4fa9cbc8-65ed-4941-91a3-8392476be8d8_38e39b7a,vid:HFuGxht7U40,st:403)   
+
+### Computing Dot and Cross Products.  Plotting Vectors and Planes.
+You can compute a dot product with ...
+You can compute a cross product with ...
+In the following example, we'll vectors v and w along with the plane that is parallel to those two vectors.  Additionally, we'll compute the vector perpendicular to v and w and add it to the plot.
+
+<strong>Video: </strong>[Demonstration of this Example](https://www.youtube.com/watch?v=6MT-FghKbYc)
+
+
+## Linear Algebra
+
+???
+
+## Differential Equations
+
+???
