@@ -11,7 +11,7 @@ The following example demonstrates combining plots, labeling the axes, adding a 
 
 The graph produced by executing the code above is:  
 <p align="center">
-  <img src="./Images/section3_combinedSineAndCosineCurve.png" alt="Multiple graphs on single axes" width="350">
+  <img src="./Images/Section3Images/section3_combinedSineAndCosineCurve.png" alt="Multiple graphs on single axes" width="350">
 </p>
 
 ## Plot Drawing Order
@@ -25,37 +25,37 @@ The way your axes look and are labelled are controlled primarily via the `gridli
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = "major", frame = False, legend_label = 'Plot 1')`  
 
 <p align="center">
-  <img src="./Images/section3_plot1.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot1.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = True, legend_label = 'Plot 2')`  
 
 <p align="center">
-  <img src="./Images/section3_plot2.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot2.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = True, frame = True, legend_label = 'Plot 3')`  
 
 <p align="center">
-  <img src="./Images/section3_plot3.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot3.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = False, legend_label = 'Plot 4')`  
 
 <p align="center">
-  <img src="./Images/section3_plot4.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot4.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = False, frame = False, legend_label = 'Plot 5')`  
 
 <p align="center">
-  <img src="./Images/section3_plot5.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot5.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 >> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = False, frame =True, legend_label = 'Plot 6')`  
 
 <p align="center">
-  <img src="./Images/section3_plot6.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot6.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
 For more control, another option for gridlines is `gridlines = [x_list, y_list]`.  Using the python function function `range(...)` to generate lists is especially useful.  Here are some examples without images that you can experiment with on your own:
@@ -156,7 +156,7 @@ Another common graphing task is to draw a graphical representation of a definite
 >> `finalPlot.show()`  
 
 <p align="center">
-  <img src="./Images/section3_integralPlot.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section3Images/section3_integralPlot.png" alt="plot of a definite integral" width="350">
 </p>
 
 ## Dotted and Dashed Lines Using `linestyle` Option
@@ -181,7 +181,7 @@ The linestyle option can be used in the `plot` function along with other functio
 >> `finalPlot.show(xmin=0, xmax = 1.2, ymin=-.2, ymax=3, title="Using `linestyle`")`  
 
 <p align="center">
-  <img src="./Images/section3_lineStylePlot.png" alt="plot of a definite integral" width="400">
+  <img src="./Images/Section3Images/section3_lineStylePlot.png" alt="plot of a definite integral" width="400">
 </p>
 
 ## Polar Plots
@@ -272,7 +272,7 @@ A countour-plot will change color/shade discretely at the contour values whereas
 
 | A Contour Plot | A Density Plot |
 | :---: | :---: |
-| ![A Contour Plot](./Images/section3_contourPlotImage.png) | ![A Density Plot](./Images/section3_densityPlotImage.png) |
+| ![A Contour Plot](./Images/Section3Images/section3_contourPlotImage.png) | ![A Density Plot](./Images/Section3Images/section3_densityPlotImage.png) |
 
 You an get a nice picture by combining a density plot with a contour plot.  In the example below, we add black contour lines to the density plot image.
 
@@ -281,7 +281,7 @@ You an get a nice picture by combining a density plot with a contour plot.  In t
 >> `plot(p1+p2)`  
 
 <p align="center">
-  <img src="./Images/section3_densityPlotWithContours.png" alt="plot of a definite integral" width="400">
+  <img src="./Images/Section3Images/section3_densityPlotWithContours.png" alt="plot of a definite integral" width="400">
 </p>
 
 ## Other Types Of Plots

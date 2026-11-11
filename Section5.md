@@ -95,10 +95,47 @@ Let's update our last example to clearing mark endpoints on the graph.
 >> `finalPlot = gPlot + p1 + p2 + p3`  
 >> `finalPlot.show(xmin=-2, xmax=4, ymin=-2, ymax=4)`  
 
+#### The Output:
+<p align="center">
+  <img src="./Images/Section4Images/section4_pieceWisePlot5.png" alt="plot of a definite integral" width="350">
+</p>
 
+### Labelling Endpoints
+
+You can label endpoints using the `text` command.  Let's update our last example to clearly mark the location of the endpoints on the graph.  Take the code from the last example and add the three point labels.  Then, update the finalPlot so that the point labels are added to the plot.
+
+>  ### Example:  Labelling Points on a Graph
+>> `# add endpoint labels`  
+>> `p1Label = text('(-1,0)', (-1,.1), horizontal_alignment='right', vertical_alignment='bottom', color='black', zorder=4 )`  
+>> `p2Label = text('(1,2)', (1,2.2), color='black', zorder=4 )`  
+>> `p3Label = text('(1,-2)', (.8,-1.8), color='black', zorder=4 )`  
+
+>> `# Combine all graphics objects into a single plot that can then be displayed via the .show() method`  
+>> `finalPlot = gPlot + p1 + p2 + p3 + p1Label + p2Label + p3Label`  
+
+#### The Updated Output:
+<p align="center">
+  <img src="./Images/Section4Images/section4_pieceWisePlot6.png" alt="plot of a definite integral" width="350">
+</p>
 
 ### Controlling Ticmarks on the Axes
-...
+
+Perhaps we'd like to draw a graph only label certain tickmarks on each axis.  Defining a new piecewise function $f$, lets label the axes so that only the important values are marked on the graph.
+
+> ### Example:  Labeling Specific Ticmarks
+>> `f = piecewise([(RealSet.closed_open(-2,1), 3*x^2-1), (RealSet(x>=1), -x+3)])`  
+>> `fPlot = plot( f(x), (x,-2,20), thickness=3, exclude=[1], color = 'blue', plot_points=800)`  
+>> `fPlot.show(xmin=-2, xmax=6, ymin=-4, ymax=12, ticks = [[-2, 1, 3], [-1,2, 11]])`  
+
+By default, ticmarks will be labelled with their values, but you can use `tick_formatter` to add custom labels.  Each label in the tick-formatter goes with the corresponding location specified in ticks.  
+
+For example, try the following:
+
+>> `fPlot.show(xmin=-2, xmax=6, ymin=-4, ymax=12, ticks = [[-2, 1, 3], [-1,2, 11]], tick_formatter=[['A', 'B', 'C'], ['Q', 'R', 'S']])`
+
+You can even embed LaTex into your labels.  Try the following:
+
+>> `fPlot.show(xmin=-2, xmax=6, ymin=-4, ymax=12, ticks = [[-2, 1, 3], [-1,2, 11]], tick_formatter=[['A', '$\\dfrac{B}{2}$', 'C'], ['Q', '$\\theta$', '$\\beta$']])`  
 
 ### Multiple Curves on the Same Graph
 ...
