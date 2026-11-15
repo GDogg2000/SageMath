@@ -54,7 +54,7 @@ You can draw axes with arrows and control the color via the `axes(length, radius
 
 You've probably wondered how you are able to control the range of values on the z-axis.  Unfortunately when using `plot3d`, there is no easy way to do this.  If you want to control the range of values shown on the z-axis, one way to do this is to use the `implicit_plot3d` command instead.
 
-To compare `plot3d` with 'implicit_plot3d`, let's start by graphing the function $f(x,y) =\frac{1}{x^2+y^2}$.
+To compare `plot3d` with `implicit_plot3d`, let's start by graphing the function $f(x,y) =\frac{1}{x^2+y^2}$.
 
 If you try executing the following code, you will get a very horrible looking picture.
 

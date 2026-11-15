@@ -1,4 +1,4 @@
-# Section 5:  Course Specific Applications
+# Section 5:  Course Specific Applications -- Precalculus through Integral Calculus
 
 In this section we'll focus on tasks by subject.  Here we'll try to generate examples of the types of commands an instructor might likely want to employ in their classes, tasks like generating examples, graphs for exams, etc.  I've organized by subject since since that is likely the easiest ways for an instructor to find what they are looking for.  Also note that many of the tasks described here may show up in earlier sections, but I thought circling back with a review is helpful.
 
@@ -46,7 +46,7 @@ SageMath allows you to define piecewise defined functions using the `piecewise` 
 
 #### The Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot1.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot1.png" alt="plot of a definite integral" width="350">
 </p>
 
 #### A Couple of Things to Note:
@@ -194,12 +194,138 @@ In the following examples, we apply the derivative to the callable function $f$.
 > `derivative(f(x),x)(3)` &emsp; `#error - since f(x) is an expression, the result is not a callable function`
 > `derivative(f(x),x)(x=3)` &emsp; `#output is 13  (i.e. f'(x) evaluated at x = 3)`
 
+To compute the derivative at a point, you just evaluate the derivative either at the time of computation or after the fact.
+
+#### Example:  Derivative at A Point, $f$ Defined as an Expression
+> `f=x^2+7*x`  
+> `diff(f,x)` &emsp; `# produces the expression 2*x + 7'
+> `diff(f,x)(x=3)` &emsp; `# f'(3): result == 13.`
+
+#### Example:  Derivative at a Point, $f$ Defined as a Function
+> `f(x)=x^3-7*x`  
+> `diff(f, x)` &emsp; `# produces the mapping x |--> 3*x^2 - 7`
+> `diff(f, x)(2)` &emsp; `# f'(2):  result == 5`  
+> `diff( f(x),x)` &emsp; `# produces the expression 3*x^2 - 7`
+>  
+> `diff( f(x),x)(2)` &emsp; `# this produces an error since diff( f(x),x) is not a mappable function`  
+> `diff( f(x),x)(x=2)` &emsp; `# this does work`
+> 
+> `# Take the derivative of a function and assign it to a new mapping.`
+> `f(x)=x^3-7*x`  
+> `fPrime(x)=diff(f, x)` &emsp; `# Assign a mapping to fPrime`  
+> `fPrime`  &emsp; `# evaluates to x |--> 3*x^2 - 7`  
+> `fPrime(2)` &emsp; `# evaluates to 5`
+
 
 ### Computing the Indefinite and Definite Integral
-...
+
+Recall that in Sage, you can integrate by using integral() (also integrate() or .integrate()).
+
+#### Example:  Basic Indefinite Integral
+
+> `f=x*exp(x)` 
+> `integral(f,x)` &emsp; `# result is (x-1)*exp(x)`
+> `integrate(f,x)` &emsp; `# same thing`
+> `f.integrate(x)` &emsp; `# same thing`
+
+Note that Sage does not add the `+C`.  Note that in the above example, $f$ was defined as an expression and we can evaluate that expression in the usual way.  For example, if we wanted to evaluate the result at $x=2$, we could have typed:
+
+> `integral(f,x)(x=2)` &emsp; `# result is e^2`
+
+If we instead had defined $f$ as a callable function, the result would have been a callable function.  One implication of this is that evaluating the result at a particular $x$ value takes on a slightly different form.
+
+> `f(x)=x*exp(x)` &emsp; `# defining a callable function`
+> `integrate(f,x)` &emsp; `# result is x |--> (x - 1)*e^x`
+> `integrate(f,x)(2)` &emsp; `# evalute using function notation.  Result is e^2`
+> `integrate(f,x)(x=2)` &emsp; `# This still works.  Result is e^2`
+
+To compute a definite integral, we use the same command, and add the limits of integration as two additional arguments.  For example, to compute $\int_1^3 x^2 \, dx$, you would type `integral(x^2,x,1,3)`.  The following example demonstrates the use of the definite integral along with the `print` and `show` command.  Additionally, the example makes use of the option hold, which when set to true holds back the computation, allowing you to display an unevaluated integral.
+
+#### Example: Definite Integrals, `print`, `show`, `hold = True`, .unhold()
+
+> `I = integral(x^2, x, 1, 3, hold = True)`
+> `print(I)`
+> `show(I)`
+> `print(I == I.unhold())`
+> `show(I == I.unhold())`
+
+When the above code is executed the ouptut is:
+
+> integrate(x^2, x, 1, 3)  
+> $\int_1^3 x^2 \, dx$  
+> integrate(x^2, x, 1, 3) == (26/3)
+> $$\int_1^3 x^2 \, dx = \left( \frac{26}{3} \right)$$
+
+Very briefly, `print` is plain Pyton and outputs text, whereas `show` is Sage and outputs a rendered object: typeset math, plots, tables, etc.  
+
+### Numerical Integrals
+
+If Sage cannot find a closed form, it returns the integral unevaluated.  Recall that `numerical_integral` can be used in such cases to find an approximate value of the integral and an estimate.  `numerical_integral` can also be used when you'd rather just have a decimal approximation of a definite integral.
+
+#### Numerical Integration
+
+> `integral(sin(x^2) / log(x), x, 2, 5)   # stays as integral(...)`
+> `numerical_integral(sin(x^2) / log(x), 2, 5)` &emsp; `result: (-0.3299634883545449, 1.9167657595821458e-14)`
+
+The result of numerical_integral is a tuple: the first number is the approximate value of the definite integral, and the second number is the approximate error.  You can grab the either of those two values using array indexing ( [] ).
+
+For example:
+
+> `I = integral(sin(x^2) / log(x), x, 2, 5, hold=True)` 
+> `result = numerical_integral(sin(x^2)/log(x),2,5)[0]`  &emsp; `# the value of the integral is at index 0`
+> `show( I == result )`
+
+The output when the above code is executed is:
+
+> $\int_2^5 \frac{sin(x^2)}{log(x)} \, dx = \left(-0.3299634883545449 \right)$
+
+In the above output, an equal sign is placed between the two expressions, which is a bit of an overstatement.  If you would like to instead put an $\approx$ between the two expressions, you can use a built LaTex expression as an argument to the `show` command.  
+
+Also, an alternative to numerical_integral is .n(), short for numerical_approx().  `numerical_approx()` works on any symbolic expression and means give me a decimal approximation.  When .n() is applied to a held integral (or any integral), it will produce a decimal approximation of that integral.  
+
+So, we can add the $\approx$ and clean up the code a little by using .n() instead of `numerical_integral`.  
+
+When you execute the following code:
+
+> `I = integral(sin(x^2)/log(x), x, 2, 5, hold=True)` 
+> `show( LatexExpr(latex(I) + r" \approx " + latex(I.n()) ))`
+
+
+The output is:
+
+> $\int_2^5 \dfrac{sin(x^2)}{log(x)} \, dx \approx -0.3299634883545449$
+
 
 ### Visualizing the Definite Integral
-...
+
+If you recall from Section 3, we can visualize a definite integral using a plot with the shade option set to true.  For example, the integral $\int_1^3 x^2 \, dx$ can be represented graphically as the area above the x-axis, below the curve $y=x^2$, and between $x=1$ and $x=3$.  We can get Sage to draw this picture by creating a plot for the curve, a plot for the shaded area, and then combining and showing the combined plot.
+
+When you execute the following code:
+
+> `f = x^2`
+> `curve = plot(f, (x, 0, 4), color='blue', thickness=2)`
+> `area  = plot(f, (x, 1, 3), fill=True, fillcolor='lightblue', fillalpha=0.6, > color='blue')`
+> `show(curve + area)`
+
+The output is:
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_DefiniteIntegralPlot1.png" alt="plot of a definite integral" width="350">
+</p>
+
+### Shading the Area Between Two Curves.
+
+Often you would like to draw an image of two curves with the area between the two curves shaded.  For example, suppose you had the curves $y = \frac{1}{4}x^2$ and $y = 2 \sqrt{x}$ and you wanted to shade the area between the two curves from $x=0$ to $x=4$.  You could do this by executing the following code:
+
+> `f = 1/4*x^2`  
+> `g = 2*sqrt(x)`
+>
+> `curves = plot(f, (x, 0, 6), color='blue') + plot(g, (x, 0, 6), color='red')` &emsp; `#plot for the two curves`
+> `area   = plot(f, (x, 0, 4), fill=g fillcolor='lightgreen', fillalpha=0.6, color='blue')` &emsp `# a plot for the shaded area between the two curves`
+> `show(curves + area)`  &emsp; `# display the combined plots`
+
+Note in the code above where we defined `area`, the plot option `fill=g`.  This tells Sage to shade between the curve being plotted ($f$ in this case) to the curve defined by $g$.  Note that Sage will shade between the two curves regardless of which curve is on top or if the two curves cross.
+
 
 ### Plotting Surfaces and Volumes of Revolution
 ...
