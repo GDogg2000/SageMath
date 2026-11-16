@@ -188,7 +188,7 @@ The linestyle option can be used in the `plot` function along with other functio
 
 To graph a polar function in SageMath, use the command `polar_plot`.  Here is the perhaps the simplest form of using this function:
 
-> ### Example: Poloar_Plot
+> ### Example: `polar_plot`
 >> `var("theta")`  
 >>  `polar_plot( 2*cos(5*theta), (theta, 0, 2*pi))`  
 

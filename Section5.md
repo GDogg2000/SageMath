@@ -60,7 +60,7 @@ Because Python requires matching parenthesis, in order to define half-open inter
 
 #### The Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot2.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot2.png" alt="plot of a definite integral" width="350">
 </p>
 
 Notice whent he function is printed, it is showing the domain for the first piece as $[-1,1)$.  Also note that the graph now touches the point $(-1,0)$.
@@ -86,7 +86,7 @@ For example, let's slightly change the definition of $g$ so that there is a dico
 
 #### The Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot3.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot3.png" alt="plot of a definite integral" width="350">
 </p>
 
 It is likely that we don't want to print the vertial line segment at $x=1$.  To fix this, we just need to make sure that SageMath knows that there is a discontinuity at $x=1$. We can let SageMath know about the discontinuities by using `exlude = [...]` as an option in the `plot` command, where `...` is a comma separated list of x-values.
@@ -97,7 +97,7 @@ It is likely that we don't want to print the vertial line segment at $x=1$.  To 
 
 #### The Updated Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot4.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot4.png" alt="plot of a definite integral" width="350">
 </p>
 
 ### Graphing Functions With Endpoints Clearly Indicated
@@ -126,7 +126,7 @@ Let's update our last example to clearing mark endpoints on the graph.
 
 #### The Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot5.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot5.png" alt="plot of a definite integral" width="350">
 </p>
 
 ### Labeling Endpoints
@@ -144,7 +144,7 @@ You can label endpoints using the `text` command.  Let's update our last example
 
 #### The Updated Output:
 <p align="center">
-  <img src="./Images/Section4Images/section4_pieceWisePlot6.png" alt="plot of a definite integral" width="350">
+  <img src="./Images/Section5Images/section5_pieceWisePlot6.png" alt="plot of a definite integral" width="350">
 </p>
 
 ### Controlling Ticmarks on the Axes
@@ -166,12 +166,9 @@ You can even embed LaTex into your labels.  Try the following:
 
 > `fPlot.show(xmin=-2, xmax=6, ymin=-4, ymax=12, ticks = [[-2, 1, 3], [-1,2, 11]], tick_formatter=[['A', '$\\dfrac{B}{2}$', 'C'], ['Q', '$\\theta$', '$\\beta$']])`  
 
-### Multiple Curves on the Same Graph
-...
+## Differential and Integral Calculus
 
-## Calculus
-
-In this section, we'll take a look at many commands/capabilities that are useful in a Calculus class.
+In this section, we'll take a look at many commands/capabilities that are useful in Calculus I and II.
 
 ### Computing the Derivative Function and the Derivative at a Point
 To compute the derivative of a function, use `diff()` or `derivative()`, which is the same function.  You can call it as either a function or a method and the derivative may be applied to either a function or an expression.  When `diff` is applied to an expression, the result is an expression.  When `diff` is applied to a callable function, the result is a callable function.

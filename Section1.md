@@ -7,28 +7,32 @@ SageMath is an open source computer algebra system.  There are 3 ways to interac
 SageMathCell is a web interface to SageMath and allows you to use SageMath as a simple calculator (similar to Wolfram Alpha).  You enter one or more Sage commands into the web interface and SageMath will interpret your commands and execute.  To get started, go to <a href="https://sagecell.sagemath.org"> https://sagecell.sagemath.org </a>, type in one or more Sage commends, and then hit the "Evaluate" button (or type shift+Enter).  To get started, try the following:
 
 ### Some Quick Getting Started Examples
-1.  `2+3`  &emsp; <span style="color:green">// evaluate 2 + 3
-2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; <span style="color:green">// $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.  Also, note the underscore instead of a comma.  The underscore may be ommitted, but can be added for readability.  Using a comma as a place seperator in a number will cause a syntax error.
+1.  `2+3`  &emsp; `# evaluate 2 + 3`
+2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` `&emsp; `# $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.`  
 3.  `sqrt(144)`
 4.  `sqrt(8)`
-5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; <span style="color:green">// The N/n function will convert what is inside the parenthesis to a real number (if possible).
-6.  `sqrt(3.4)` &emsp; <span style="color:green">// Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).
-7.  `n(e)`   &emsp; <span style="color:green">// `e` is a built-in constant
-8.  `n(2*pi, digits=3)`  &emsp;  
+5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; `# The N/n function will convert what is inside the parenthesis to a real number (if possible).`
+6.  `sqrt(3.4)` &emsp; `# Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).`
+7.  `n(e)`    `# e is a built-in constant`
+8.  `n(2*pi, digits=3)`  &emsp;  `# round to 3 significant digits`
+9.  `n(2*pi, prec=20)`  &emsp;  `# precision in bits.  20 is about 6.0 decimal digits.`
 
 ### Numeric vs. Symbolic Computations
 
 Note that when doing computations, Sage will treat fractions symbolically, whereas decimal numbers (numbers with decimal point explicitly included) with be treated numerically.  To see what I'm talking about, try executing the code below.  Note that in the `print` commands, the argument is evaluated and the result is what is printed.  Note that what is printed is either symbolic or numeric based upon the format of the input.
 
-> ### Numeric vs Symbolic Computations
->> `a = 2/5`  
->> `b = .4`  
->> `print(a + 7/9) # prints: 53/45`     
->> `print(b + 7/9) # prints: 1.17777777777778`   
->> `print( 4*a + log(7) ) # prints: log(7) + 8/5`   
->> `print( 4*a + log(7.0) ) # prints: 3.54591014905531`  
->> `print( 4*a + log(e^5) ) # prints: 33/5`   
->> `print( 4.0*a + log(e^5) ) # prints: 6.60000000000000`       
+### Numeric vs Symbolic Computations
+
+#### Examples: 
+
+> `a = 2/5`  
+> `b = .4`  
+> `print(a + 7/9) # prints: 53/45`     
+> `print(b + 7/9) # prints: 1.17777777777778`   
+> `print( 4*a + log(7) ) # prints: log(7) + 8/5`   
+> `print( 4*a + log(7.0) ) # prints: 3.54591014905531`  
+> `print( 4*a + log(e^5) ) # prints: 33/5`   
+> `print( 4.0*a + log(e^5) ) # prints: 6.60000000000000`       
 
 
 
@@ -43,15 +47,24 @@ Note that when doing computations, Sage will treat fractions symbolically, where
 
 You can draw simple 2-D graphs in Sage using the `plot` command.  By default, you ** must use x ** as the independent variable.  There are ways around this that will be discussed later, but for now we will stick with using *x* as the independent variable.
 
-## Graphing Examples Using `plot`
+### Graphing Examples Using `plot`
 
-1.  `plot(x^3 - 2*x)`  &emsp;  // note the `*`.  Implied multiplication not allowed.
-2.  `plot(x^3 - 2*x, -2, 2.5)`  &emsp; // set domain
-3.  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; <span style="color:green"># constrain the range
-4.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; <span style="color:green"># Graph with asymptotes.  Generally the default range will procuce a very bad viewing window.
-5.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )`  &emsp  // constrain the range for a better viewing window.  Note that the "asymptote" at *x* = 1 is merely the plot connecting two points across a discontinuity.  This is why the asymptote as *x* = -1 is not being drawn.  To detect and draw asymptotes, see next two examples.
-6.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  &emsp; <span style="color:green"># Detect discontinuities -- points won't be connected across continuity.
-7.  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )`  &emsp; <span style="color:green"># Detect asymptotes and draw them in.  Note that Sage was not smart enough to detect the asymptote at *x*=-1.  We'll figure out how to add in that asymptote a bit later.
+>  `plot(x^3 - 2*x)`  &emsp;  `# note the "*".  Implied multiplication not allowed.`
+>  `plot(x^3 - 2*x, -2, 2.5)`  &emsp; `# set domain`
+>  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; `# constrain the range`
+>  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; `# Graph with asymptotes.  The default range will often produce a bad viewing window.`
+>
+> `# constrain the range for a better viewing window. Note that the "asymptote" ` > `# at *x* = 1 is merely the plot connecting two points across a `
+> `# discontinuity.  This is why the asymptote as *x* = -1 is not being drawn. `  > `# To detect and draw asymptotes, see subsequent two examples.`
+>  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )`  
+> 
+> `# Detect discontinuities -- points won't be connected across continuity.`
+> `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  
+>
+> `# Detect asymptotes and draw them in.  Note that Sage is not smart enough `  
+> `# to detect the asymptote at *x*=-1.  We'll learn how to add in this `
+> `# asymptote a bit later.`
+> `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )` 
 
 ## Multiple Plots On the Same Axes
 
