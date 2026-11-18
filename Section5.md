@@ -326,5 +326,5 @@ Note in the code above where we defined `area`, the plot option `fill=g`.  This 
 ### Plotting Surfaces and Volumes of Revolution
 ...
 
-<strong>Video: </strong>[revolution_plot3d](https://www.google.com/search?q=How+to+use+implicit_plot3d+in+SageMath&sca_esv=2aeedff93178b226&sxsrf=AKL5yDjyrdzLX5-JtjdW9QUYr5EuWl6xNA%3A1793808245456&ei=dVfratWhG8Xi0PEP68e2kAo&uact=5&oq=How+to+use+implicit_plot3d+in+SageMath&gs_lp=Egxnd3Mtd2l6LXNlcnAiJkhvdyB0byB1c2UgaW1wbGljaXRfcGxvdDNkIGluIFNhZ2VNYXRoMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABMgcQIRgKGKABSMVkUM8IWPlicAd4AJABAJgB9gGgAa0fqgEHMjEuMTIuM7gBA8gBAPgBAZgCKqAC2jLCAgoQABhHGNYEGLADwgIOEAAYgAQYigUYkQIYtAfCAgsQABiABBiKBRiRAsICCxAAGIAEGLEDGLQHwgIIEAAYgAQYtAfCAgUQABiABMICCxAAGIAEGIoFGIYDwgIGEAAYFhgewgIIEAAYFhgeGArCAgoQABiABBgNGLQHwgIHEAAYgAQYDcICBhAAGB4YDcICBRAAGO8FwgIIEAAYiQUYogTCAggQABiABBiiBMICBRAhGKsCmAMAiAYBkAYIkgcINy4yNi44LjGgB4i8AbIHCDAuMjYuOC4xuAeXMMIHBzMtMzEuMTHIB4EGgAgB&sclient=gws-wiz-serp#fpstate=ive&vld=cid:4fa9cbc8-65ed-4941-91a3-8392476be8d8_38e39b7a,vid:HFuGxht7U40,st:403)   
+<strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40)   
 
