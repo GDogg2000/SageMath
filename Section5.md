@@ -324,7 +324,74 @@ Often you would like to draw an image of two curves with the area between the tw
 Note in the code above where we defined `area`, the plot option `fill=g`.  This tells Sage to shade between the curve being plotted ($f$ in this case) to the curve defined by $g$.  Note that Sage will shade between the two curves regardless of which curve is on top or if the two curves cross.
 
 ### Plotting Surfaces and Volumes of Revolution
-...
+
+We can plot a surface of revolution by using the `revolution_plot3d` command.  There are 3 different ways to call this function.  In this section, we will focus on `revolution_plot3d(f, (trange))` where $f$ is a function located in the x-z plane and $tRange = (t, t_{min}, t_{max})$, where $t$ is the independent variable.  The other variations are document at SageMath [Surface of Revolution](https://doc.sagemath.org/html/en/reference/plot3d/sage/plot/plot3d/revolution_plot3d.html) documentation page.
+
+To see how this command works, let's look at an example.  First, let's define our function $f$.  Here, we will use $u$ as the independent variable, define our function $f$, and then plot in 2-space.
+
+>  `var('u')`  
+>  `f=1+u^2`
+>  `plot(f, (u,0,2)).show(xmin=-1,xmax=3, ymin=-1,ymax=6)`
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot1.png" alt="plot of a definite integral" width="350">
+</p>
+
+
+Now, let's use `revolution_plot3d` to plot about different axes.  In the above plot, it's important to note that the vertical axis is the z-axis, the horizontal axis is the x-axis, and y-axis is coming straight out of your computer screen.
+
+#### Example: Revolving Around the z-axis
+
+> `revolution_plot3d(f, (u,0,2))`
+
+By default, `revolution_plot3d` revolves around the z-axis.  The output below is what is produced and is what is expected, a parabaloid with vertex at (0, 0, 1).
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot2.png" alt="plot of a definite integral" width="350">
+</p>
+
+The following command also draws the curve being revolved and sets the aspect ratio so that all axes have the same scaling.  
+
+> `revolution_plot3d(f, (u,0,2), show_curve=True, opacity=0.7).show(aspect_ratio=(1,1,1))`  
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot3.png" alt="plot of a definite integral" width="350">
+</p>
+
+We can revolve around a different axis by using the parallel_axis option.
+
+#### Revolve Around the x-axis:
+> `from sage.plot.plot3d.plot3d import axes`  
+> `p =revolution_plot3d(f, (u,0,2), show_curve=True, opacity=0.7, parallel_axis = 'x', aspect_ratio=(3,1,1), axes=True)`
+> `a = axes(3,1.5, color='black')`
+> `show(p+a)`
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot4.png" alt="plot of a definite integral" width="350">
+</p>
+
+#### Revolve Around the y-axis:
+
+> `from sage.plot.plot3d.plot3d import axes`
+> `p =revolution_plot3d(f, (u,0,2), show_curve=True, opacity=0.7, parallel_axis = 'y', axes=True)`
+> `a = axes(3,1.5, color='black')`
+> `show(p+a)`
+
+<p align="center">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot5.png" alt="plot of a definite integral" width="350">
+</p>
+
+#### Controlling the Angle of Revolution
+
+In the plots above, the first parameter `(u,0,2)` controls the range of horizontal values that will drawn on the curve that is to be rotated.  By default, the angle of rotation is $2\pi$.  You can specify the angle of rotation by adding `(angle start, angle end)` immediatly after the `(u, 0, 2)` argument.
+
+For example, the following will give you the portion of the parabaloid that lives in the 3rd quadrant of the x-y plane.
+
+> `revolution_plot3d(f, (u,0,2), (pi/2, 3*pi/2), show_curve=True)`  
+
+
+
+
 
 <strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40)   
 

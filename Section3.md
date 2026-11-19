@@ -28,7 +28,7 @@ The way your axes look and are labelled are controlled primarily via the `gridli
   <img src="./Images/Section3Images/section3_plot1.png" alt="grindlines = major, frame = false" width="350">
 </p>
 
->> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = True, legend_label = 'Plot 2')`  
+> `plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = True, legend_label = 'Plot 2')`  
 
 <p align="center">
   <img src="./Images/Section3Images/section3_plot2.png" alt="grindlines = major, frame = false" width="350">
