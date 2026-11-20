@@ -1,4 +1,4 @@
-# Section 6:  Course Specific Applications -- Calculus III and Beyond
+# Section 6:  Course Specific Applications Beyond Calculus II
 
 In this section we'll take a look at applications that might be relevant to Calculus III and beyond.
 
@@ -40,9 +40,20 @@ In SageMath, we can easily compute the dot poduct and cross product of two vecto
   <img src="./Images/Section6Images/section6_vectorImage2.png" alt="plot of a definite integral" width="350">
 </p>
 
+You can also multiply a a vector by a matrix with appropriate size.  In the example below, we create a $3 \times 3$ matrix and multiply it with vector $\vec {v}$. Note that even though SageMath displays vectors as row vectors, $\vec {v}$ is a $3 \times 1$ vector.
 
-You can compute a dot product with ...
-You can compute a cross product with ...
+#### Example:  Matrix Times a Vector
+
+> `v=vector([1,3,-1])`
+> `M=matrix([  [1, 2, 1], [2, 0, -1] , [0,1, 1]  ])`
+> `show( LatexExpr( r"{M} \vec {v} = "), M*v)`
+
+Execute the above code and verify that you get the expected output.
+
+
+
+#### Example:  Finding Vector Normal To the Plane and Drawing the Picture
+
 In the following example, we'll vectors v and w along with the plane that is parallel to those two vectors.  Additionally, we'll compute the vector perpendicular to v and w and add it to the plot.
 
 <strong>Video: </strong>[Demonstration of this Example](https://www.youtube.com/watch?v=6MT-FghKbYc)
