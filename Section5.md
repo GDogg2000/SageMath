@@ -390,10 +390,7 @@ For example, the following will give you the portion of the parabaloid that live
 > `revolution_plot3d(f, (u,0,2), (pi/2, 3*pi/2), show_curve=True)`  
 
 
-
-
-
-<strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40) 
+In the following video, the use of revolution_plot3d is demonstrated. <br> <strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40) 
 
 And finally, just for fun, here's a little bit of code that draws a couple of donuts by revolving a circle about an axis.
 
@@ -424,4 +421,8 @@ And finally, just for fun, here's a little bit of code that draws a couple of do
 > `show(pTop + pBottom + a)`
 
 When you execute the above program, it will display the equations of the curve and then draw draw each donut -- the first revolved about the x-axis, the 2nd about the z-axis.  
+
+| Revolved About x-axis | Revolved About z-axis |
+| :---: | :---: |
+| ![A Donut](./Images/Section5Images/section5_donutPlot1.png) | ![A Donut](./Images/Section5Images/section5_donutPlot2.png) |
 
