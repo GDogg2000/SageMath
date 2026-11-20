@@ -393,5 +393,35 @@ For example, the following will give you the portion of the parabaloid that live
 
 
 
-<strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40)   
+<strong>Video: </strong>[revolution_plot3d](https://www.youtube.com/watch?v=HFuGxht7U40) 
+
+And finally, just for fun, here's a little bit of code that draws a couple of donuts by revolving a circle about an axis.
+
+> `# Draw two donuts by rotating a circle about 2 different axes.`
+> `from sage.plot.plot3d.plot3d import axes`
+> `var('y')`
+>
+> `# First convert circle to function form and display equations.`
+> `soln = solve( (x-2)^2 + (y-3)^2==1, y)`
+> `fBottom = soln[0].rhs()`
+> `fTop = soln[1].rhs()`
+> `show("fBottom = ", fBottom)`
+> `show("fTop = ", fTop)`
+> `print("")`
+>
+> `# Draw first donut by revolving about x-axis`
+> `pTop =revolution_plot3d(fTop, (x,1,3), show_curve=True, opacity=0.7, parallel_axis = 'x')`
+> `pBottom =revolution_plot3d(fBottom, (x,1,3), show_curve=True, opacity=0.7, parallel_axis = 'x')`
+> `a = axes(4,1.5, color='black')`
+> `show("Revolve Around x-axis:")`
+> `show(pTop + pBottom + a)`
+>
+> `# Draw second donut by revolving about y-axis.`
+> `# Add some different colors for fun.`
+> `show("Revolve Around z-axis:")`
+> `pTop = revolution_plot3d(fTop, (x,1,3), show_curve=True, opacity=0.7, parallel_axis = 'z', color='white')`
+> `pBottom =revolution_plot3d(fBottom, (x,1,3), show_curve=True, opacity=0.7, parallel_axis = 'z', color='red')`
+> `show(pTop + pBottom + a)`
+
+When you execute the above program, it will display the equations of the curve and then draw draw each donut -- the first revolved about the x-axis, the 2nd about the z-axis.  
 
