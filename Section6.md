@@ -1,6 +1,6 @@
 # Section 6:  Course Specific Applications Beyond Calculus II
 
-In this section we'll take a look at applications that might be relevant to Calculus III and beyond.
+In this section we'll take a look a a few features of SageMath that might be useful in Calculus III and beyond.
 
 
 ### Vectors, Dot Products, and Cross Products.  Plotting Vectors and Planes.
