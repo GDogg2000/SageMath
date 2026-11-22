@@ -94,6 +94,59 @@ In the following example, given a point and two vectors, we'll graph the plane t
 
 <strong>Video: </strong>[Demonstration of this Example](https://www.youtube.com/watch?v=6MT-FghKbYc)
 
+## Sequences and Series
+
+In SageMath, you define a sequence by defining a function.  For example, in the code below we define a sequence with the function $a(n)$, store the first 10 elements of the sequence in an array named *terms*, and then display the 1st ten elements of the sequence by displaying the contents of the array using the `show` command.
+
+### Defining a Sequence and Finding the Limit
+
+> `a(n) = (-1)^n / n`
+> `terms = [a(n) for n in (1..10)]` &emsp;   `# store the first 10 terms of sequence in array terms`
+> `show( terms )` &emsp; `# display the contents of array terms`
+
+We can find the limit of the sequence by executing the following command:
+
+> `limit( a(n), n=oo)`
+
+### Finite Sums and Plotting Sequences
+
+To find the a finite sum in a sequene, we can use the `sum` command with a `for` clause.  For example, to find the sum of the first 10 terms in the sequence defined by $a(n)$, we can execute:
+
+> `sum(a(n) for n in (1..10))` &emsp; `# output is -1627/2520`
+
+Interestingly enough, if we wanted to graph our sequence, we can also use the `sum` command by using a Graphics object as an argument to the sum command.  In SageMath, Sage defines `+` on `Graphics` objects to comine them into one plot, so `sum(...)` is just repeated addition of plots.  We construct `point(n, a(n))` as the argument to our show command and loop through the elements we would like to plot.  Here's the code:
+
+> `sequencePlot = sum( point( (n, a(n)) ) for n in (1..20))`
+> `show(sequencePlot, title="The Sequence {a(n)}")`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_sequencePlot1.png" alt="plot of a definite integral" width="350">
+</p>
+
+### Finite and Infinite Series
+
+We can compute the sum of both finite and infinite series using the `sum` command.  `sum`, like `integral` has the `hold=True` as an option.  The following example demonstrates computing both finite an infinte series and displaying the results.
+
+> `show( sum( (1/2)^n,n,1,3, hold=True) == sum( (1/2)^n,n,1,3) )`
+> `show( sum( (1/2)^n,n,1,oo, hold=True) == sum( (1/2)^n,n,1,oo) )`
+> `show( sum( (-1)^(n+1)*(1/n),n,1,3, hold=True) == sum( (-1)^(n+1)*(1/n),n,1,3) )`
+> `show( sum( (-1)^(n+1)*(1/n),n,1,oo, hold=True) == sum( (-1)^(n+1)*(1/n),n,1,oo) )`
+> `show( sum( (1/n),n,1,3, hold=True) == sum( (1/n),n,1,3) )`
+> `# divergent series -- show( sum( (1/n),n,1,oo, hold=True) == sum( (1/n),n,1,oo) )`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_seriesOutput1.png" alt="infinite series output" width="350">
+</p>
+
+It's worth noting in the last example, the final computation is commented out.  This is because the series is divergent and if you try to execute that command it will cause a runtime error.
+
+
+
+
+
+
 
 ## Linear Algebra
 
