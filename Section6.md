@@ -199,9 +199,84 @@ Here is an example where we graph $f(x)=sin(x)$ along with the odd Taylor Polyno
   <img src="./Images/Section6Images/section6_taylorImage3.png" alt="infinite series output" width="450">
 </p>
 
+### Partial Derivatives
+
+In SageMath, when you use `diff()` or its synonyum `derivative()` and name the variable you want to differentiate with respect to, Sage treats all other variables as constants.  To experiment, try the following:
+
+> `var('x y z')`
+> `f = x^2*y^3 + sin(x*y) + z*x`  
+
+** First Partials: **
+
+> `diff(f, x)` &emsp; `# ∂f/∂x`
+> `diff(f, y)` &emsp; `# ∂f/∂y`
+> `f.diff(z)` &emsp; `# method form, same idea`
+
+** Higher Order and Mixed Partials:**
+
+> `diff(f, x, 2)` &emsp; `# ∂²f/∂x²`
+> `diff(f, x, y)` &emsp; `# differentiate by x, then y`
+> `diff(f, x, 2, y, 1)` &emsp; `# twice by x, then once by y`
+
+** Evaluating at a Point **
+
+To differentiate at a point, differentiate first, then evalute:
+
+> `fx = diff(f, x)`
+> `fx(x=1, y=pi, z=0)`
+
+Note that if you define the function with arguments, the derivative stays as a callable function.
+
+> `g(x, y) = x^2*y + y^3`
+> `gx = diff(g, x)`  
+> `show( "gx: ", gx )`  &emsp; ` # gx: (x, y) |--> 2*x*y`
+> `show("gx(1,2) = ", gx(1,2))`  &emsp; `# gx(1,2) = 4`
+
+** The Gradient, Hessian, and Jacobian **
+
+There are methods to compute the gradient and hessian of a function.
+
+> `f.gradient([x, y, z])`&emsp; `# vector of first partials`
+> `f.hessian()`&emsp; `# matrix of second partials`
+
+To compute the Jacobian of a vector valued function, use `jacobian(...)`.
+
+> `var('v')`
+> `v=[x^2*y, x + sin(y)]`
+> `jacobian(v, [x, y])`
 
 
+### Double Integrals
 
+Similar to derivative, SageMath has no separate double integral command.  Instead, you nest `integral()` calls, applying the inner integral first.
+
+Suppose we wanted to compute $\int_0^2 \int_1^3 xy^2 \, dy \, dx$.
+
+We could type:
+> `var('x y')`
+> `f = x*y^2`
+> `inner = integral(f, y, 1, 3)`  &emsp; `# integrate over y first: 26/3*x`
+> `integral(inner, x, 0, 2)` &emsp; `# 52/3`
+
+Or, we could replace the last two lines with the single line:
+
+> `integral(integral(f, y, 1, 3), x, 0, 2)`
+
+Sometimes the limits of integraion can depend on the outer variable.  For example, if we were to integrate $f$ over the triangle $0 \leq y \leq x, 0 \leq x \leq 1$, we would want to compute $\int_0^1 \int_0^x  xy^2 \,  \, dy dx$  .  
+
+We could compute this integral by typing:  
+
+`integral(integral(f, y, 0, x), x, 0, 1)` &emsp;    `# 1/15`
+
+Note that the `hold=True` option works with double integrals as well.  Just be sure to hold the result of each integral.  
+
+For example, try executing:
+
+> `show( integral(integral(f, y, 0, x, hold = True), x, 0, 1, hold = True) == integral(integral(f, y, 0, x, hold = True), x, 0, 1)  ) `
+
+## Differential Equations
+
+???
 
 
 
@@ -209,6 +284,3 @@ Here is an example where we graph $f(x)=sin(x)$ along with the odd Taylor Polyno
 
 ???
 
-## Differential Equations
-
-???
