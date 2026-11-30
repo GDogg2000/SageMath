@@ -26,4 +26,76 @@ If you've made it this far, you know enough to start exploring CoCalc on your ow
 
 ## Installing on Your Own Machine
 
-While CoCalc may seem a little complicated at first, once you are familiar it is relatively straightforward.  A downside to CoCalc is that it requires that you are connected to the internet, which might not always be possible.  Another option is to install SageMath on your own machine.  How you install is dependent upon your operating system, and the process is a bit more daunting than getting started in CoCalc, but if you are interested in doing a personal install, you can find directions at the [Sage Installation Guide](https://doc.sagemath.org/html/en/installation/index.html).
+While CoCalc may seem a little complicated at first, once you are familiar it is relatively straightforward.  A downside to CoCalc is that it requires that you are connected to the internet, which might not always be possible.  Another option is to install SageMath on your own machine.  How you install is dependent upon your operating system, and the process is a bit more daunting than getting started in CoCalc, but if you are interested in doing a personal install, you can find directions at the [Sage Installation Guide](https://doc.sagemath.org/html/en/installation/index.html). Because the specific directions depend upon your set-up and how you want to access SageMath, there are countless of different ways to set-up.  To keep it simple, I will explain the set-up I used on my computer.  But, let it be known that I tended to use CoCalc due to the fact that it was indeed simpler.
+
+### WSL Set-Up on Windows 11 Machine, Jupyter Notebook in VS Code, Running VS Code *inside* WSL
+
+### 1.  Enable WSL on YOur Machine
+1.  Enable Windows Subsystem for Linux (WSL) and install Ubuntu as described on the following page (https://doc.sagemath.org/html/en/installation/index.html#).
+
+### 2. Connect VS Code to WSL
+1. In VS Code, nnstall the **WSL** extension (Microsoft) if you don't have it.
+2. Press `Ctrl+Shift+P` and run **WSL: Open Folder in WSL…** (or **WSL: Connect to WSL**). Pick or create a project folder, such as `~/sage-projects`.
+3. The bottom-left corner of the window should now show **WSL: <distro>**.
+4. Open the Extensions panel. The **Jupyter** and **Python** extensions need to be installed in WSL too. Click **Install in WSL: <distro>** on each one.
+
+### 3. Create a notebook
+- Press `Ctrl+Shift+P` and run **Create: New Jupyter Notebook**. Or create a file named `test.ipynb` in the Explorer and open it.
+- Save it into your WSL project folder.
+
+### 4. Select the Sage kernel
+Click **Select Kernel** at the top right of the notebook, then **Jupyter Kernel…**. Look for **SageMath x.y**. If it appears, choose it and skip to step 5.
+
+### 4. If Sage isn't listed
+Check how you installed Sage. In a WSL terminal (the VS Code terminal works), run:
+
+```bash
+jupyter kernelspec list
+sage -c "print(version())"
+```
+
+- **Installed with conda/mamba** (e.g. `mamba create -n sage sage`): choose **Python Environments…** as the kernel source and pick the `sage` environment. If it complains about `ipykernel`, run `mamba install -n sage ipykernel`. To register it as a named kernel, run:
+  ```bash
+  conda activate sage
+  python -m ipykernel install --user --name sagemath --display-name "SageMath"
+  ```
+- **Installed with apt** (`sudo apt install sagemath`): the kernel is usually registered already, though the apt version may be old. If it isn't, run `sage -n jupyter --generate-config` once. Or register it manually:
+  ```bash
+  sudo jupyter kernelspec install --user $(sage -c "from sage.env import SAGE_VENV; print(SAGE_VENV)")/share/jupyter/kernels/sagemath
+  ```
+  The exact path varies by version. `sage -sh -c "jupyter kernelspec list"` shows the kernels Sage knows about.
+- **Alternative (always works):** in a WSL terminal, run `sage -n jupyter --no-browser`. Copy the `http://localhost:8888/...token=...` URL it prints. In VS Code, choose **Select Kernel → Existing Jupyter Server… → Enter the URL**, paste it, and pick the Sage kernel.
+
+After registering a kernel, reload the window (**Developer: Reload Window**) so it shows up.
+
+### 5. Test it
+In a cell, run `Shift+Enter`:
+
+```python
+version()
+```
+
+```python
+x = var('x')
+integrate(sin(x)**2, x)
+```
+
+### 6. Latex Display
+
+Finally, one issue I had was that in VSCode, SageMath was not displaying formatted Latex.  To test, try typing `show( integrate(x^2,x,1,3,hold=True))`.  If your output shows formatted math, you may ignore the rest of this section.  If instead, you are seeing text wrapped in `\(...\)`, you are seeing that Sage outputting the math in LaTex, expecting MathJax to render it, but VS Code's HTML renderer doesn't run MathJax and so you are seeing the raw LaTeX.  To change which format VS COde prefers, you will change the `notebook.displayOrder` setting.
+
+**Steps:**
+1. Press `Ctrl+Shift+P`, choose **Preferences: Open User Settings (JSON)**.
+2. Add this line inside the outer `{ }`:
+
+```json
+"notebook.displayOrder": ["text/latex", "image/png", "image/svg+xml", "text/html", "text/plain"],
+```
+
+3. Reload the window (`Ctrl+Shift+P` → **Developer: Reload Window**) and run the cell again.
+
+From then on, any output that includes a `text/latex` version renders as math by default. Outputs that don't include one (plots, plain text) still fall back to the other formats in the list. Image formats ahead of HTML so Sage plots keep showing as pictures.
+
+If you only want this setting for this one project, put the same line in `.vscode/settings.json` in that folder instead of your user settings.
+
+

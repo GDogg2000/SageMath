@@ -140,7 +140,64 @@ We can compute the sum of both finite and infinite series using the `sum` comman
   <img src="./Images/Section6Images/section6_seriesOutput1.png" alt="infinite series output" width="350">
 </p>
 
-It's worth noting in the last example, the final computation is commented out.  This is because the series is divergent and if you try to execute that command it will cause a runtime error.
+Note that in the code above, the final computation is commented out.  This is because the series is divergent -- if you try to execute that command it will cause a runtime error.
+
+### Taylor Series
+
+To compute the Taylor series of a function, use either .talyor() or .series().  These two functions are very similar, but differ slightly.  Before we discuss the difference, let's look at a quick example.
+
+When you execute the following:
+>  `f=exp(x)`
+>  `tp = f.taylor(x,0,5)` &emsp; `# .taylor(var, center, degree)`
+>  `show(tp)`
+>  `ts = f.series(x==0, 5)` &emsp; `# .series( var == center, degree)`
+>  `show(ts)`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_taylorImage1.png" alt="infinite series output" width="350">
+</p>
+
+So, we can see from the code above that the arguments to the function .taylor() and .series() take on a slightly different form.  The outputs differ as well: .taylor() returns a symbolic polynomial whereas .series() returns a symbolic series object that includes the $O(x^n)$ term.  Not apparent from the output is that the result is computed with a different backend: .taylor() is computed with Maxima (a Python library), whereas .series() is computed using SageMath specialized libraries.  Thus, it might be possible that .taylor() could be computed in some instance where .series() cannot and vice-versa.  Finally, because .taylor() returns an ordinary expression, it's result may be used directly whereas .truncate() may need to be applied to the result of .series() in order to use the result.
+
+### Taylor Series Examples
+
+#### Example: Using .truncate() with .series()
+
+> `f=exp(x)`
+> `tp = f.series(x==0,6)`
+> `show(tp)`  &emsp; `# show the taylor series`
+> `show(tp.truncate())`  &emsp; `# show the truncated taylor series`
+> `print()`
+> `show("tp(x=1) will cause a runtime error.")`
+> `show("tp.truncate()(x=1) will work.  The output is:  ", tp.truncate()(x=1))`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_taylorImage2.png" alt="infinite series output" width="350">
+</p>
+
+
+#### Example: Plotting Taylor Series
+
+Here is an example where we graph $f(x)=sin(x)$ along with the odd Taylor Polynomials 3 through 9.
+
+>  `f=3*sin(x)`
+>  `fPlot=plot(f,(x,-2*pi,2*pi), color='black', thickness=3, legend_label = "f(x)=3*sin(x)", zorder=10)`
+>  `maxDegree = 9`
+>  `plotColors = rainbow(maxDegree+1)`
+>
+>  `for n in range(3, maxDegree + 1, 2):`
+>  &emsp; `    ts=f.taylor(x,0,n)`
+>  &emsp; `    label = "P" + str(n) +"(x)"`
+>  &emsp; `    fPlot = fPlot + plot(ts,(x,-7,7), thickness=2, color=plotColors[n], legend_label = label)`
+>
+>  `fPlot.show(ymin=-8.5, ymax=8.5)`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_taylorImage3.png" alt="infinite series output" width="450">
+</p>
 
 
 
