@@ -120,6 +120,7 @@ Interestingly enough, if we wanted to graph our sequence, we can also use the `s
 > `show(sequencePlot, title="The Sequence {a(n)}")`
 
 **The output is:** 
+
 <p align="center">
   <img src="./Images/Section6Images/section6_sequencePlot1.png" alt="plot of a definite integral" width="350">
 </p>
@@ -136,6 +137,7 @@ We can compute the sum of both finite and infinite series using the `sum` comman
 > `# divergent series -- show( sum( (1/n),n,1,oo, hold=True) == sum( (1/n),n,1,oo) )`
 
 **The output is:** 
+
 <p align="center">
   <img src="./Images/Section6Images/section6_seriesOutput1.png" alt="infinite series output" width="350">
 </p>
@@ -276,8 +278,69 @@ For example, try executing:
 
 ## Differential Equations
 
-???
+### Slope Fields and Vector Fields
 
+A common way to visualize solutions to a 1st order differential equation is to draw a slope field.  For example, suppose we wanted to visualize the solutions to the differential equation $\frac{dy}{dx}=f(x,y)$ where $f(x,y)=y(1-y)$. We can use SageMath to plot the slope field using the following commands:
+
+> `var('x y')`
+> `plot_slope_field(y*(1 - y), (x, 0, 5), (y, -1, 2))`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_slopeFieldImage1.png" alt="infinite series output" width="450">
+</p>
+
+We can add arrows to show the direction of motion by adding some options as follows:
+
+> `plot_slope_field(y*(1 - y), (x, 0, 5), (y, -1, 2), headaxislength=3, headlength=3)`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_slopeFieldImage2.png" alt="infinite series output" width="450">
+</p>
+
+We can draw a vector field for a vector valued function using the `plot_vector_field` command.  For example, to plot the vector field for the function $\vec{f}(x,y) = \begin{bmatrix} \sin x \\ \cos y \end{bmatrix}$. 
+
+We could type: 
+
+> `var('x y')`
+> `plot_vector_field((sin(x), cos(y)), (x, -3, 3), (y, -2, 2), plot_points = 15)`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_vectorFieldPlot1.png" alt="infinite series output" width="450">
+</p>
+
+The direction of each vector is the same as the function value and the length of each vector is a rough representation of the magnitude of that vector.  The option `plot_points = 15` says to plot 15 vectors horizontally and 15 vectors vertically (a total of 225 vectors).   
+
+### Solving Differential Equations Using `desolve(...)`
+
+You can solve a a 1st or 2nd order ODE, including IVP and BVP using `desolve(...)`.  The command is as follows:
+> `desolve(`
+> &emsp; `de,`
+> &emsp; `dvar,`
+> &emsp; `ics=None,`
+> &emsp; `ivar=None,`
+> &emsp; `show_method=False,`
+> &emsp; `contrib_ode=False,`
+> &emsp; `algorithm='maxima'`
+> `)`
+
+To use, you'll need to declare the unknown as a function first:
+
+> `t=var('t')`
+> `y=function('y')(t)`
+
+Then, you can solve 1st and 2nd order ODE's as follows:
+
+> `# first order: y' + 2y = e^t`
+> `show( desolve(diff(y, t) + 2*y == exp(t), y, ivar=t) )`
+>
+> `# with initial condition y(0) = 1`
+> `show( desolve(diff(y, t) + 2*y == exp(t), y, ics=[0, 1], ivar=t) )`
+>
+> `# second order IVP: y(0) = 1, y'(0) = 0`
+> `show( desolve(diff(y, t, 2) + 3*diff(y, t) + 2*y == 0, y, ics=[0, 1, 0], ivar=t) )`
 
 
 ## Linear Algebra
