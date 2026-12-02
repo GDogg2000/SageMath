@@ -160,7 +160,7 @@ When you execute the following:
   <img src="./Images/Section6Images/section6_taylorImage1.png" alt="infinite series output" width="350">
 </p>
 
-So, we can see from the code above that the arguments to the function .taylor() and .series() take on a slightly different form.  The outputs differ as well: .taylor() returns a symbolic polynomial whereas .series() returns a symbolic series object that includes the $O(x^n)$ term.  Not apparent from the output is that the result is computed with a different backend: .taylor() is computed with Maxima (a Python library), whereas .series() is computed using SageMath specialized libraries.  Thus, it might be possible that .taylor() could be computed in some instance where .series() cannot and vice-versa.  Finally, because .taylor() returns an ordinary expression, it's result may be used directly whereas .truncate() may need to be applied to the result of .series() in order to use the result.
+So, we can see from the code above that the arguments to the function .taylor() and .series() take on a slightly different form.  The outputs differ as well: .taylor() returns a symbolic polynomial whereas .series() returns a symbolic series object that includes the $O(x^n)$ term.  Not apparent from the output is that the result is computed with a different backend: .taylor() is computed with Maxima (a computer algebra system written in Lisp that SageMath calls), whereas .series() is computed using SageMath specialized libraries.  Thus, it might be possible that .taylor() could be computed in some instance where .series() cannot and vice-versa.  Finally, because .taylor() returns an ordinary expression, it's result may be used directly whereas .truncate() may need to be applied to the result of .series() in order to use the result.
 
 ### Taylor Series Examples
 
@@ -342,12 +342,63 @@ Then, you can solve 1st and 2nd order ODE's as follows:
 > `# second order IVP: y(0) = 1, y'(0) = 0`
 > `show( desolve(diff(y, t, 2) + 3*diff(y, t) + 2*y == 0, y, ics=[0, 1, 0], ivar=t) )`
 
+### Plotting Solutions Along With the Slope-Field
+
+`desolve` returns an expression that is the solution to a differential equation.  We can plot this expression or assign it to a function to evaluate the solution at different values.
+
+**Example:  Plotting a Solution to An IVP**  
+
+> `t = var('t'); y = function('y')(t)` &emsp;  `# declare variable t and function variable y(t)`
+>
+> `y(t) = desolve(diff(y, t) + 2*y == exp(t), y, ics=[0, 1], ivar=t)`
+> `plot(y(t), (t, 0, 3), thickness=3).show(xmin=0,xmax=3,ymin=-2, ymax=7)`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_deSolnPlot1.png" alt="infinite series output" width="450">
+</p>
+
+
+**Example:  Plotting a Solution Along with a Slope-Field**  
+
+> `t, Y = var('t, Y'); y = function('y')(t)` &emsp; `# declare variable t and function variable y(t)`
+>
+> `y(t) = desolve(diff(y, t) + 2*y == exp(t), y, ics=[0, 1], ivar=t)`
+> `s1 = plot(y(t), (t, 0, 4), thickness=3)`
+> `slopeFieldPlot = plot_slope_field( exp(t) - 2*Y, (t,0,3), (Y,-2,7))`
+> `show(slopeFieldPlot + s1,xmin=0, xmax=3,ymin=-2, ymax=7 )`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_deSolnPlot2.png" alt="infinite series output" width="450">
+</p>
+
+
+**Example:  Plotting a Several Solutions Along with a Slope-Field**  
+> `t, Y = var('t, Y'); y = function('y')(t)` &emsp;  `# declare variable t and function variable y(t)`
+> `yMin = -3; yMax = 8`
+> `plotColors = rainbow(yMax - yMin)`
+>
+> `thePlot = plot_slope_field( exp(t) - 2*Y, (t,0,3), (Y,yMin,yMax)) # start with a slope-field plot`
+>
+> `#use a loop to vary the initial condition and build the plot`
+> `for initialValue in range(yMin, yMax, 2):`
+> &emsp;`    sol = desolve(diff(y, t) + 2*y == exp(t), y, ics=[0, initialValue], ivar=t)`
+> &emsp;`    thePlot += plot(sol, (t, 0, 4), thickness=3, color=plotColors[initialValue - yMin])`
+>
+> `show(thePlot, xmin=0, xmax = 3, ymin=yMin, ymax=yMax )`
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_deSolnPlot3.png" alt="infinite series output" width="450">
+</p>
+
 
 ## Linear Algebra
 
 ### Creating Objects.  Basic Tools.
 
-SageMath has built-in object types for both matrices and vectors.  We can create a $3X2$ matrix $A$, a $2X3$ matrix $B$, and a $3X1$ vector v in SageMath print the matrices as follows:
+SageMath has built-in object types for both matrices and vectors.  We can create a $3\times2$ matrix $A$, a $2\times3$ matrix $B$, and a $3\times1$ vector v in SageMath print the matrices as follows:
 
 > `A=matrix(QQ, [ [1,3], [-1,4],[2,2] ] )`
 > `B=matrix(QQ, [ [1,0,4], [-1, -1, 2], [2, -2, 6]     ] )`
@@ -412,11 +463,11 @@ The following examples demonstrate many of the various operations that can be pe
 > `v = vector(QQ, [3,-1])`
 > 
 > `show( "A = " + latex(A) + ", B = " + latex(B) + ", C = " + latex(C) + LatexExpr(r", \vec{v} = ") + latex(v.column()) )`
-> `show( "B + C = " + latex(B + C) )` &emsp;  `# B+C
-> `show("A" + LatexExpr(r"\vec{v} = ") + latex( (A*v).column() ) )` &emsp;  `# A*v
+> `show( "B + C = " + latex(B + C) )` &emsp;  `# B+C`
+> `show("A" + LatexExpr(r"\vec{v} = ") + latex( (A*v).column() ) )` &emsp;  `# A*v`
 > `result = B*C`
-> `show("BC = " + latex(B*C))` &emsp;  `# B*C
-> `show("4B = " + latex(4*B))` &emsp;  `# scalar multiplication
+> `show("BC = " + latex(B*C))` &emsp;  `# B*C`
+> `show("4B = " + latex(4*B))` &emsp;  `# scalar multiplication`
 > `show( LatexExpr("B^{-1} = ") + latex(B.inverse()))` &emsp;  `# inverse of a matrix`
 > `show( LatexExpr("A^{T} = "+ latex(A.transpose())))` &emsp;  `# transpose of a matrix`
 > `show( "det(C) = " + latex( C.det() ))` &emsp;  `# determinant of a matrix`  
