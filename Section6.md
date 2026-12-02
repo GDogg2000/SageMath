@@ -345,5 +345,81 @@ Then, you can solve 1st and 2nd order ODE's as follows:
 
 ## Linear Algebra
 
-???
+### Creating Objects.  Basic Tools.
+
+SageMath has built-in object types for both matrices and vectors.  We can create a $3X2$ matrix $A$, a $2X3$ matrix $B$, and a $3X1$ vector v in SageMath print the matrices as follows:
+
+> `A=matrix(QQ, [ [1,3], [-1,4],[2,2] ] )`
+> `B=matrix(QQ, [ [1,0,4], [-1, -1, 2], [2, -2, 6]     ] )`
+> `v=vector(QQ, [3,-2,1])`  
+> `show("A = ", A)`
+> `show("B = ", B)`
+> `show("v = ", v)`
+
+By default, vectors will be shown as row vectors.  If you would prefer to see the vector as a column vector, you can change the last line above to:
+
+> `show("v = ", v.column() )`
+
+The "QQ" indicates that our base ring choice is rationals (matrix entries will always be rational numbers).  Other choices are ZZ (integers), RR (real numbers, 53-bit precision), SR (Symbolic Ring -- allows entries like sqrt(2)), AA (Real Algebraic Numbers -- allows exact work with real roots like $\sqrt{2}$) among others.  See SageMath documentation for a complete list.  The base ring may be ommitted, and in that case Sage will choose automatically based upon the contents of the array.  To check what the base ring is, you can type something like `A.base_ring()`, and if you want to change the base ring, you can type something like `A.change_ring(ZZ)`.
+
+The following examples show some of the more common features you'll use when working with vectors and matrices.
+
+> `I3 = identity_matrix(QQ, 3)` &emsp; `# create a 3X3 identity matrix`
+> `O3X2 = zero_matrix(QQ, 3,2)` &emsp; `# create a 3X2 zero matrix`
+> `show(B*v)` &emsp; `multiply matrix and vector and show result`
+> `show(B*A)` &emsp; `multiply matrix with matrix and show result`
+> `Bv = B.augment(v, subdivide=True)` &emsp; `# augment B with v.  subdivide=True draws a dividing line`
+> `Bv.rref()` &emsp; `# outpus rref of Bv.  Bv remains unchanged.`
+> `B.solve_right(v)` &emsp; `# solve Bx = v`
+
+Note that with the `solve_right()` method, if there infinitely many solutions, only one will be returned.  If there are no solutions, an error will be raised.
+
+### Row Operations
+
+Row operations will **change the matrix** to which they're applied, so if you want to keep the original matrix intact, make and work on a copy.
+
+**Important:** Remember in SageMath, counting always starts at zero.  So, what a mathematician would typically call the 1st row is the 0th row in Sage.
+
+#### Example: Elementary Row Operations
+
+In the following example, will make a copy of matrix B and then use row operations to transform the matrix into rref() form, showing the results along the way.
+
+> `M = copy(B)`
+> `show(M)`
+>
+> `M.add_multiple_of_row(1, 0, 1)` &emsp; `# 1*R0 + R1 -> R1`
+> `M.add_multiple_of_row(2,0,-2)` &emsp;  `# -2*R0 + R2 -> R2`
+> `show(M)`
+>
+> `M.rescale_row(1,-1)` # -1*R1 -> R1
+> `M.add_multiple_of_row(2, 1, 2)` &emsp;  `# 2*R1 + R2 -> R2`
+> `show(M)`
+> `M.rescale_row(2, -1/14)` &emsp;  `# -1/14*R3 -> R3`
+> `show(M)`
+> `M.add_multiple_of_row(0,2,-4)` &emsp;   `# -4*R2 + R0 -> R0`
+> `M.add_multiple_of_row(1, 2, 6)` &emsp;  `# 6*R2 + R1 -> R1`
+> `show(M)`
+
+### Matrix Algebra and Matrix Operations
+
+The following examples demonstrate many of the various operations that can be performed with matrices.
+
+#### Example: Matrix Algebra and Matrix Operations
+
+> `A = matrix(QQ, [ [1,3], [-1,4],[2,2] ] )`
+> `B = matrix(QQ, [ [1,0,4], [-1, -1, 2], [2, -2, 6]  ] )`
+> `C = matrix(QQ, [ [2,1,1], [4,-3,1], [1,-1,2]] )`
+> `v = vector(QQ, [3,-1])`
+> 
+> `show( "A = " + latex(A) + ", B = " + latex(B) + ", C = " + latex(C) + LatexExpr(r", \vec{v} = ") + latex(v.column()) )`
+> `show( "B + C = " + latex(B + C) )` &emsp;  `# B+C
+> `show("A" + LatexExpr(r"\vec{v} = ") + latex( (A*v).column() ) )` &emsp;  `# A*v
+> `result = B*C`
+> `show("BC = " + latex(B*C))` &emsp;  `# B*C
+> `show("4B = " + latex(4*B))` &emsp;  `# scalar multiplication
+> `show( LatexExpr("B^{-1} = ") + latex(B.inverse()))` &emsp;  `# inverse of a matrix`
+> `show( LatexExpr("A^{T} = "+ latex(A.transpose())))` &emsp;  `# transpose of a matrix`
+> `show( "det(C) = " + latex( C.det() ))` &emsp;  `# determinant of a matrix`  
+
+
 
