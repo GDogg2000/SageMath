@@ -395,6 +395,43 @@ Then, you can solve 1st and 2nd order ODE's as follows:
 
 ### Laplace Transform
 
+In SageMath, the command `laplace(expr, t, s)` will transform *expr* from a function of $t$ to a function os $s$.  Let's use the Laplace Tranform and the facilities of SageMath to solve the IVP $y'(t) + 2y = e^{t}, y(0)=1$.
+
+#### Example: Solving an ODE Using the Laplace Transform
+
+> `t, s, Y = var('t s Y')`
+> `y = function('y')(t)`
+>
+> `ode = diff(y, t) + 2*y == exp(t)`
+>
+> `# Step 1: transform both sides`
+> `left = laplace(ode.lhs(), t, s)`
+> `right = laplace(ode.rhs(), t, s)`
+> `show(left == right)`
+>
+> `# Step 2: put in y(0) = 1 and call the unknown transform Y`
+> `eqn = (left == right)`
+> `eqn = eqn.subs({laplace(y, t, s): Y})` &emsp; `# name the unknown transform Y`
+> `eqn = eqn.subs( {y.subs(t=0): 1} )`  &emsp; `# sub in initial condition y(0) = 1`
+> `show(eqn)` &emsp; `# s*Y + 2*Y - 1 == 1/(s - 1)`
+>
+> `# Step 3: solve for Y(s)`
+> `Ys = solve(eqn, Y)[0].rhs()`
+> `show(Ys)`
+>
+> `# Step 4: Show the partial fractions`
+> `show(Ys.partial_fraction(s))`
+>
+> `# Step 5: invert`
+> `sol = inverse_laplace(Ys, s, t)`
+> `show(sol)  # e^t/3 + (2/3)e^(-2t)`
+
+Note that SageMath does have the command `desolve_laplace`, however that command can fail when Maxima needs additional assumptions.  Indeed, in this case, if you try to execute:
+
+> `t = var('t'); y = function('y')(t)`
+> `desolve_laplace(diff(y, t) + 2*y == exp(t), y, ics=[0, 1], ivar=t)`
+
+an error will occur.
 
 ## Linear Algebra
 
