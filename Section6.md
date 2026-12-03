@@ -393,6 +393,8 @@ Then, you can solve 1st and 2nd order ODE's as follows:
   <img src="./Images/Section6Images/section6_deSolnPlot3.png" alt="infinite series output" width="450">
 </p>
 
+### Laplace Transform
+
 
 ## Linear Algebra
 
