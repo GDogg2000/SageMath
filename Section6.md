@@ -1,6 +1,6 @@
 # Section 6:  Course Specific Applications Beyond Calculus II
 
-In this section we'll take a look a a few features of SageMath that might be useful in Calculus III and beyond.
+In this section we'll take a look a few features of SageMath that might be useful in Calculus III and beyond.
 
 
 ### Vectors, Dot Products, and Cross Products.  Plotting Vectors and Planes.
@@ -9,7 +9,7 @@ In SageMath, you can create a vector with the `vector` command.
 
 #### Example: Defining Vectors, Addition, Subtraction, and Scalar Multiplication
 
-In this example, we define two vectors and then performa addition, subtraction, and scalar multiplication using these vectors.
+In this example, we define two vectors and then perform addition, subtraction, and scalar multiplication using these vectors.
 
 > `v=vector([1,3,-1])`
 > `u=vector([2,sqrt(5)-3,1])`
@@ -20,19 +20,19 @@ In this example, we define two vectors and then performa addition, subtraction, 
 > `show("v - u = ", u-v)`
 > `show("sqrt(2)*v = ", sqrt(2)*v)`
 
-**The ouput is:**
+**The output is:**
 <p align="center">
   <img src="./Images/Section6Images/section6_vectorImage1.png" alt="plot of a definite integral" width="350">
 </p>
 
 #### Example: Dot Product and Cross Product
 
-In SageMath, we can easily compute the dot poduct and cross product of two vectors.
+In SageMath, we can easily compute the dot product and cross product of two vectors.
 
 > `v=vector([1,3,-1])`
 > `u=vector([2,sqrt(5)-3,1])`
 > 
-> `show( LatexExpr(r"\vec {v} \cdot \vec {u} = "), > `v.dot_product(u))`
+> `show( LatexExpr(r"\vec {v} \cdot \vec {u} = "), v.dot_product(u))`
 > `show( LatexExpr(r"\vec {v} \times \vec {u} = "), v.cross_product(u))`
 
 **The output is:** 
@@ -40,7 +40,7 @@ In SageMath, we can easily compute the dot poduct and cross product of two vecto
   <img src="./Images/Section6Images/section6_vectorImage2.png" alt="plot of a definite integral" width="350">
 </p>
 
-You can also multiply a a vector by a matrix with appropriate size.  In the example below, we create a $3 \times 3$ matrix and multiply it with vector $\vec {v}$. Note that even though SageMath displays vectors as row vectors, $\vec {v}$ is a $3 \times 1$ vector.
+You can also multiply a vector by a matrix with appropriate size.  In the example below, we create a $3 \times 3$ matrix and multiply it with vector $\vec {v}$. Note that even though SageMath displays vectors as row vectors, $\vec {v}$ is a $3 \times 1$ vector.
 
 #### Example:  Matrix Times a Vector
 
@@ -64,10 +64,10 @@ In the following example, given a point and two vectors, we'll graph the plane t
 > `# create a plot of the given vectors and the point`
 > `pPlot = plot( point(P, size = 150, color='red'))`
 > `vPlot = plot(v, start = P, color = 'red', thickness=8)`
-> `wPlot = plot(w, start=P, color='red', thickness=8)> `
+> `wPlot = plot(w, start=P, color='red', thickness=8)`
 > `givenVectorPlot = vPlot + wPlot + pPlot`
 >
-> `# create a plot for the line through point P parallel through v and a plot`
+> `# create plots of the line through point P parallel through v and a plot`
 > `# for the line through w and parallel to w`
 > `var('s, t') # parameters for the parametric plot`
 > `vLinePlot = parametric_plot3d(P + v*s, (s,-3,3), color = 'lime', thickness = 2, opacity = .2)`
@@ -77,7 +77,7 @@ In the following example, given a point and two vectors, we'll graph the plane t
 > `# equation of the plane.`
 > `planePlot = parametric_plot3d(P + v*s + w*t, (s, -3,3), (t,-3,3), color = 'coral', opacity = .6)`
 >
-> `# find the normal vector to the plane.  Than create a plot for that vector so`
+> `# find the normal vector to the plane.  Then create a plot for that vector so`
 > `# it can be added to the picture.`
 > `n = v.cross_product(w)`
 > `nPlot = plot(.5*n, start = P, color = 'red', thickness=8) # normal vector is a little long, so scale by 1/2`
@@ -96,7 +96,7 @@ In the following example, given a point and two vectors, we'll graph the plane t
 
 ## Sequences and Series
 
-In SageMath, you define a sequence by defining a function.  For example, in the code below we define a sequence with the function $a(n)$, store the first 10 elements of the sequence in an array named *terms*, and then display the 1st ten elements of the sequence by displaying the contents of the array using the `show` command.
+In SageMath, you define a sequence by defining a function.  For example, in the code below we define a sequence with the function $a(n)$, store the first 10 elements of the sequence in an array named *terms*, and then display the first ten elements of the sequence by displaying the contents of the array using the `show` command.
 
 ### Defining a Sequence and Finding the Limit
 
@@ -110,11 +110,11 @@ We can find the limit of the sequence by executing the following command:
 
 ### Finite Sums and Plotting Sequences
 
-To find the a finite sum in a sequene, we can use the `sum` command with a `for` clause.  For example, to find the sum of the first 10 terms in the sequence defined by $a(n)$, we can execute:
+To find the finite sum of a sequene, we can use the `sum` command with a `for` clause.  For example, to find the sum of the first 10 terms in the sequence defined by $a(n)$, we can execute:
 
 > `sum(a(n) for n in (1..10))` &emsp; `# output is -1627/2520`
 
-Interestingly enough, if we wanted to graph our sequence, we can also use the `sum` command by using a Graphics object as an argument to the sum command.  In SageMath, Sage defines `+` on `Graphics` objects to comine them into one plot, so `sum(...)` is just repeated addition of plots.  We construct `point(n, a(n))` as the argument to our show command and loop through the elements we would like to plot.  Here's the code:
+Interestingly enough, if we wanted to graph our sequence, we can also use the `sum` command by using a Graphics object as an argument to the sum command.  In SageMath, Sage defines `+` on `Graphics` objects to combine them into one plot, so `sum(...)` is just repeated addition of plots.  We construct `point(n, a(n))` as the argument to our show command and loop through the elements we would like to plot.  Here's the code:
 
 > `sequencePlot = sum( point( (n, a(n)) ) for n in (1..20))`
 > `show(sequencePlot, title="The Sequence {a(n)}")`
@@ -127,7 +127,7 @@ Interestingly enough, if we wanted to graph our sequence, we can also use the `s
 
 ### Finite and Infinite Series
 
-We can compute the sum of both finite and infinite series using the `sum` command.  `sum`, like `integral` has the `hold=True` as an option.  The following example demonstrates computing both finite an infinte series and displaying the results.
+We can compute the sum of both finite and infinite series using the `sum` command.  `sum`, like `integral` has the `hold=True` as an option.  In the following example we compute both finite and infinte series and display the results.
 
 > `show( sum( (1/2)^n,n,1,3, hold=True) == sum( (1/2)^n,n,1,3) )`
 > `show( sum( (1/2)^n,n,1,oo, hold=True) == sum( (1/2)^n,n,1,oo) )`
@@ -146,7 +146,7 @@ Note that in the code above, the final computation is commented out.  This is be
 
 ### Taylor Series
 
-To compute the Taylor series of a function, use either .talyor() or .series().  These two functions are very similar, but differ slightly.  Before we discuss the difference, let's look at a quick example.
+To compute the Taylor series of a function, use either .taylor() or .series().  These two functions are very similar, but differ slightly.  Before we discuss the difference, let's look at a quick example.
 
 When you execute the following:
 >  `f=exp(x)`
@@ -160,7 +160,7 @@ When you execute the following:
   <img src="./Images/Section6Images/section6_taylorImage1.png" alt="infinite series output" width="350">
 </p>
 
-So, we can see from the code above that the arguments to the function .taylor() and .series() take on a slightly different form.  The outputs differ as well: .taylor() returns a symbolic polynomial whereas .series() returns a symbolic series object that includes the $O(x^n)$ term.  Not apparent from the output is that the result is computed with a different backend: .taylor() is computed with Maxima (a computer algebra system written in Lisp that SageMath calls), whereas .series() is computed using SageMath specialized libraries.  Thus, it might be possible that .taylor() could be computed in some instance where .series() cannot and vice-versa.  Finally, because .taylor() returns an ordinary expression, it's result may be used directly whereas .truncate() may need to be applied to the result of .series() in order to use the result.
+So, we can see from the code above that the arguments to the function .taylor() and .series() take on a slightly different form.  The outputs differ as well: .taylor() returns a symbolic polynomial whereas .series() returns a symbolic series object that includes the $O(x^n)$ term.  Not apparent from the output is that the result is computed with a different backend: .taylor() is computed with Maxima (a computer algebra system written in Lisp that SageMath calls), whereas .series() is computed using SageMath specialized libraries.  Thus, it might be possible that .taylor() could be computed in some instance where .series() cannot and vice-versa.  Finally, because .taylor() returns an ordinary expression, its result may be used directly whereas .truncate() may need to be applied to the result of .series() in order to use the result.
 
 ### Taylor Series Examples
 
@@ -201,28 +201,28 @@ Here is an example where we graph $f(x)=sin(x)$ along with the odd Taylor Polyno
   <img src="./Images/Section6Images/section6_taylorImage3.png" alt="infinite series output" width="450">
 </p>
 
-### Partial Derivatives
+## Partial Derivatives
 
-In SageMath, when you use `diff()` or its synonyum `derivative()` and name the variable you want to differentiate with respect to, Sage treats all other variables as constants.  To experiment, try the following:
+In SageMath, when you use `diff()` or its synonym `derivative()` and name the variable you want to differentiate with respect to, Sage treats all other variables as constants.  To experiment, try the following:
 
 > `var('x y z')`
 > `f = x^2*y^3 + sin(x*y) + z*x`  
 
-** First Partials: **
+**First Partials:**
 
 > `diff(f, x)` &emsp; `# ∂f/∂x`
 > `diff(f, y)` &emsp; `# ∂f/∂y`
 > `f.diff(z)` &emsp; `# method form, same idea`
 
-** Higher Order and Mixed Partials:**
+**Higher Order and Mixed Partials:**
 
 > `diff(f, x, 2)` &emsp; `# ∂²f/∂x²`
 > `diff(f, x, y)` &emsp; `# differentiate by x, then y`
 > `diff(f, x, 2, y, 1)` &emsp; `# twice by x, then once by y`
 
-** Evaluating at a Point **
+**Evaluating at a Point**
 
-To differentiate at a point, differentiate first, then evalute:
+To differentiate at a point, differentiate first, then evaluate:
 
 > `fx = diff(f, x)`
 > `fx(x=1, y=pi, z=0)`
@@ -234,7 +234,7 @@ Note that if you define the function with arguments, the derivative stays as a c
 > `show( "gx: ", gx )`  &emsp; ` # gx: (x, y) |--> 2*x*y`
 > `show("gx(1,2) = ", gx(1,2))`  &emsp; `# gx(1,2) = 4`
 
-** The Gradient, Hessian, and Jacobian **
+**The Gradient, Hessian, and Jacobian**
 
 There are methods to compute the gradient and hessian of a function.
 
@@ -264,11 +264,11 @@ Or, we could replace the last two lines with the single line:
 
 > `integral(integral(f, y, 1, 3), x, 0, 2)`
 
-Sometimes the limits of integraion can depend on the outer variable.  For example, if we were to integrate $f$ over the triangle $0 \leq y \leq x, 0 \leq x \leq 1$, we would want to compute $\int_0^1 \int_0^x  xy^2 \,  \, dy dx$  .  
+Sometimes the limits of integration can depend on the outer variable.  For example, if we were to integrate $f$ over the triangle $0 \leq y \leq x, 0 \leq x \leq 1$, we would want to compute $\int_0^1 \int_0^x  xy^2 \,  \, dy dx$  .  
 
 We could compute this integral by typing:  
 
-`integral(integral(f, y, 0, x), x, 0, 1)` &emsp;    `# 1/15`
+> `integral(integral(f, y, 0, x), x, 0, 1)` &emsp;    `# 1/15`
 
 Note that the `hold=True` option works with double integrals as well.  Just be sure to hold the result of each integral.  
 
@@ -299,9 +299,7 @@ We can add arrows to show the direction of motion by adding some options as foll
   <img src="./Images/Section6Images/section6_slopeFieldImage2.png" alt="infinite series output" width="450">
 </p>
 
-We can draw a vector field for a vector valued function using the `plot_vector_field` command.  For example, to plot the vector field for the function $\vec{f}(x,y) = \begin{bmatrix} \sin x \\ \cos y \end{bmatrix}$. 
-
-We could type: 
+We can draw a vector field for a vector valued function using the `plot_vector_field` command.  For example, to plot the vector field for the function $\vec{f}(x,y) = \begin{bmatrix} \sin x \\ \cos y \end{bmatrix}$, we could type:  
 
 > `var('x y')`
 > `plot_vector_field((sin(x), cos(y)), (x, -3, 3), (y, -2, 2), plot_points = 15)`
@@ -315,7 +313,7 @@ The direction of each vector is the same as the function value and the length of
 
 ### Solving Differential Equations Using `desolve(...)`
 
-You can solve a a 1st or 2nd order ODE, including IVP and BVP using `desolve(...)`.  The command is as follows:
+You can solve a 1st or 2nd order ODE, including IVP and BVP using `desolve(...)`.  The command is as follows:
 > `desolve(`
 > &emsp; `de,`
 > &emsp; `dvar,`
@@ -331,7 +329,7 @@ To use, you'll need to declare the unknown as a function first:
 > `t=var('t')`
 > `y=function('y')(t)`
 
-Then, you can solve 1st and 2nd order ODE's as follows:
+Then, you can solve 1st and 2nd order ODEs as follows:
 
 > `# first order: y' + 2y = e^t`
 > `show( desolve(diff(y, t) + 2*y == exp(t), y, ivar=t) )`
@@ -374,7 +372,7 @@ Then, you can solve 1st and 2nd order ODE's as follows:
 </p>
 
 
-**Example:  Plotting a Several Solutions Along with a Slope-Field**  
+**Example:  Plotting Several Solutions Along with a Slope-Field**  
 > `t, Y = var('t, Y'); y = function('y')(t)` &emsp;  `# declare variable t and function variable y(t)`
 > `yMin = -3; yMax = 8`
 > `plotColors = rainbow(yMax - yMin)`
@@ -395,7 +393,7 @@ Then, you can solve 1st and 2nd order ODE's as follows:
 
 ### Laplace Transform
 
-In SageMath, the command `laplace(expr, t, s)` will transform *expr* from a function of $t$ to a function os $s$.  Let's use the Laplace Tranform and the facilities of SageMath to solve the IVP $y'(t) + 2y = e^{t}, y(0)=1$.
+In SageMath, the command `laplace(expr, t, s)` will transform *expr* from a function of $t$ to a function of $s$.  Let's use the Laplace Transform and the facilities of SageMath to solve the IVP $y'(t) + 2y = e^{t}, y(0)=1$.
 
 #### Example: Solving an ODE Using the Laplace Transform
 
@@ -457,12 +455,12 @@ The following examples show some of the more common features you'll use when wor
 > `I3 = identity_matrix(QQ, 3)` &emsp; `# create a 3X3 identity matrix`
 > `O3X2 = zero_matrix(QQ, 3,2)` &emsp; `# create a 3X2 zero matrix`
 > `show(B*v)` &emsp; `multiply matrix and vector and show result`
-> `show(B*A)` &emsp; `multiply matrix with matrix and show result`
+> `show(B*A)` &emsp; `# multiply matrix with matrix and show result`
 > `Bv = B.augment(v, subdivide=True)` &emsp; `# augment B with v.  subdivide=True draws a dividing line`
 > `Bv.rref()` &emsp; `# outpus rref of Bv.  Bv remains unchanged.`
 > `B.solve_right(v)` &emsp; `# solve Bx = v`
 
-Note that with the `solve_right()` method, if there infinitely many solutions, only one will be returned.  If there are no solutions, an error will be raised.
+Note that with the `solve_right()` method, if there are infinitely many solutions, only one will be returned.  If there are no solutions, an error will be raised.
 
 ### Row Operations
 
@@ -472,7 +470,7 @@ Row operations will **change the matrix** to which they're applied, so if you wa
 
 #### Example: Elementary Row Operations
 
-In the following example, will make a copy of matrix B and then use row operations to transform the matrix into rref() form, showing the results along the way.
+In the following example, we will make a copy of matrix B and then use row operations to transform the matrix into rref() form, showing the results along the way.
 
 > `M = copy(B)`
 > `show(M)`
@@ -504,12 +502,16 @@ The following examples demonstrate many of the various operations that can be pe
 > `show( "A = " + latex(A) + ", B = " + latex(B) + ", C = " + latex(C) + LatexExpr(r", \vec{v} = ") + latex(v.column()) )`
 > `show( "B + C = " + latex(B + C) )` &emsp;  `# B+C`
 > `show("A" + LatexExpr(r"\vec{v} = ") + latex( (A*v).column() ) )` &emsp;  `# A*v`
-> `result = B*C`
 > `show("BC = " + latex(B*C))` &emsp;  `# B*C`
 > `show("4B = " + latex(4*B))` &emsp;  `# scalar multiplication`
 > `show( LatexExpr("B^{-1} = ") + latex(B.inverse()))` &emsp;  `# inverse of a matrix`
 > `show( LatexExpr("A^{T} = "+ latex(A.transpose())))` &emsp;  `# transpose of a matrix`
 > `show( "det(C) = " + latex( C.det() ))` &emsp;  `# determinant of a matrix`  
+
+**The output is:** 
+<p align="center">
+  <img src="./Images/Section6Images/section6_matrixOperations1.png" alt="SageMath output of above code execution." width="450">
+</p>
 
 
 
