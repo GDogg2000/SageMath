@@ -10,15 +10,15 @@ SageMathCell is a web interface to SageMath and allows you to use SageMath as a 
 
 Try typing each of the following commands into the SageCell server.  Hit Shift+Enter to evaluate.
 
-1.  `2+3`  &emsp; `# evaluate 2 + 3`
-2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3` &emsp; `# $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.`  
+1.  `2+3`       `# evaluate 2 + 3`
+2.  `10_000*(1+.12)^3` or `10_000*(1+.12)**3`      `# $10,000 earning 12% compounded annually.  The `^` or `**` may be used to denote an exponent.`  
 3.  `sqrt(144)`
 4.  `sqrt(8)`
-5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`  &emsp; `# The N/n function will convert what is inside the parenthesis to a real number (if possible).`
-6.  `sqrt(3.4)` &emsp; `# Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).`
+5.  `N( sqrt(8) )`  OR  `n( sqrt(8) )`       `# The N/n function will convert what is inside the parenthesis to a real number (if possible).`
+6.  `sqrt(3.4)`      `# Using decimal input causes Sage to assume you want a decimal output (approximated if necessary).`
 7.  `n(e)`    `# e is a built-in constant`
-8.  `n(2*pi, digits=3)`  &emsp;  `# round to 3 significant digits`
-9.  `n(2*pi, prec=20)`  &emsp;  `# precision in bits.  20 is about 6.0 decimal digits.`
+8.  `n(2*pi, digits=3)`        `# round to 3 significant digits`
+9.  `n(2*pi, prec=20)`        `# precision in bits.  20 is about 6.0 decimal digits.`
 
 ### Numeric vs. Symbolic Computations
 
@@ -28,14 +28,16 @@ When doing computations, Sage will treat fractions symbolically, whereas decimal
 
 #### Examples: 
 
-> `a = 2/5`  
-> `b = .4`  
-> `print(a + 7/9)` &emsp; `# prints: 53/45`     
-> `print(b + 7/9)` &emsp; `# prints: 1.17777777777778`   
-> `print( 4*a + log(7) )` &emsp; `# prints: log(7) + 8/5`   
-> `print( 4*a + log(7.0) )` &emsp; `# prints: 3.54591014905531`  
-> `print( 4*a + log(e^5) )` &emsp; `# prints: 33/5`   
-> `print( 4.0*a + log(e^5) )` &emsp; `# prints: 6.60000000000000`       
+```python
+a = 2/5
+b = .4
+print(a + 7/9)    # prints: 53/45
+print(b + 7/9)    # prints: 1.17777777777778
+print( 4*a + log(7) )    # prints: log(7) + 8/5
+print( 4*a + log(7.0) )    # prints: 3.54591014905531
+print( 4*a + log(e^5) )    # prints: 33/5
+print( 4.0*a + log(e^5) )    # prints: 6.60000000000000
+```
 
 
 
@@ -52,42 +54,49 @@ You can draw simple 2-D graphs in Sage using the `plot` command.  By default, yo
 
 ### Graphing Examples Using `plot`
 
->  `plot(x^3 - 2*x)`  &emsp;  `# note the "*".  Implied multiplication not allowed.`
->  `plot(x^3 - 2*x, -2, 2.5)`  &emsp; `# set domain`
->  `plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)`  &emsp; `# constrain the range`
->  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )` &emsp; `# Graph with asymptotes.  The default range will often produce a bad viewing window.`
->
-> `# constrain the range for a better viewing window. Note that the asymptote `  
-> `# at *x* = 1 is merely the plot connecting two points across a discontinuity.  ` 
-> `# This is why the asymptote as *x* = -1 is not being drawn. `
-> `# To detect and draw asymptotes, see subsequent two examples.`  
->  `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )`  
-> 
-> `# Detect discontinuities -- points won't be connected across continuity.`
-> `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )`  
->
-> `# Detect asymptotes and draw them in.  Note that Sage is not smart enough `  
-> `# to detect the asymptote at *x*=-1.  We'll learn how to add in this `
-> `# asymptote a bit later.`
-> `plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )` 
+```python
+plot(x^3 - 2*x)    # note the "*".  Implied multiplication not allowed.
+plot(x^3 - 2*x, -2, 2.5)    # set domain
+plot(x^3 - 2*x, -2, 2.5, ymin = -5, ymax = 10)    # constrain the range
+plot( 5/( (x+1)^2 *(x-1) ), -3, 3 )    # Graph with asymptotes.  The default range will often produce a bad viewing window.
+
+# constrain the range for a better viewing window. Note that the asymptote
+# at *x* = 1 is merely the plot connecting two points across a discontinuity.
+# This is why the asymptote as *x* = -1 is not being drawn.
+# To detect and draw asymptotes, see subsequent two examples.
+plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15 )
+
+# Detect discontinuities -- points won't be connected across continuity.
+plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = True )
+
+# Detect asymptotes and draw them in.  Note that Sage is not smart enough
+# to detect the asymptote at *x*=-1.  We'll learn how to add in this
+# asymptote a bit later.
+plot( 5/( (x+1)^2 *(x-1) ), -3, 3, ymin=-15, ymax=15, detect_poles = 'show' )
+```
 
 ### Multiple Plots On the Same Axes
 
 In the following examples, we'll plot multiple plots on the same axes.  We'll start by plotting a function along with the tangent line at *x* = 1.
 
 #### Example: Graphing a Function and a Tangent Line
-> `plot( 2*x,-2,2) + plot(x^2+1,-2,2)`   
-> `plot( 2*x,-2,2, gridlines='minor') + plot(x^2+1,-2,2) + point( (1,2), size = 30)` &emsp; `# Same plot with dot at the point of tangency and gridlines added.`
+
+```python
+plot( 2*x,-2,2) + plot(x^2+1,-2,2)
+plot( 2*x,-2,2, gridlines='minor') + plot(x^2+1,-2,2) + point( (1,2), size = 30)    # Same plot with dot at the point of tangency and gridlines added.
+```
 
 We can make the code more readable and easier to edit by assigning each individual plot to a variable and then using the `show' command to combine the plots.
 
 #### Example: Combining Plots using `show`
 
->  `p1 = plot( 2*x,-2,2, gridlines='minor')`  
->  `p2 = plot(x^2+1,-2,2)`   
->  `p3 = point( (1,2), size = 30)`   
->  `combinedPlot = p1 + p2 + p3`  
->  `combinedPlot.show()`   
+```python
+p1 = plot( 2*x,-2,2, gridlines='minor')
+p2 = plot(x^2+1,-2,2)
+p3 = point( (1,2), size = 30)
+combinedPlot = p1 + p2 + p3
+combinedPlot.show()
+```
 
 
 ## Matrices
@@ -95,29 +104,39 @@ We can make the code more readable and easier to edit by assigning each individu
 There are two common ways to enter a matrix in Sage.  In the following example, we will assign the same 4x5 matrix to the variables *A* and *B* respectively and print the result.
 
 >**Method 1:**
->  `A = matrix(4, 5, [-1, 2, 1, -5, 6, 0, 0, -1, 1, -5, 1, 3, 3, -1, 0, -1, 5, -1, 0, -1] )`   &emsp; // Assign matrix to variable A
->  `print("Matrix A:)`
->  `print(A)`  &emsp;  // Display matrix A
->
+
+```python
+A = matrix(4, 5, [-1, 2, 1, -5, 6, 0, 0, -1, 1, -5, 1, 3, 3, -1, 0, -1, 5, -1, 0, -1] )    # Assign matrix to variable A
+print("Matrix A:")
+print(A)    # Display matrix A
+```
+
 >**Method 2:**
->  `B = matrix([ [-1, 2, 1, -5, 6], [0, 0, -1, 1, -5], [1, 3, 3, -1, 0], [-1, 5, -1, 0, -1] ] )`    &emsp; // Assign same matrix to variable B
-> `print("Matrix B:")`
-> `print(B)`
+
+```python
+B = matrix([ [-1, 2, 1, -5, 6], [0, 0, -1, 1, -5], [1, 3, 3, -1, 0], [-1, 5, -1, 0, -1] ] )    # Assign same matrix to variable B
+print("Matrix B:")
+print(B)
+```
 
 <br>
 
 **Important:**  
 Note that in Sage, matrix rows and columns start numbering at zero.  So, for example, to obtain the element in matrix **B** at row 1, column 5, we would need to type `B[0][4]`.  Try adding the following code to the SageCell after printing out matrix B.  If you've already deleted the previous code, you'll need to redefine matrix **B** since the SageCell server "clears" its memory between evaluations.
 
-> `B[0][4]`  &emsp; `# Output is 6`
-> `B[0][4] + B[3][1]` &emsp; `# Output is 11   (6 + 5)`
-> `B[1][5]`  &emsp;  `# Causes an error -- array index out of bounds`
+```python
+B[0][4]    # Output is 6
+B[0][4] + B[3][1]    # Output is 11   (6 + 5)
+B[1][5]    # Causes an error -- array index out of bounds
+```
 
 Finally, the RREF form of a matrix can be obtained using the `rref()` method.  For example, to print the RREF of matrix *B*, you could execute the command:
 
 #### Example: RREF form of a matrix
 
-> `print( B.rref() )`  &emsp;  `# display the RREF of matrix *B*`
+```python
+print( B.rref() )    # display the RREF of matrix *B*
+```
 
  ## Defining Functions
 
@@ -126,30 +145,42 @@ Finally, the RREF form of a matrix can be obtained using the `rref()` method.  F
  #### Examples:  Defining Functions
 
  > **Example 1:**
- >`f(x)=x^3 - x`
- > `print("f(2) =", f(2))`
+
+```python
+f(x)=x^3 - x
+print("f(2) =", f(2))
+```
 
  > **Example 2:**
- >`g(x) = sqrt(1 - x^2)`
- >`print("g(0.1) =", g(0.1) )`
- >`print("g(1) =", g(1) )`
- > `print("g(-0.5) =", g(-0.5) )`
+
+```python
+g(x) = sqrt(1 - x^2)
+print("g(0.1) =", g(0.1) )
+print("g(1) =", g(1) )
+print("g(-0.5) =", g(-0.5) )
+```
 
  > **Example 3:**
- >`f(x,y) = (2*x^2 + y)^2`
- >`print( "f(1, 2) =", f(1,2))`
- > `print( "f(-1, 2) =", f(-1,2))`
- >`print( "f(-1, -2) =", f(-1,-2))`
+
+```python
+f(x,y) = (2*x^2 + y)^2
+print( "f(1, 2) =", f(1,2))
+print( "f(-1, 2) =", f(-1,2))
+print( "f(-1, -2) =", f(-1,-2))
+```
 
  <br>
 
  Once a function is defined, it can be used as an argument to the `plot` function.  See the following examples.
 
 #### Example:  Plotting Functions
- > `f(x)=x^3 - x` &emsp; `# Define f`   
- > `plot( f(x), -2, 2)`  &emsp;  `# Plot y = f(x) on [-2,2]  `
- > `plot( f, -2, 2)`  &emsp;  `# this works too  `
- > `plot( f )`   &emsp;  `# graph y = f(x) on default interval [-1, 1]`
+
+```python
+f(x)=x^3 - x    # Define f
+plot( f(x), -2, 2)    # Plot y = f(x) on [-2,2]
+plot( f, -2, 2)    # this works too
+plot( f )    # graph y = f(x) on default interval [-1, 1]
+```
 
  <br>
  There are several functions that allow you to work with and manipulate polynomial functions.  
@@ -158,27 +189,34 @@ Finally, the RREF form of a matrix can be obtained using the `rref()` method.  F
 
 Try typing the following into a SageMath cell:
 
-> `a(x) = 2*x^2 - 10*x + 12`  
-> `b(x) = x^2 - 8*x + 15`  
-> `g(x) = a(x)*b(x)`   
-> `print( g(x) )`  
-> `print( expand(g(x)) )`  &emsp; `# expand as a function`  
-> `print( g(x).expand() )` &emsp; `# expand as a method`  
-> `print( factor( a(x) ) )`   
-> `print( factor( b(x) ) )`  
-> `print( gcd( (a(x), b(x) ) ) )` &emsp;  `# greatest common divisor`  
-> `print( expand( g(x)*a(x)*b(x) ) )`  
-> `print( factor( g(x)*a(x)*b(x) ) )`  
+```python
+a(x) = 2*x^2 - 10*x + 12
+b(x) = x^2 - 8*x + 15
+g(x) = a(x)*b(x)
+print( g(x) )
+print( expand(g(x)) )    # expand as a function
+print( g(x).expand() )    # expand as a method
+print( factor( a(x) ) )
+print( factor( b(x) ) )
+print( gcd( (a(x), b(x) ) ) )    # greatest common divisor
+print( expand( g(x)*a(x)*b(x) ) )
+print( factor( g(x)*a(x)*b(x) ) )
+```
 
 ## Solving Equations Symbolically
 
 Use the `solve` command to solve an equation symbollically.
 
->  `# Default variable is *x* and default right-hand-side of equation is 0`
->`solve( x^2 - 2*x - 7 )` &emsp; `# Output: [x == -2*sqrt(2) + 1, x == 2*sqrt(2) + 1]`
+```python
+# Default variable is *x* and default right-hand-side of equation is 0
+solve( x^2 - 2*x - 7 )    # Output: [x == -2*sqrt(2) + 1, x == 2*sqrt(2) + 1]
+```
 
 More explicitly, we could have written the following to get the same output:
-> `solve( x^2 - 2*x - 7 == 0, x )` 
+
+```python
+solve( x^2 - 2*x - 7 == 0, x )
+```
 
 <br>
 
@@ -186,12 +224,16 @@ More explicitly, we could have written the following to get the same output:
 
 Note that typing the following won't work.
 
-> `solve( sin(a) == 1, a)`
+```python
+solve( sin(a) == 1, a)
+```
 
 The reason the above code doesn't work is because the variable *a* has not been declared.  In Sage, if you introduce a variable whose initial value is unknown, you need to declare it.  Sage assumes *x* is a variable (i.e. it's predeclared), so you do not need to declare *x*, but any other variable will need to be declared.  In the above code, since the value of *a* doesn't have a value initially assigned to it, it needs to be declared as a variable first.  To fix the code above, type:
 
-> `var('a')`  &emsp; `# Declare a as a variable`
-> `solve( sin(a) == 1, a)`
+```python
+var('a')    # Declare a as a variable
+solve( sin(a) == 1, a)
+```
 
 As you might expect, the above solve command only finds the solution $\pi/2$.
 
@@ -199,45 +241,61 @@ Now that we understand variables, let's get Sage to give us the quadratic formul
 
 #### Example:  Using Sage to Solve $ax^2+bx+c=0$.
 
-> `var('a b c')`  &emsp; `# declare variables a, b, and c
-> `solve(a*x^2 + b*x + c == 0, x)`  
+```python
+var('a b c')    # declare variables a, b, and c
+solve(a*x^2 + b*x + c == 0, x)
+```
 
 ### Solving Systems of Linear Equations
 
 You can solve a system of linear equations using the `solve` command.  The first argument should be a list of equations, and the subsequent arguments should be each equation in the list.
 
 > #### Example 1:  
-> `var('a b')`    
-> `solve([a+b == 6, a-b == 4], a, b)` &emsp; `# Output:  a == 5, b == 1`
+
+```python
+var('a b')
+solve([a+b == 6, a-b == 4], a, b)    # Output:  a == 5, b == 1
+```
 
 >#### Example 2:
-> `var('x y z')` &emsp; `# Note, no harm in redeclaring x`    
-> `solve( [x + y + z == 13, x - y - z == -3, 2*x - y + 4*z == -8], x, y, z)`
+
+```python
+var('x y z')    # Note, no harm in redeclaring x
+solve( [x + y + z == 13, x - y - z == -3, 2*x - y + 4*z == -8], x, y, z)
+```
 
 >#### Example 3 (Infinitely Many Solutions):
-> `var('x y z')`   
-> `solve( [x + y + z == 13, x - y - z == -3, 3*x + y +z == 23], x, y, z)`  
+
+```python
+var('x y z')
+solve( [x + y + z == 13, x - y - z == -3, 3*x + y +z == 23], x, y, z)
+```
 
 ### Techniques for Solving Non-Linear Systems
 
 First consider the equation $x^6 - 21x^5 + 175x^4-735x^3+164x^2-1764x+720 = 0$.  In Sage, we can solve by typing: 
-> `solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )` 
+
+```python
+solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )
+```
 
 The resulting output is:  
 >[x == 5, x == 6, x == 4, x == 2, x == 3, x == 1]
 
 We can assign the results of the solve command to a variable in the following way:
 
-> `answer = solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )`
+```python
+answer = solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )
+```
 
 The variable *answer* is a list that stores the **solution equation** as a list element.  We can get the number of solutions using the *len()* function, we can get a particular solution by accessing the list via its index, and we can access the solution value via `answer[index].rhs()` .  Here's an example that shows you how this works:
 
 #### Example:  Working With Solution Sets
 > 1.  `answer = solve( x^6 - 21*x^5 + 175*x^4-735*x^3 + 1624*x^2-1764*x + 720 == 0, x )`
 > 2. `print( answer )`
-> 3. `len(answer)` &emsp; `# evaluates to 6 since there are six solutions`
-> 4. `answer[0]` &emsp; `# evaluates to 'x == 5', the first solution equation in the list`
-> 5. `answer[0].rhs()` &emsp; `# evaluates to 5, the right-hand side of the solution equation at index 0` 
+> 3. `len(answer)`      `# evaluates to 6 since there are six solutions`
+> 4. `answer[0]`      `# evaluates to 'x == 5', the first solution equation in the list`
+> 5. `answer[0].rhs()`      `# evaluates to 5, the right-hand side of the solution equation at index 0` 
 
 <br>
 
@@ -252,12 +310,14 @@ Now, let's look at a system of non-linear equations.
 
 Try executing the following code:
 
->`var('p q y')`
-> `eq1 = p + q == 9`
-> `eq2 = q*y + p*x == -6`
-> `eq3 = q*y^2 + p*x^2 == 24`
-> `eq4 = p == 1`
-> `solve( [eq1, eq2, eq3, eq4], p, q, x, y)`
+```python
+var('p q y')
+eq1 = p + q == 9
+eq2 = q*y + p*x == -6
+eq3 = q*y^2 + p*x^2 == 24
+eq4 = p == 1
+solve( [eq1, eq2, eq3, eq4], p, q, x, y)
+```
 
 The result of executing the code above is:
 
@@ -266,67 +326,94 @@ The result of executing the code above is:
 
  The result is difficult to read, but if we analyze it we realize it is a list of two lists.  Thus, we can use the technique we learned in the last example to print out the number of solutions along with each individual solution on its own line.  We can do this by first changing the final line of code to:
 
- >> `answer = solve( [eq1, eq2, eq3, eq4], p, q, x, y)`
+```python
+answer = solve( [eq1, eq2, eq3, eq4], p, q, x, y)
+```
 
 Then, add the following code:
 
-> `print("# of solutions = ", len(answer))`
-> `print("The Solution Set: ", answer)`
-> `print( "Solution #1: ", answer[0] )`
-> `print( "Solution #2: ", answer[1] )`
+```python
+print("# of solutions = ", len(answer))
+print("The Solution Set: ", answer)
+print( "Solution #1: ", answer[0] )
+print( "Solution #2: ", answer[1] )
+```
 
 Or, to make it even easier to read, use `show` instead of `print`:
 
-> `show("# of solutions = ", len(answer))`
-> `show("The Solution Set: ", answer)`
-> `show( "Solution #1: ", answer[0] )`
-> `show( "Solution #2: ", answer[1] )`
+```python
+show("# of solutions = ", len(answer))
+show("The Solution Set: ", answer)
+show( "Solution #1: ", answer[0] )
+show( "Solution #2: ", answer[1] )
+```
 
 ### Real and Imaginary Solutions
 
 When solving a polynomial equation, Sage will find all roots.  To see this, try the following:
 
-> `show( solve( x^8 == 1, x) )`
+```python
+show( solve( x^8 == 1, x) )
+```
 
 To see only the real solutions, we can use the `assume` command to assume that $x$ is a real number:
 
-> `assume(x, 'real')`
-> `show( solve(x^8 == 1) )`
-> `forget()` &emsp; `# clear the assumption after the computation`
+```python
+assume(x, 'real')
+show( solve(x^8 == 1) )
+forget()    # clear the assumption after the computation
+```
 
 To see only the imaginary solutions, we can use the `assume` command again:
 
-> `assume(x, 'imaginary')`
-> `show( solve(x^8 == 1) )`
-> `forget()` &emsp; `# clear the assumption after the computation`
+```python
+assume(x, 'imaginary')
+show( solve(x^8 == 1) )
+forget()    # clear the assumption after the computation
+```
 
 
 For fun, you can see what the equations for a generic cubic and quartic polynomial look like.  Try the following (be sure to declare your variables):
 
-> `solve(a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)`  
+```python
+solve(a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)
+```
 
-> `solve(a4*x^4 + a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)`
+```python
+solve(a4*x^4 + a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)
+```
 
 I've heard there is no known formula for a generic 5th degree polynomial equation.  Let's see what Sage does when asked to try:
 
-> `solve(a5*x^5 + a4*x^4 + a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)`
+```python
+solve(a5*x^5 + a4*x^4 + a3*x^3 + a2*x^2 + a1*x + a0 == 0, x)
+```
 
 
 ### Using Sage to Numerically Solve Equations
 
 As we see above, SageMath might have difficulty solving certain equations symbollically.  For example, if we try to solve the equation $x^5+x^4+x^3-x^2+x-1 = 0$ by typing `solve(x^5+x^4+x^3-x^2+x-1 == 0, x)`, we see that SageMath is unable to solve (it simply outputs the given equation).  If define the function $f(x)= x^5+x^4+x^3-x^2+x-1$ and graph, we see that there is clearly a root between 0 and 1.  SageMath has a function `find_root` that will numerically find a root of a function between two given boundary values.  The form of the command is `find_root( expression, left-bound, right-bound )`.  So, to find the root described above, we could do the following:
 
->  `f(x)= x^5+x^4+x^3-x^2+x-1`   
->  `find_root( f(x), 0, 1)`
+```python
+f(x)= x^5+x^4+x^3-x^2+x-1
+find_root( f(x), 0, 1)
+```
 
 The output of running the above code should be `0.7104342557869125`.
 
 Interestingly, the find_root function can take either an expression (as above) or an equation as the first argument.  For example, the equation $4x = 5$ has a single root at 1.25.  Using 1 as the left-bound and 3 as the righ-bound, you could solve this equation in using the `find_root` command in two different ways:
 
 ##### Method 1:
->  `find_root(4*x - 5, 1, 3 )`   
+
+```python
+find_root(4*x - 5, 1, 3 )
+```
+
 ##### Method 2:  
->  `find_root( 4*x == 5, 1, 3)`
+
+```python
+find_root( 4*x == 5, 1, 3)
+```
 
 ## Getting Help from Within Sage
 
@@ -348,67 +435,94 @@ Sage can be used to take derivatives and compute integrals.
 To take the derivative of a function, use the `diff` command.  Try each of the following in SageCell.
 
 #### Example 1:
-> `diff(x^3-5*x+3,x)`
+
+```python
+diff(x^3-5*x+3,x)
+```
 
 #### Example 2:
->  `var('t')`    
+
+```python
+var('t')
+```
+
      `diff( ( sin(2*t) )^2, t)`
 
 #### Example 3:
->  `var('t')`     
->  `g(t) = e^(-2*t)`   
->  `print( "g'(t) = ", diff(g(t), t) )`  
->  `print( "dg/dx = ", diff(g(t),x) )`
+
+```python
+var('t')
+g(t) = e^(-2*t)
+print( "g'(t) = ", diff(g(t), t) )
+print( "dg/dx = ", diff(g(t),x) )
+```
 
 #### Example 4:
-> `f(x) = (x-3)*(x-1)*(x+2)`  
-> `fPrime(x) = diff(f(x), x)`  
-> `xMin = -3`  
-> `xMax = 4`   
-> `yMin = -12`   
-> `yMax = 15`   
-> `fPlot = plot( f(x),xMin, xMax, ymin = yMin, ymax = yMax, color='black', thickness = 1.5)`   
-> `fPrimePlot = plot(fPrime(x), xMin, xMax, color = 'red', thickness = 2)`   
-> `combinedPlot = fPlot + fPrimePlot`   
-> `combinedPlot.show()`   
+
+```python
+f(x) = (x-3)*(x-1)*(x+2)
+fPrime(x) = diff(f(x), x)
+xMin = -3
+xMax = 4
+yMin = -12
+yMax = 15
+fPlot = plot( f(x),xMin, xMax, ymin = yMin, ymax = yMax, color='black', thickness = 1.5)
+fPrimePlot = plot(fPrime(x), xMin, xMax, color = 'red', thickness = 2)
+combinedPlot = fPlot + fPrimePlot
+combinedPlot.show()
+```
 
 #### Example 5 (Higher Order Derivatives):
-> `f(x) = x^3 - 5*x^2`
-> `print( "f'(x) =", diff( f(x), x) )`
-> `print( "f''(x) =", diff( f(x), x, 2) )` 
-> `print( "f'''(x) =", diff( f(x), x, 3) )`
-> `print( "f^(4)(x) =", diff( f(x), x, 4) )` 
+
+```python
+f(x) = x^3 - 5*x^2
+print( "f'(x) =", diff( f(x), x) )
+print( "f''(x) =", diff( f(x), x, 2) )
+print( "f'''(x) =", diff( f(x), x, 3) )
+print( "f^(4)(x) =", diff( f(x), x, 4) )
+```
 
 ### Integrals
 
 There are three types of integrals that can be done in Sage:  a numerical approximate integral, an exact definite integral, and an indefinite integral.  The following examples demonstrate how to perform each type of integral.
 
 #### Example 1: The Indefinite Integral
-> `integral(4*x+3,x)`
+
+```python
+integral(4*x+3,x)
+```
 
 Note that when you execute example 1, the output is `2*x^2 + 3*x`. Sage **does not** output the "+ C".  It is up to the user to realize that the output is in fact a family of functions, and where relevant, choose the appropriate value of C.  Note also that because Sage treats the output as a single function and not a family of functions, it is possible to do the following:
 
->  `f(x) = integral(4*x+3,x)`
->  `f(4) # the output is 44`  
+```python
+f(x) = integral(4*x+3,x)
+f(4) # the output is 44
+```
 
 #### Example 2: The Definite Integral
-> `integral( 2*x, x, 0, 3) # integrate from 0 to 3`
+
+```python
+integral( 2*x, x, 0, 3) # integrate from 0 to 3
+```
 
 ### Numeric Integration
 
 To perform a numeric integration, use the command `numerical_integral( f(x), lower, upper)`.  Sage will output a pair of numbers -- the first is an approximate value for the definite integral and the second number is an error bound.
 
 > ### Example 3 (Numeric Integration):
->> `f(x)=8*e^(-x/5)*x^7`
->> `exactSoln = integral(f(x),x, 1, 10)`
->> `exactHighPrecision = N(exactSoln, digits = 35)`  
->> `numericSoln = numerical_integral(f(x), 1, 10)`  
->> 
->> `print( "f(x) = e^(-x^3)*sin(x^2)")`   
->> `print( "Integral of f(x) from 1 to 3 exact:", exactSoln )`   
->> `print( "Integral of f(x) from 1 to 3 numeric:", numericSoln )`   
->> `print( "Error Bound: ", N( numericSoln[1] ) )`
->> `print( "Actual Error: ", N(abs( exactHighPrecision - numericSoln[0] )) )`   
+
+```python
+f(x)=8*e^(-x/5)*x^7
+exactSoln = integral(f(x),x, 1, 10)
+exactHighPrecision = N(exactSoln, digits = 35)
+numericSoln = numerical_integral(f(x), 1, 10)
+
+print( "f(x) = e^(-x^3)*sin(x^2)")
+print( "Integral of f(x) from 1 to 3 exact:", exactSoln )
+print( "Integral of f(x) from 1 to 3 numeric:", numericSoln )
+print( "Error Bound: ", N( numericSoln[1] ) )
+print( "Actual Error: ", N(abs( exactHighPrecision - numericSoln[0] )) )
+```
 
 
 ## Miscelaneous Integration Facts/Items
@@ -422,7 +536,10 @@ Note that to integrate a function like $f(x) = \frac{x^3-x}{x^2+5*x+6}$  by hand
 Note that the function $f(x)=\frac{1}{x^2}$ is not continuous at $x=0$ and that the following integral diverges: $\int_{-1}^{1} \frac{1}{x^2} \,dx$.  Sage will often recognize this fact if you in fact try to integrate.  To see what happens, try the following:
 
 #### Example:  A Divergent Integral
-> `integral(1/x^2,x,-1,1)` 
+
+```python
+integral(1/x^2,x,-1,1)
+```
 
 Depending upon your environment, different things may happen.  For example, in SageMathCell this causes a runtime exception.  If you're running Sage from the command-line, the message `ValueError: Integral is divergetnt.` isthe output of the command.  Regardless of the environment, Sage recognizes that this integral should not be evaluated.  Be aware that `numerical_integral` may not recognize the integral as divergent.  For example, when computing the given integral using `numerical_integral` instead of `integral`, the following was output: `(23211.919887763896, nan)`.  While the error bound gives an indication that this is a dangerous integral, there is nothing as dramatic as the ValueError message or runtime error that occurs with `integral`.
 
@@ -431,22 +548,30 @@ Depending upon your environment, different things may happen.  For example, in S
 To compute a limit at infinity, use "oo" (two lower-case o's) or "-oo" for infinity and -infinity.
 
 #### Example 1: Limits at Infinity
-> `print( "integral( 1/x^3,x,1,oo) = ", integral( 1/x^3,x,1,oo)  )`  
-> `print("")`   
-> `print( "integral( e^(-x^2),x, -oo,oo) = ", integral( e^(-x^2),x, -oo,oo)  )`   
+
+```python
+print( "integral( 1/x^3,x,1,oo) = ", integral( 1/x^3,x,1,oo)  )
+print("")
+print( "integral( e^(-x^2),x, -oo,oo) = ", integral( e^(-x^2),x, -oo,oo)  )
+```
 
 ### Definite Integrals with Variable Limits of Integration
 
 Consider the following integral:  $\int_{1}^{x} t^2\ dt$ .  This integral is simple enough to compute in Sage as follows:
 
-> `var('t')`  
->  `integrate(t^2,t,1,x)`
+```python
+var('t')
+integrate(t^2,t,1,x)
+```
 
 In this case, the correct result `1/3*x^3 - 1/3` is output.  Note, however, that the following causes a problem:
 
 #### Example -- This Doesn't Work
-> `var('t')`   
->  `integral(1/t^2,t,1,x)`
+
+```python
+var('t')
+integral(1/t^2,t,1,x)
+```
 
 Here, we are trying to compute $\int_{1}^{x} \frac{1}{t^2}\ dt$.  If you look at the error message output (look at the end -- that's usually where the useful information is), you'll see the message: 
 
@@ -456,9 +581,12 @@ Here, we are trying to compute $\int_{1}^{x} \frac{1}{t^2}\ dt$.  If you look at
 The error message clues us in on the fact that the given definite integral is improper for certain values of *x*, in this case for $x \leq 0$.  This happens because as x -> 0, the integrand blows up.  However, if we assume the upper-bound is to the right of the lower-bound (i.e. x > 1), this clearly won't happen.  We can get Sage to compute this integral by explicitly stating that we are assuming that $x > 1$ using the `assume` command.
 
 #### Example -- Fixed
-> `var('t')`  
-> `assume( x>1 )`   
-> `integral(1/t^2,t,1,x)`  
+
+```python
+var('t')
+assume( x>1 )
+integral(1/t^2,t,1,x)
+```
 
 
 ## Summary
