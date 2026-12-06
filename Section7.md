@@ -60,8 +60,103 @@ zoom=range_slider(-5,5,default=(-3,3))):
   <img src="./Images/Section7Images/section7 _interactImage2.png" alt="A screenshot of the @interact cell" width="450">
 </p>
 
+Here is a summary of the various control types along with examples of how to use them.
+
+## Control Types
+
+| Control | What you get | Key arguments (with defaults) |
+|---|---|---|
+| `slider` | One-handle slider | `vmin, vmax=None, step_size=None, default=None, label=None, display_value=True` |
+| `range_slider` | Two-handle slider | `vmin, vmax, step_size, default, label, display_value` |
+| `checkbox` | On/off box | `default=True, label=None` |
+| `selector` | Dropdown or buttons | `values, label=None, default=None, nrows=None, ncols=None, width=None, buttons=False` |
+| `input_box` | Text field | `default=None, label=None, type=None, width=80, height=1` |
+| `input_grid` | Grid of text fields | `nrows, ncols, default=None, label=None, to_value=None, width=4` |
+| `color_selector` | Color picker | `default=(0,0,1), label=None, widget=None, hide_box=False` |
+| `text_control` | Displayed text, not an input | The text to show |
+
+### `slider` and `range_slider`
+
+```python
+slider(5, 20)                      # integer slider
+slider(5, 20, 0.5)                 # decimal steps
+slider([sin, cos, tan])            # slide through a list of values
+range_slider(-3, 3, default=(-1, 1))
+```
+
+- `range_slider` gives your function a pair, so use `r[0]` and `r[1]`.
+- `range_slider` does **not** accept rational step sizes such as `1/3`. Use decimals.
+- Set `default` explicitly, since the docs don't say what it is otherwise.
+
+### `selector`
+
+```python
+selector(['sin', 'cos'], label="function")
+selector(range(5), buttons=True, default=4)
+selector([(1, "one"), (2, "two")])       # (value, label) pairs
+```
+
+### `input_box`
+
+```python
+input_box(x^2, label="f(x)", width=20)   # evaluated as math
+input_box("hello", type=str)             # kept as a string
+input_box("4+5", type=float)             # 9.0
+```
+
+`height` greater than 1 gives a multi-line box.
+
+### `input_grid`
+
+This is useful for Linear Algebra:
+
+```python
+input_grid(2, 2, default=[[1, 2], [3, 4]], to_value=matrix, label="A")
+```
+
+## Shorthand
+
+| You write | You get |
+|---|---|
+| `(0, 10)` | Slider |
+| `(3, (0, 10))` | Slider starting at 3 |
+| `("n", (0, 10))` | Slider labeled "n" |
+| `True` or `False` | Checkbox |
+| `[1, 2, 3]` | Dropdown |
+| `"sin(x)"` | Text box, value is a string |
+| `sin(x)` | Text box, value is evaluated |
+| `matrix([[1,2],[3,4]])` | Grid of input boxes |
+| `Color('red')` | Color picker |
+
+The docs are unclear on whether `(1..5)` gives a dropdown or a slider, while `[1..5]` gives a dropdown.
+
+## Other Features
+
+- **Manual updating:** add `auto_update=False` to get a button, so slow computations run only when you click.
+- **Layout:** `@interact(layout=dict(top=[['k']], left=[['field']], bottom=[['y0']]))` places controls by parameter name.
+
+At the time of this writing, the layout options only work when code is either embedded in a webpage or run from SageMathCell.  In particular, the layout is ignored in a Jupyter Notebook file. You can see an explanation for why this is and possible work-arounds at: (https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/). 
+
+#### Finished Example:
+To finish the example we've begun, let's add a layout and turn-off automatic updates.  If you run this in a [SageMathCell](https://sagecell.sagemath.org/), you will see the controls placed according to our layout.  Additionally, changes to a control won't take effect until the "Update" button is pressed.
+
+```python
+@interact(layout=dict(top=[['f', 'color']],
+left=[['axes'],['fill']],
+bottom=[['zoom']]))
+def _(f=input_box(x^2,width=20,label="f(x)="),
+color=color_selector(widget='colorpicker', label="Color:"),
+axes=True,
+fill=True,
+zoom=range_slider(-5, 5, default=(-3,3),step_size=.25, label="[xMin,xMax]"), auto_update=False):
+    show(plot(f,(x, zoom[0], zoom[1]), color=color, axes=axes,fill=fill))
+```
 
 
-## Programming Your Own Function in SageMath
 
-[Sage Quickstart On Interactive Plots](https://doc.sagemath.org/html/en/prep/quickstarts/interact.html)
+### Further Research
+
+- [Sage Quickstart On Interactive Plots](https://doc.sagemath.org/html/en/prep/quickstarts/interact.html)
+
+- [Video: Interactive Visualization in SageMath by Julan Ruth](https://www.youtube.com/watch?v=iha4NiIFjDQ)
+
