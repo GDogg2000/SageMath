@@ -137,6 +137,8 @@ The docs are unclear on whether `(1..5)` gives a dropdown or a slider, while `[1
 
 At the time of this writing, the layout options only work when code is either embedded in a webpage or run from SageMathCell.  In particular, the layout is ignored in a Jupyter Notebook file. You can see an explanation for why this is and possible work-arounds at: (https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/). 
 
+Also realize that even when embedding in a webpage, the SageMath layout option is very rudimentary.  If you want fine-tune your layout, you will likely need to use custom CSS and directly edit your .html file for layout. Unless you're already familiar with these items, it's a lot of work.  
+
 #### Finished Example:
 To finish the example we've begun, let's add a layout and turn-off automatic updates.  If you run this in a [SageMathCell](https://sagecell.sagemath.org/), you will see the controls placed according to our layout.  Additionally, changes to a control won't take effect until the "Update" button is pressed.
 
@@ -151,6 +153,10 @@ fill=True,
 zoom=range_slider(-5, 5, default=(-3,3),step_size=.25, label="[xMin,xMax]"), auto_update=False):
     show(plot(f,(x, zoom[0], zoom[1]), color=color, axes=axes,fill=fill))
 ```
+
+### Embedding In A Webpage
+
+If you load [exampleInteractMath](.\html\exampleInteract.html) in a web browser and then click on "View Source", you can see how to embed an @interact in your webpage.
 
 
 
