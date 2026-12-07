@@ -26,13 +26,13 @@ def myplot(f=x^2):
 ```
 When the above code is executed, the output is now a cell containing an editable textbox containing the value x^2 and with label $f$, and the graph of $f(x)=x^2$.  The value "x^2" can be changed to any valid expression and the graph will automatically update in the cell.
 
-Note that we have still defined a function named `myplot` that we can call on its own, separate from the interactive cell.  In many cases, we are simply trying to create an interactive cell and not define a stand-alone function.  In such cases, we can name the function "_", which is convention for defining a function with a "throw-away" name.
+Note that we have still defined a function named `myplot` that we can call on its own, separate from the interactive cell.  In many cases, we are simply trying to create an interactive cell and not define a stand-alone function.  In such cases, we can name the function "_", which is a convention for defining a function with a "throw-away" name.
 
 Let's add some complexity to our function by adding some parameters for the lower and upper bound of the x-interval over which we are graphing.
 
 ```python
 @interact
-def _(f=('$f(x)=$', x^2), a=('x-min:', -3), b=('xmax:', 3)):
+def _(f=('$f(x)=$', x^2), a=('x-min:', -3), b=('x-max:', 3)):
     show(plot(f,(x,a,b)))
 ```
 
@@ -43,7 +43,7 @@ def _(f=('$f(x)=$', x^2), a=('x-min:', -3), b=('xmax:', 3)):
 
 Note that each parameter to the function becomes a control that the user can interact with in the interactive cell.  For each control, we can pass the pair `('label', default_value)`.  There are many different types of controls that are available, and depending upon the type of the value, there is a default control type if one is not specified.  In our example, the rule of the function has a text-box control and the values $a$ and $b$ have a slider control.
 
-We can specify the type of control we want for each parameter.  In the following code, we specifiy an input_box for $f$, and specify the width of the text box.  Then, instead of parameters $a$ and $b$, we have a `range_slider` whose arguments has `vmin, vmax, step_size, default, label, display_value`.  Note that many of these arguments has a default value, so if none is set, default values will be assigned.  So, for example, since we did not define the `step_size` in our `range_slider`, the default value of 1 will be assigned.  In addition to these changes, we have added some controls for shading, the color of the plot, and whether or not the axes should be shown. 
+We can specify the type of control we want for each parameter.  In the following code, we specify an input_box for $f$, and specify the width of the text box.  Then, instead of parameters $a$ and $b$, we have a `range_slider` whose arguments are `vmin, vmax, step_size, default, label, display_value`.  Note that many of these arguments have a default value, so if none is set, default values will be assigned.  So, for example, since we did not define the `step_size` in our `range_slider`, the default value of 1 will be assigned.  In addition to these changes, we have added some controls for shading, the color of the plot, and whether or not the axes should be shown. 
 
 ```python
 @interact
@@ -84,9 +84,9 @@ slider([sin, cos, tan])            # slide through a list of values
 range_slider(-3, 3, default=(-1, 1))
 ```
 
-- `range_slider` gives your function a pair, so use `r[0]` and `r[1]`.
+- `range_slider` gives your function a pair, so use `zoom[0]` and `zoom[1]`.
 - `range_slider` does **not** accept rational step sizes such as `1/3`. Use decimals.
-- Set `default` explicitly, since the docs don't say what it is otherwise.
+
 
 ### `selector`
 
@@ -128,18 +128,17 @@ input_grid(2, 2, default=[[1, 2], [3, 4]], to_value=matrix, label="A")
 | `matrix([[1,2],[3,4]])` | Grid of input boxes |
 | `Color('red')` | Color picker |
 
-The docs are unclear on whether `(1..5)` gives a dropdown or a slider, while `[1..5]` gives a dropdown.
 
 ## Other Features
 
 - **Manual updating:** add `auto_update=False` to get a button, so slow computations run only when you click.
 - **Layout:** `@interact(layout=dict(top=[['k']], left=[['field']], bottom=[['y0']]))` places controls by parameter name.
 
-At the time of this writing, the layout options only work when code is either embedded in a webpage or run from SageMathCell.  In particular, the layout is ignored in a Jupyter Notebook file. You can see an explanation for why this is and possible work-arounds at: (https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/).
+At the time of this writing, the layout options only work when code is either embedded in a webpage or run from SageMathCell.  In particular, the layout is ignored in a Jupyter Notebook file. You can see an explanation for why this is and possible work-arounds at: [https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/](https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/).
 
 Also realize that even when embedding in a webpage, the SageMath layout option is very rudimentary.  If you want to fine-tune your layout, you will likely need to use custom CSS and directly edit your .html file for layout. Unless you're already familiar with these items, it's a lot of work.  
 
-#### Finished Example:
+### Finished Example:
 To finish the example we've begun, let's add a layout and turn off automatic updates.  If you run this in a [SageMathCell](https://sagecell.sagemath.org/), you will see the controls placed according to our layout.  Additionally, changes to a control won't take effect until the "Update" button is pressed.
 
 ```python
@@ -156,11 +155,71 @@ zoom=range_slider(-5, 5, default=(-3,3),step_size=.25, label="[xMin,xMax]"), aut
 
 ### Embedding In A Webpage
 
-If you load [exampleInteractMath](.\html\exampleInteract.html) in a web browser and then click on "View Source", you can see how to embed an @interact in your webpage.
+If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web browser and then click on "View Source", you can see how to embed an @interact in your webpage.
+
+#### Some Comments, Tips, and Tricks Regarding the Code:
+1. In the `<head>` section of your page, include the line `<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>`.  This will automatically load the necessary JavaScript and CSS for the SageMath @interact functionality.
+2. In the `<head>` section, include the line:
+   ```html
+        <script>
+        sagecell.makeSagecell({
+            inputLocation: '.<interact-class-name>',
+            evalButtonText: 'Activate',
+            autoeval: true, // Automatically runs the @interact on page load
+            hide: ['editor', 'evalButton', 'permalink'] // Optional: hides code editor for a cleaner UI
+        });
+    </script>
+   ```
+
+3. In the body of your .html page, to embed your interactive SageMath Cell, include:
+
+    ```html
+                <div class="<interact-class-name>">
+    <script type="text/x-sage">
+    @interact(layout=dict(top=[['f', 'color']],
+    left=[['axes'],['fill']],
+    bottom=[['zoom']]))
+    def _(f=input_box(x^2,width=20,label="f(x)="),
+    color=color_selector(widget='colorpicker', label="Color:"),
+    axes=True,
+    fill=True,
+    zoom=range_slider(-5, 5, default=(-3,3),step_size=.25, label="[xMin,xMax]"), auto_update=False):
+        p = plot(f,(x, zoom[0], zoom[1]), color=color, axes=axes,fill=fill)
+        show(p, figsize=[4,2])
+    </script>
+
+                </div>
+    ```
+    Note that the `<div>` tag can also be a `<section>` tag or something similar.  Also, be careful.  The SageMath code is very picky about indentation.  So, the Python code inside the `<script type="text/x-sage">` tag must start in column 0.  Any extra indentation causes an indentation error, even if the surrounding HTML (such as the `<div>` tag) is indented.
+
+4. To control the size of the graphs in the SageMath Cell, you can use the option `figsize=[width, height]` in the `show` command, as in `show(p, figsize=[4,2])`.  The width and height are approximately the size of the image in inches.  They don't need to be integers, so `figsize=[4.5, 3]` is also fine.
+
+5. The `layout` option controls where each control and the plot appear.  It works in SageMathCell and in embedded pages, but it is ignored in a Jupyter Notebook.  The rules are:
+
+   - The layout is a **list of rows**.  Each row is a list of parameter names, written as strings.  Rows are displayed from top to bottom.
+   - The special name `'_output'` stands for the plot (the output).  If you don't list it, the output is placed after your rows.
+   - Within a row, you can give an item a relative width with a pair `(name, width)`.  The widths are whole numbers and are shared out across the row.  For example, `('f', 2), ('color', 1)` gives `f` two-thirds of the row.
+   - Use `None` for a blank cell, as in `(None, 2)`.  Blank cells push items to the left or right.
+   - To make items in different rows line up, use the same widths in each row.
+   - Any control that you don't list is placed in its own row after all the others.  Each name may appear only once.
+   - If you set `auto_update=False`, the Update button is a control named `'auto_update'`, so you can place it in the layout too.
+   - A dictionary such as `dict(top=..., bottom=...)` is also accepted.  `top` rows come first and `bottom` rows come last, but other keys such as `left` and `right` don't create side-by-side columns.  Their rows are simply stacked.
+
+   For example, the following puts `f` and `color` on one row and `axes` and `fill` on the next, with the second items lined up.  The plot comes next, then the `zoom` slider, and then the Update button.  The rest of the function is the same as above.
+
+   ```python
+   @interact(layout=[[('f', 2),    ('color', 2), (None, 1)],
+                     [('axes', 2), ('fill', 2),  (None, 1)],
+                     ['_output'],
+                     ['zoom'],
+                     ['auto_update']])
+   ```
 
 
 
-### Further Research
+
+
+## Further Research
 
 - [Sage Quickstart On Interactive Plots](https://doc.sagemath.org/html/en/prep/quickstarts/interact.html)
 
