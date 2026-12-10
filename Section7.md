@@ -159,7 +159,7 @@ If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web bro
 
 #### Some Comments, Tips, and Tricks Regarding the Code:
 1. In the `<head>` section of your page, include the line `<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>`.  This will automatically load the necessary JavaScript and CSS for the SageMath @interact functionality.
-2. In the `<head>` section, include the line:
+2. In the `<head>` section, include the following code which creates a class named `<interact-classname>`.  Use this class in all @interact elements with these options.
    ```html
         <script>
         sagecell.makeSagecell({
@@ -190,9 +190,9 @@ If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web bro
 
                 </div>
     ```
-    Note that the `<div>` tag can also be a `<section>` tag or something similar.  Also, be careful.  The SageMath code is very picky about indentation.  So, the Python code inside the `<script type="text/x-sage">` tag must start in column 0.  Any extra indentation causes an indentation error, even if the surrounding HTML (such as the `<div>` tag) is indented.
+    Note that the `<div>` tag can also be a `<section>` tag or something similar.  Be careful - the SageMath/Python code is very picky about indentation.  So, the Python code inside the `<script type="text/x-sage">` tag must start in column 0.  Any extra indentation causes an indentation error, even if the surrounding HTML (such as the `<div>` tag) is indented.
 
-4. To control the size of the graphs in the SageMath Cell, you can use the option `figsize=[width, height]` in the `show` command, as in `show(p, figsize=[4,2])`.  The width and height are approximately the size of the image in inches.  They don't need to be integers, so `figsize=[4.5, 3]` is also fine.
+4. To control the size of the graphs in the SageMath Cell, you can use the option `figsize=[width, height]` in the `show` command, as in `show(p, figsize=[4,2])`.  The width and height are approximately the size of the image in inches.
 
 5. The `layout` option controls where each control and the plot appear.  It works in SageMathCell and in embedded pages, but it is ignored in a Jupyter Notebook.  The rules are:
 
