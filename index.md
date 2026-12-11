@@ -41,13 +41,6 @@ An introduction to using SageMath in college mathematics courses.
 - [CoCalc](Section2.md#cocalc)
 - [Installing on Your Own Machine](Section2.md#installing-on-your-own-machine)
   - [WSL Set-Up on Windows 11 Machine, Jupyter Notebook in VS Code, Running VS Code *inside* WSL](Section2.md#wsl-set-up-on-windows-11-machine-jupyter-notebook-in-vs-code-running-vs-code-inside-wsl)
-  - [1. Enable WSL on Your Machine](Section2.md#1--enable-wsl-on-your-machine)
-  - [2. Connect VS Code to WSL](Section2.md#2-connect-vs-code-to-wsl)
-  - [3. Create a Notebook](Section2.md#3-create-a-notebook)
-  - [4. Select the Sage kernel](Section2.md#4-select-the-sage-kernel)
-  - [4. If Sage Isn't Listed](Section2.md#4-if-sage-isnt-listed)
-  - [5. Test It](Section2.md#5-test-it)
-  - [6. LaTeX Display](Section2.md#6-latex-display)
 
 ### 3. [Graphing in Sage](Section3.md)
 
