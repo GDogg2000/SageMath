@@ -1,0 +1,2 @@
+# GitHub Pages settings.  This theme loads _includes/head-custom.html on every page.
+theme: jekyll-theme-primer

@@ -183,7 +183,7 @@ combinedImage = tangentLine + curve + bigDot + theArrow + theLabel
 combinedImage.show()
 ```
 
-In the example above, where theLabel is defined, note that we can embed LaTeX within the text string by enclosing text within an opening $ and closing $ symbol.
+In the example above, where theLabel is defined, note that we can embed LaTeX within the text string by enclosing text within an opening `$` and closing `$` symbol.
 
 Another common graphing task is to draw a graphical representation of a definite integral.  The following example, using the `fill` option shows how this can be done:
 

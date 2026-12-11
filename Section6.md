@@ -352,7 +352,7 @@ plot_slope_field(y*(1 - y), (x, 0, 5), (y, -1, 2), headaxislength=3, headlength=
   <img src="./Images/Section6Images/section6_slopeFieldImage2.png" alt="slope field with arrows for y' = y(1 - y)" width="450">
 </p>
 
-We can draw a vector field for a vector valued function using the `plot_vector_field` command.  For example, to plot the vector field for the function $\vec{f}(x,y) = \begin{bmatrix} \sin x \\ \cos y \end{bmatrix}$, we could type:  
+We can draw a vector field for a vector valued function using the `plot_vector_field` command.  For example, to plot the vector field for the function $\vec{f}(x,y) = \begin{bmatrix} \sin x \cr \cos y \end{bmatrix}$, we could type:  
 
 ```python
 var('x y')
