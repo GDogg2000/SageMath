@@ -1,18 +1,8 @@
 # SageMath Codespace
 
-This is a repository of my notes for my sabbatical.  Notes are written in markdown files which can be read by most internet browsers.  Additionally, there are many tools that allow you to convert .md files to .pdf.
+This is a repository of my notes for my sabbatical.  Notes are written in markdown files which can be read by most internet browsers.  Additionally, there are many tools that allow you to convert .md files to .pdf, create the table of contents, etc.
 
 # Commands/Tools when working with this repository.
-
-## .md -> .pdf conversion
-
-### .md -> .pdf, same filename and same directory
-
-> `npx md-to-pdf Section1.md`
-
-### .md -> .pdf, set name and location of .pdf file
-
-> `cat file.md | md-to-pdf > path/to/output.pdf`
 
 ## Rebuilding the Table of Contents
 
@@ -29,3 +19,15 @@ To create `SageMathNotes.pdf`, containing `index.md` followed by all of the sect
 > `python -I tools/build_pdf.py`
 
 This requires Python, Node.js, and an internet connection.  If you have changed any headings, rebuild the table of contents first so that its links are up to date.  
+
+
+## Markdown to PDF Single File Conversion
+
+#### Same Filename, Same Destination
+
+> `npx md-to-pdf Section1.md`
+
+#### Set Filename and Location of Generated PDF File
+
+> `cat file.md | md-to-pdf > path/to/output.pdf`
+
