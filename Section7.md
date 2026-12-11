@@ -1,8 +1,8 @@
 # Section 7:  Interactive Cells
 
-A SageMath interactive cell is a SageMath function that turns parameters into widgets (e.g. sliders, checkboxes, textboxes, etc) allowing the author to easily share interactive modules with others either in a Jupyter Notebook or embedded into webpages.  In this section, we will talk about how to create interactive cells.  Before we do that, we must first go over a little bit of programming.  For a more in depth discussion of programming, see the [SageMath Programming Tutorial](https://doc.sagemath.org/html/en/prep/programming.html).
+A SageMath interactive cell is a SageMath function that turns parameters into widgets (e.g., sliders, checkboxes, and text boxes), allowing the author to easily share interactive modules with others either in a Jupyter Notebook or embedded into webpages.  In this section, we will talk about how to create interactive cells.  Before we do that, we must first go over a little bit of programming.  For a more in-depth discussion of programming, see the [SageMath Programming Tutorial](https://doc.sagemath.org/html/en/prep/programming.html).
 
-We can write a small little program that defines a function named `myplot` that takes a single argument, the rule of a function, and then displays the graph of that function on the interval from $x \in [-3,3]$.  In this example, the default argument value is `x^2`, allowing this function to be called with no argument as well.
+We can write a small program that defines a function named `myplot` that takes a single argument, the rule of a function, and then displays the graph of that function on the interval $x \in [-3,3]$.  In this example, the default argument value is `x^2`, allowing this function to be called with no argument as well.
 
 ```python
 def myplot(f=x^2):
@@ -24,11 +24,11 @@ To change this into an interactive cell, simply preface the function with `@inte
 def myplot(f=x^2):
     show(plot(f,(x,-3,3)))
 ```
-When the above code is executed, the output is now a cell containing an editable textbox containing the value x^2 and with label $f$, and the graph of $f(x)=x^2$.  The value "x^2" can be changed to any valid expression and the graph will automatically update in the cell.
+When the above code is executed, the output is now a cell with an editable text box, labeled $f$ and containing `x^2`, along with the graph of $f(x)=x^2$.  The value `x^2` can be changed to any valid expression and the graph will automatically update in the cell.
 
-Note that we have still defined a function named `myplot` that we can call on its own, separate from the interactive cell.  In many cases, we are simply trying to create an interactive cell and not define a stand-alone function.  In such cases, we can name the function "_", which is a convention for defining a function with a "throw-away" name.
+Note that we have still defined a function named `myplot` that we can call on its own, separate from the interactive cell.  In many cases, we are simply trying to create an interactive cell and not define a stand-alone function.  In such cases, we can name the function `_`, which is a convention for defining a function with a "throw-away" name.
 
-Let's add some complexity to our function by adding some parameters for the lower and upper bound of the x-interval over which we are graphing.
+Let's add some complexity to our function by adding some parameters for the lower and upper bounds of the x-interval over which we are graphing.
 
 ```python
 @interact
@@ -38,12 +38,12 @@ def _(f=('$f(x)=$', x^2), a=('x-min:', -3), b=('x-max:', 3)):
 
 **The output is:**
 <p align="center">
-  <img src="./Images/Section7Images/section7 _interactImage1.png" alt="A screenshot of the @interact cell" width="450">
+  <img src="./Images/Section7Images/section7_interactImage1.png" alt="A screenshot of the @interact cell" width="450">
 </p>
 
-Note that each parameter to the function becomes a control that the user can interact with in the interactive cell.  For each control, we can pass the pair `('label', default_value)`.  There are many different types of controls that are available, and depending upon the type of the value, there is a default control type if one is not specified.  In our example, the rule of the function has a text-box control and the values $a$ and $b$ have a slider control.
+Note that each parameter to the function becomes a control that the user can interact with in the interactive cell.  For each control, we can pass the pair `('label', default_value)`.  There are many different types of controls that are available, and depending upon the type of the value, there is a default control type if one is not specified.  In our example, the rule of the function has a text box control and the values $a$ and $b$ have a slider control.
 
-We can specify the type of control we want for each parameter.  In the following code, we specify an input_box for $f$, and specify the width of the text box.  Then, instead of parameters $a$ and $b$, we have a `range_slider` whose arguments are `vmin, vmax, step_size, default, label, display_value`.  Note that many of these arguments have a default value, so if none is set, default values will be assigned.  So, for example, since we did not define the `step_size` in our `range_slider`, the default value of 1 will be assigned.  In addition to these changes, we have added some controls for shading, the color of the plot, and whether or not the axes should be shown. 
+We can specify the type of control we want for each parameter.  In the following code, we specify an `input_box` for $f$, and specify the width of the text box.  Then, instead of parameters $a$ and $b$, we have a `range_slider` whose arguments are `vmin, vmax, step_size, default, label, display_value`.  Note that many of these arguments have a default value, so if none is set, default values will be assigned.  So, for example, since we did not define the `step_size` in our `range_slider`, the default value of 1 will be assigned.  In addition to these changes, we have added some controls for shading, the color of the plot, and whether or not the axes should be shown. 
 
 ```python
 @interact
@@ -57,7 +57,7 @@ zoom=range_slider(-5,5,default=(-3,3))):
 
 **The output is:**
 <p align="center">
-  <img src="./Images/Section7Images/section7 _interactImage2.png" alt="A screenshot of the @interact cell" width="450">
+  <img src="./Images/Section7Images/section7_interactImage2.png" alt="A screenshot of the @interact cell" width="450">
 </p>
 
 Here is a summary of the various control types along with examples of how to use them.
@@ -132,14 +132,15 @@ input_grid(2, 2, default=[[1, 2], [3, 4]], to_value=matrix, label="A")
 ## Other Features
 
 - **Manual updating:** add `auto_update=False` to get a button, so slow computations run only when you click.
-- **Layout:** `@interact(layout=dict(top=[['k']], left=[['field']], bottom=[['y0']]))` places controls by parameter name.
+- **Layout:** `@interact(layout=dict(top=[['k']], left=[['field']], bottom=[['y0']]))` places controls by parameter name.  Note that `left` and `right` don't create columns - their rows are simply stacked.
 
 At the time of this writing, the layout options only work when code is either embedded in a webpage or run from SageMathCell.  In particular, the layout is ignored in a Jupyter Notebook file. You can see an explanation for why this is and possible work-arounds at: [https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/](https://ask.sagemath.org/question/47120/interact-layout-in-jupyter-notebook/).
 
-Also realize that even when embedding in a webpage, the SageMath layout option is very rudimentary.  If you want to fine-tune your layout, you will likely need to use custom CSS and directly edit your .html file for layout. Unless you're already familiar with these items, it's a lot of work.  
+Also realize that even when embedding in a webpage, the SageMath layout option is very rudimentary.  If you want to fine-tune your layout, you will likely need to use custom CSS and directly edit your `.html` file for layout. Unless you're already familiar with these items, it's a lot of work.  
 
-### Finished Example:
-To finish the example we've begun, let's add a layout and turn off automatic updates.  If you run this in a [SageMathCell](https://sagecell.sagemath.org/), you will see the controls placed according to our layout.  Additionally, changes to a control won't take effect until the "Update" button is pressed.
+## Finished Example
+
+To finish the example we've begun, let's add a layout and turn off automatic updates.  If you run this in a [SageMathCell](https://sagecell.sagemath.org/), you will see the controls placed according to our layout.  Additionally, changes to a control won't take effect until the "Update" button is pressed.  The exception is the text box, which also updates when you press Enter or click.
 
 ```python
 @interact(layout=dict(top=[['f', 'color']],
@@ -153,28 +154,29 @@ zoom=range_slider(-5, 5, default=(-3,3),step_size=.25, label="[xMin,xMax]"), aut
     show(plot(f,(x, zoom[0], zoom[1]), color=color, axes=axes,fill=fill))
 ```
 
-### Embedding In A Webpage
+## Embedding in a Webpage
 
-If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web browser and then click on "View Source", you can see how to embed an @interact in your webpage.
+If you load [exampleInteract.html](./html/exampleInteract.html) in a web browser and then click on "View Source", you can see how to embed an `@interact` in your webpage.
 
-#### Some Comments, Tips, and Tricks Regarding the Code:
+### Some Comments, Tips, and Tricks Regarding the Code:
 1. In the `<head>` section of your page, include the line `<script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>`.  This will automatically load the necessary JavaScript and CSS for the SageMath @interact functionality.
-2. In the `<head>` section, include the following code which creates a class named `<interact-classname>`.  Use this class in all @interact elements with these options.
+2. In the `<head>` section, include the following code, which turns every element with the class `<interact-class-name>` into a SageMath cell with these options.
+
    ```html
-        <script>
-        sagecell.makeSagecell({
-            inputLocation: '.<interact-class-name>',
-            evalButtonText: 'Activate',
-            autoeval: true, // Automatically runs the @interact on page load
-            hide: ['editor', 'evalButton', 'permalink'] // Optional: hides code editor for a cleaner UI
-        });
-    </script>
+   <script>
+       sagecell.makeSagecell({
+           inputLocation: '.<interact-class-name>',
+           evalButtonText: 'Activate',
+           autoeval: true, // Automatically runs the @interact on page load
+           hide: ['editor', 'evalButton', 'permalink'] // Optional: hides code editor for a cleaner UI
+       });
+   </script>
    ```
 
-3. In the body of your .html page, to embed your interactive SageMath Cell, include:
+3. In the body of your `.html` page, to embed your interactive SageMath Cell, include:
 
     ```html
-                <div class="<interact-class-name>">
+    <div class="<interact-class-name>">
     <script type="text/x-sage">
     @interact(layout=dict(top=[['f', 'color']],
     left=[['axes'],['fill']],
@@ -187,8 +189,7 @@ If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web bro
         p = plot(f,(x, zoom[0], zoom[1]), color=color, axes=axes,fill=fill)
         show(p, figsize=[4,2])
     </script>
-
-                </div>
+    </div>
     ```
     Note that the `<div>` tag can also be a `<section>` tag or something similar.  Be careful - the SageMath/Python code is very picky about indentation.  So, the Python code inside the `<script type="text/x-sage">` tag must start in column 0.  Any extra indentation causes an indentation error, even if the surrounding HTML (such as the `<div>` tag) is indented.
 
@@ -215,13 +216,11 @@ If you load [exampleInteractMath.html](./html/exampleInteract.html) in a web bro
                      ['auto_update']])
    ```
 
+## Further Research and Examples
 
+- [Sage Quickstart on Interactive Plots](https://doc.sagemath.org/html/en/prep/quickstarts/interact.html)
 
+- [SageMath Wiki Interact Collection](https://wiki.sagemath.org/interact/): The main community-maintained directory featuring 20 topic pages—including algebra, calculus, cryptography, fractals, and graph theory—with ready-to-paste code for Jupyter notebooks and Sage cells.
 
-
-## Further Research
-
-- [Sage Quickstart On Interactive Plots](https://doc.sagemath.org/html/en/prep/quickstarts/interact.html)
-
-- [Video: Interactive Visualization in SageMath by Julian Rüth](https://www.youtube.com/watch?v=iha4NiIFjDQ)
+-[UTMOST Sage Cell Repository](https://sage-cell-repository.wikidot.com/interacts-index): A structured catalog of reusable, interactive Sage cells categorized by mathematical subject and tagged for instructors and students to run or embed directly into web pages.
 
