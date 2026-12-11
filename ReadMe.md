@@ -20,4 +20,12 @@ The table of contents in `index.md` is generated from the `##` and `###` heading
 
 > `python -I .claude/skills/rebuild-toc/build_toc.py`
 
-Only the text between the `<!-- TOC START -->` and `<!-- TOC END -->` comments in `index.md` is replaced, so the rest of that file can be edited by hand.  In Claude Code, you can also type `/rebuild-toc`.  
+Only the text between the `<!-- TOC START -->` and `<!-- TOC END -->` comments in `index.md` is replaced, so the rest of that file can be edited by hand.  In Claude Code, you can also type `/rebuild-toc`.
+
+## Building a Single PDF of All the Notes
+
+To create `SageMathNotes.pdf`, containing `index.md` followed by all of the sections, run this command from the top folder of the repository:
+
+> `python -I tools/build_pdf.py`
+
+This requires Python, Node.js, and an internet connection.  If you have changed any headings, rebuild the table of contents first so that its links are up to date.  
