@@ -312,8 +312,7 @@ When the above code is executed the output is:
 > integrate(x^2, x, 1, 3)  
 > $\int_1^3 x^2 \, dx$  
 > integrate(x^2, x, 1, 3) == (26/3)   
-> <br>
-> $$\int_1^3 x^2 \, dx = \left( \frac{26}{3} \right)$$
+> $\int_1^3 x^2 \, dx = \left( \frac{26}{3} \right)$
 
 Very briefly, `print` is plain Python and outputs text, whereas `show` is Sage and outputs a rendered object: typeset math, plots, tables, etc.  
 
