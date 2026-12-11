@@ -16,18 +16,18 @@ The graph produced by executing the code above is:
 
 ## Plot Drawing Order
 
-Note that when multiple plots are combined, the plots are drawn in the order that the appear.  Thus, for example, in the plot above the red plot is drawn first and then the green plot is drawn second and is drawn on top of the previous plots.
+Note that when multiple plots are combined, the plots are drawn in the order that they appear.  Thus, for example, in the plot above the red plot is drawn first and then the green plot is drawn second and is drawn on top of the previous plots.
 
 ## Gridlines and Graph Frames
 
-The way your axes look and are labelled are controlled primarily via the `gridlines` and `frame` option. For gridlines, the basic options are "major", "minor", or "False".  For the frame option, the choices are "True" or "False".  For both of these options, there is a default option, so one may omit specifying an option if the default look is sufficient.  So that we can get a feel for the different options, here are the 6 possibilities that are obtainable by choosing the different possibilities for these options:
+The way your axes look and are labelled is controlled primarily via the `gridlines` and `frame` options. For gridlines, the basic choices are "major" (or True), "minor", or "False".  For the frame option, the choices are `True` or `False`.  For both of these options, there is a default option, so one may omit specifying an option if the default look is sufficient.  The following examples demonstrate the 6 possibilities that are obtainable by choosing the different choices for these options:
 
 ```python
 plot(x^3 - x, -2, 2, thickness = 2, gridlines = "major", frame = False, legend_label = 'Plot 1')
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot1.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot1.png" alt="Plot 1: graph of y = x^3 - x with major gridlines and no frame" width="350">
 </p>
 
 ```python
@@ -35,7 +35,7 @@ plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = True, legend_la
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot2.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot2.png" alt="Plot 2: graph of y = x^3 - x with minor gridlines and a frame" width="350">
 </p>
 
 ```python
@@ -43,7 +43,7 @@ plot(x^3 - x, -2, 2, thickness = 2, gridlines = True, frame = True, legend_label
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot3.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot3.png" alt="Plot 3: graph of y = x^3 - x with gridlines set to True and a frame" width="350">
 </p>
 
 ```python
@@ -51,7 +51,7 @@ plot(x^3 - x, -2, 2, thickness = 2, gridlines = 'minor', frame = False, legend_l
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot4.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot4.png" alt="Plot 4: graph of y = x^3 - x with minor gridlines and no frame" width="350">
 </p>
 
 ```python
@@ -59,7 +59,7 @@ plot(x^3 - x, -2, 2, thickness = 2, gridlines = False, frame = False, legend_lab
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot5.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot5.png" alt="Plot 5: graph of y = x^3 - x with no gridlines and no frame" width="350">
 </p>
 
 ```python
@@ -67,13 +67,13 @@ plot(x^3 - x, -2, 2, thickness = 2, gridlines = False, frame =True, legend_label
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_plot6.png" alt="grindlines = major, frame = false" width="350">
+  <img src="./Images/Section3Images/section3_plot6.png" alt="Plot 6: graph of y = x^3 - x with no gridlines and a frame" width="350">
 </p>
 
-For more control, another option for gridlines is `gridlines = [x_list, y_list]`.  Using the python function function `range(...)` to generate lists is especially useful.  Here are some examples without images that you can experiment with on your own:
+For more control, another option for gridlines is `gridlines = [x_list, y_list]`.  Using the python function `range(...)` to generate lists is especially useful.  Here are some examples without images that you can experiment with on your own:
 
 #### Example 1:
-> * Draw x-gridlines from 0 to 7.  
+> * Draw x-gridlines from 0 to 6.  
 > * Draw y-gridlines at -1, -.5, .5, 1. 
 
 ```python
@@ -85,14 +85,14 @@ plot( sin(x), -2*pi, 2*pi, gridlines = [range(7), [-1,-.5,.5,1]])
 > * Draw y-gridlines at -1, -.5, .5, 1. 
 
 ```python
-plot( sin(x), -2*pi, 2*pi, gridlines = [range(-6, 6, 2), [-1,-.5,.5,1]])
+plot( sin(x), -2*pi, 2*pi, gridlines = [range(-6, 7, 2), [-1,-.5,.5,1]])
 ```
 
 A couple of things to note about the `range` function:
 1.  It technically returns an object of type *range* which in some situations will automatically be converted to a list (as happens in this case).
-2.  The function is overloaded with either 1, 2, or 3 parameters.  In **all** cases, the three parameters must be integers.  Thus, a decimal value step-size in not possible.
+2.  The function is overloaded with either 1, 2, or 3 parameters.  In **all** cases, the three parameters must be integers.  Thus, a decimal value step-size is not possible.
 
-In order to use a decimal value for start, stop, or step-size, one must use the `arange` function that is part of the NumpPy package.  `arange` works just like range with 3 notable exceptions.
+In order to use a decimal value for start, stop, or step-size, one must use the `arange` function that is part of the NumPy package.  `arange` works just like range with 3 notable exceptions.
 1.  To use the NumPy package, you must first import the package by executing the command `import numpy`.
 2.  `arange` can take decimal parameters in addition to integer parameters.
 3.  `arange` returns an object of type `ndarray` that is **not** automatically cast as a list.  So, if you want to use this command to generate a list, you must explicitly cast the return value using the `list(...)` function.  The following example demonstrates how to use:
@@ -103,7 +103,7 @@ In order to use a decimal value for start, stop, or step-size, one must use the 
 
 ```python
 import numpy
-plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])
+plot( sin(x), -2*pi, 2*pi, gridlines = [range(-6, 7, 2), list( numpy.arange(-1,1.1,.25) ) ])
 ```
 
 #### Example 4 (Gridlines at Decimal Values):
@@ -112,28 +112,30 @@ plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2
 
 ```python
 # assume numpy is already imported
-plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])
+plot( sin(x), -2*pi, 2*pi, gridlines = [[k*pi/6 for k in range(-12,13)], list( numpy.arange(-1,1.1,.25) ) ])
 ```
 
 ## Tickmark Labeling
 
-If you notice in the previous examples, the tickmark labeling did not coincide with the placement of the gridlines.  You can control wich tickmarks are labeled via the `ticks` option.  The `ticks` option accepts a list with two elements: `ticks = [x_list, y_list]`.  For the lists, the following 3 options are allowed:
+If you notice in the previous examples, the tickmark labeling did not coincide with the placement of the gridlines.  You can control which tickmarks are labeled via the `ticks` option.  The `ticks` option accepts a list with two elements: `ticks = [x_list, y_list]`.  For the lists, the following 3 options are allowed:
 * **none:** let SageMath decide
 * **single number:** place tickmarks at regular intervals
 * **list:** place tickmarks at specified values 
 
-#### Example 4 (Gridlines at Decimal Values):
+#### Example 5 (Gridlines Aligned With Tickmarks):
 > * Draw x-tickmarks from $-2\pi$ to $2\pi$ with step-size = $\pi/6$.  
 > * Draw y-tickmarks from -1 to 1 with step-size = 0.25.
-> * Draw gridlines at tickmarks.
+> * Setting gridlines='major' will draw gridlines at the major tickmarks.
 
 ```python
-# assume numpy is already imported
-plot( sin(x), -2*pi, 2*pi, gridlines = [range(-7, 7, 1), list( numpy.arange(-2,2,.25) ) ])
+import numpy
+xTicks=[k*pi/6 for k in range(-12,13)]
+yTicks=list( numpy.arange(-1,1.1,.25) )
+plot( sin(x), -2*pi, 2*pi, ticks=[ xTicks, yTicks], tick_formatter=[pi, None], gridlines='major') 
 ```
 
 ##  Simple Graphs That Produce Error Messages and Possible Fixes
-Consider what you would assume to be a simple plot:  
+Consider the following plot which you might assume to be a simple plot:  
 
 ```python
 plot(x^(1/3),(x,-5,5))
@@ -155,7 +157,7 @@ But now consider the following plot:
 plot(x^(1/2), (x,-5,5) )
 ```
 
-Once again, the graph is only drawn for $x>0$ and an error message is output, but this typing `plot(real_nth_root(x,2), (x,-5,5) )` doesn't fix the issue.  In this case, the problem is that there are no real values of $y$ when $x$ is negative.  In this case, you really need to understand that the domain is $x>=0$ and use plot-options if you want your axes to show negative values of $x$.  In this case, we might do something like the following:
+Once again, the graph is only drawn for $x>0$ and an error message is output, but this time, typing `plot(real_nth_root(x,2), (x,-5,5) )` doesn't fix the issue.  In this case, the problem is that there are no real values of $y$ when $x$ is negative.  In this case, you really need to understand that the domain is $x>=0$ and use plot-options if you want your axes to show negative values of $x$.  In this case, we might do something like the following:
 
 ```python
 p=plot(x^(1/2), (x,0,5))
@@ -167,7 +169,7 @@ In general, when graphing functions that are undefined at certain $x$ values, Sa
 
 ## Adding Arrows and Text to Label Graph Features
 
-The `text` command can be used to add text to a plot and the `arrow` command can be used to draw an arrow in a plot.  In the following example, we draw a curve, mark a point, and draw an arrow pointing to the point with a some text to describe the point.
+The `text` command can be used to add text to a plot and the `arrow` command can be used to draw an arrow in a plot.  In the following example, we draw a curve, mark a point, and draw an arrow pointing to the point with some text to describe the point.
 
 #### Example:  Annotating a Graph
 
@@ -176,14 +178,14 @@ tangentLine = plot( 2*x, -2,2, gridlines = 'minor')
 curve = plot(x^2 + 1, -2, 2)
 bigDot = point( (1, 2), size = 60)
 theArrow = arrow( (.2, 2.8), (.9, 2.1) )
-theLabel = text( '$f(x)=x^2 + 1$ and tangen line at $(1,2)$.', (.5, -2.75), fontsize = 15)
+theLabel = text( '$f(x)=x^2 + 1$ and tangent line at $(1,2)$.', (.5, -2.75), fontsize = 15)
 combinedImage = tangentLine + curve + bigDot + theArrow + theLabel
 combinedImage.show()
 ```
 
-In the example above, where theLine is defined, note that we can embed LaTex within the text string by enclosind text within an opening $ and closing $ symbol.
+In the example above, where theLabel is defined, note that we can embed LaTeX within the text string by enclosing text within an opening $ and closing $ symbol.
 
-Another common graphing task is to draw a graphical representation of a definite integral.  The following example, using the `fill` command shows how this can be done:
+Another common graphing task is to draw a graphical representation of a definite integral.  The following example, using the `fill` option shows how this can be done:
 
 #### Example: Graphical Representation of a Definite Integral
 
@@ -201,7 +203,7 @@ finalPlot.show()
 
 ## Dotted and Dashed Lines Using `linestyle` Option
 
-There are 5 different linstyle options in SageMath that can be accessed by either its symbol or by its name:
+There are 5 different linestyle options in SageMath that can be accessed by either its symbol or by its name:
 
 * `'-'` or `'solid'` -- solid line (default)
 * `'``'` or `dashed` -- dashed line
@@ -224,12 +226,12 @@ finalPlot.show(xmin=0, xmax = 1.2, ymin=-.2, ymax=3, title="Using `linestyle`")
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_lineStylePlot.png" alt="plot of a definite integral" width="400">
+  <img src="./Images/Section3Images/section3_lineStylePlot.png" alt="Graphs of the powers x^2 through x^6 drawn with different line styles" width="400">
 </p>
 
 ## Polar Plots
 
-To graph a polar function in SageMath, use the command `polar_plot`.  Here is the perhaps the simplest form of using this function:
+To graph a polar function in SageMath, use the command `polar_plot`.  Here is perhaps the simplest form of using this function:
 
 #### Example: `polar_plot`
 
@@ -248,7 +250,7 @@ polar_plot( exp(theta/10), (theta, -2*pi, 2*pi), plot_points=10_000)
 
 ## Graphing Implicit Functions
 
-We can graph implicity functions like $(x-1)^2 + (y-2)^2=9$ using the function `implicit_plot`.
+We can graph implicit equations like $(x-1)^2 + (y-2)^2=9$ using the function `implicit_plot`.
 
 #### Example: Graphing an Implicit Function
 
@@ -259,28 +261,28 @@ implicit_plot( (x-1)^2+(y-2)^2 == 9,(x,-4,5) , (y,-2,6), gridlines="minor", axes
 
 Try removing the `axes=True` argument in the command above to see the effect.  By default, the axes in an `implicit_plot` are not shown in SageMath.
 
-Note that in are regular 2-D plots, we would typically type something like `plot(2*x, -3,3)`.  This is a short-hand option that SageMath understands, but it is also acceptable to type `plot(2*x, (x,-3,3))`, which one might prefer since it makes the syntax more consistent across different types of plots.
+Note that in our regular 2-D plots, we would typically type something like `plot(2*x, -3,3)`.  This is a short-hand option that SageMath understands, but it is also acceptable to type `plot(2*x, (x,-3,3))`, which one might prefer since it makes the syntax more consistent across different types of plots.
 
-## Countour Plots & Density Plots
+## Contour Plots & Density Plots
 
 ### Contour Plots
 
 Sage can graph contour plots.  The simplest form of the command is:
 
 ```python
-countour_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))
+contour_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))
 ```
 
 By default, the number of contours drawn will be about 5, but the user can control either the number of contours drawn or pass in a list of the specific contours to draw.  The examples below demonstrate this along with some of the other options that are typically adjusted.
 
-#### Countour Plot Examples:
+#### Contour Plot Examples:
 
 ```python
 contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10))    # default contour_plot
 ```
 
 ```python
-contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True)    # remove shading, add countour labels
+contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True)    # remove shading, add contour labels
 ```
 
 ```python
@@ -297,7 +299,7 @@ contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, ax
 
 ```python
 contourList = list( range(-90, 91, 10) )    # create a list of contours
-contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True, contours=contourList)    # use create contour list in plot
+contour_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), fill = False, labels=True, axes = True, contours=contourList)    # use the created contour list in plot
 ```
 
 Note in the last example, we specified the upper value in the range function as 91.  That is because the upper value in the range function is not included, so if we wanted a contour drawn at 90 we needed the upper bound to be greater than 90.
@@ -308,7 +310,7 @@ You can add color to a contourplot by using the `cmap` parameter.  Additionally,
 
 #### Examples: Using cmap
 
-To add color to your contour plot, set the cmap value parameter to either a predefined color maps or a list of rgb 3-tuple of floats in the interval [0, 1.0].   
+To add color to your contour plot, set the cmap value parameter to either a predefined color map or a list of RGB 3-tuples of floats in the interval [0, 1.0].   
 
 **Example #1:**  
 
@@ -354,23 +356,23 @@ Drawing density plots in SageMath is very similar to drawing a contour plot.  Th
 density_plot( f(x,y), (x, x_min, x_max), (y, y_min, y_max))
 ```
 
-A countour-plot will change color/shade discretely at the contour values whereas the density plot changes colors in a continuous fashion.  The two images below allow you to compare:
+A contour-plot will change color/shade discretely at the contour values whereas the density plot changes colors in a continuous fashion.  The two images below allow you to compare:
 
 
 | A Contour Plot | A Density Plot |
 | :---: | :---: |
 | ![A Contour Plot](./Images/Section3Images/section3_contourPlotImage.png) | ![A Density Plot](./Images/Section3Images/section3_densityPlotImage.png) |
 
-You an get a nice picture by combining a density plot with a contour plot.  In the example below, we add black contour lines to the density plot image.
+You can get a nice picture by combining a density plot with a contour plot.  In the example below, we add black contour lines to the density plot image.
 
 ```python
 p1 = density_plot(x^2 - y^2, (x, -10, 10), (y, -10,10), cmap = 'spring')
 p2 = contour_plot(x^2 - y^2, (x,-10,10), (y,-10,10), cmap=['black'], fill=False)
-plot(p1+p2)
+show(p1 + p2)
 ```
 
 <p align="center">
-  <img src="./Images/Section3Images/section3_densityPlotWithContours.png" alt="plot of a definite integral" width="400">
+  <img src="./Images/Section3Images/section3_densityPlotWithContours.png" alt="Density plot of x^2 - y^2 with black contour lines" width="400">
 </p>
 
 ## Other Types Of Plots
@@ -400,7 +402,7 @@ plot_vector_field( (sin(x), cos(x)), (x,-10,10), (y,-10,10), plot_points = 30)
 In the example above, note that the `plot_points` option is the number of points to plot on each row and each column of the plot.  As a reminder, to get more information on what options are available, you can execute the command `help( plot_vector_field)`.  Also note that in the plot produced, the length of the arrows drawn is a rough representation of the magnitude of that vector.
 
 In order to help visualize a function of two variables, you might want to combine a contour plot along with a vector field plot.  For example, suppose we wanted to visualize 
-$$f(x,y) = cos(x)-2sin(y)$$
+$$f(x,y) = \cos(x)-2\sin(y)$$
 #### Example: Combining a Vector Field With a Contour Plot
 
 ```python
