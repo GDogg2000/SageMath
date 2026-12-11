@@ -1,6 +1,6 @@
 # SageMath Notes
 
-An introduction to using SageMath in college mathematics courses -- notes made during my sabbatical.
+An introduction to using SageMath in college mathematics courses -- notes made during my sabbatical.  If you prefer, you can access a pdf version of this document [here](.\SageMathNotes.pdf).
 
 ## Contents
 
