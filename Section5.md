@@ -422,7 +422,7 @@ revolution_plot3d(f, (u,0,2))
 By default, `revolution_plot3d` revolves around the z-axis.  The output below is what is produced and is what is expected, a paraboloid with vertex at (0, 0, 1).
 
 <p align="center">
-  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot2.png" alt="Paraboloid formed by revolving the curve around the z-axis" width="350">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot2.png" alt="Paraboloid formed by revolving the curve around the z-axis" width="450">
 </p>
 
 The following command also draws the curve being revolved and sets the aspect ratio so that all axes have the same scaling.  
@@ -432,7 +432,7 @@ revolution_plot3d(f, (u,0,2), show_curve=True, opacity=0.7).show(aspect_ratio=(1
 ```
 
 <p align="center">
-  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot3.png" alt="Paraboloid shown with the revolved curve and equal scaling on all axes" width="350">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot3.png" alt="Paraboloid shown with the revolved curve and equal scaling on all axes" width="450">
 </p>
 
 We can revolve around a different axis by using the `parallel_axis` option.
@@ -447,7 +447,7 @@ show(p+a)
 ```
 
 <p align="center">
-  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot4.png" alt="Surface formed by revolving the curve parallel to the x-axis" width="350">
+  <img src="./Images/Section5Images/section5_revolutionPlot3d_Plot4.png" alt="Surface formed by revolving the curve parallel to the x-axis" width="450">
 </p>
 
 #### Revolve Around the y-axis:
