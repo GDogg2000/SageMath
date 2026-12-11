@@ -30,23 +30,23 @@ While CoCalc may seem a little complicated at first, once you are familiar with 
 
 ### WSL Set-Up on Windows 11 Machine, Jupyter Notebook in VS Code, Running VS Code *inside* WSL
 
-### 1.  Enable WSL on Your Machine
+#### 1.  Enable WSL on Your Machine
 1.  Enable Windows Subsystem for Linux (WSL) and install Ubuntu as described on the following page (https://doc.sagemath.org/html/en/installation/index.html#).
 
-### 2. Connect VS Code to WSL
+#### 2. Connect VS Code to WSL
 1. In VS Code, install the **WSL** extension (Microsoft) if you don't have it.
 2. Press `Ctrl+Shift+P` and run **WSL: Open Folder in WSL…** (or **WSL: Connect to WSL**). Pick or create a project folder, such as `~/sage-projects`.
 3. The bottom-left corner of the window should now show **WSL: `<distro>`**.
 4. Open the Extensions panel. The **Jupyter** and **Python** extensions need to be installed in WSL too. Click **Install in WSL: `<distro>`** on each one.
 
-### 3. Create a Notebook
+#### 3. Create a Notebook
 - Press `Ctrl+Shift+P` and run **Create: New Jupyter Notebook**. Or create a file named `test.ipynb` in the Explorer and open it.
 - Save it into your WSL project folder.
 
-### 4. Select the Sage kernel
+#### 4. Select the Sage kernel
 Click **Select Kernel** at the top right of the notebook, then **Jupyter Kernel…**. Look for **SageMath x.y**. If it appears, choose it and skip to step 5.
 
-### 4. If Sage Isn't Listed
+#### 5. If Sage Isn't Listed
 Check how you installed Sage. In a WSL terminal (the VS Code terminal works), run:
 
 ```bash
@@ -68,7 +68,7 @@ sage -c "print(version())"
 
 After registering a kernel, reload the window (**Developer: Reload Window**) so it shows up.
 
-### 5. Test It
+#### 6. Test It
 In a cell, run `Shift+Enter`:
 
 ```python
@@ -80,7 +80,7 @@ x = var('x')
 integrate(sin(x)**2, x)
 ```
 
-### 6. LaTeX Display
+#### 7. LaTeX Display
 
 Finally, one issue I had was that in VS Code, SageMath was not displaying formatted LaTeX.  To test, try typing `show( integrate(x^2,x,1,3,hold=True))`.  If your output shows formatted math, you may ignore the rest of this section.  If instead, you are seeing text wrapped in `\(...\)`, Sage is outputting the math in LaTeX, expecting MathJax to render it, but VS Code's HTML renderer doesn't run MathJax and so you are seeing the raw LaTeX.  To change which format VS Code prefers, you will change the `notebook.displayOrder` setting.
 
