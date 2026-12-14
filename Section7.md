@@ -224,3 +224,10 @@ If you load [exampleInteract.html](./html/exampleInteract.html) in a web browser
 
 -[UTMOST Sage Cell Repository](https://sage-cell-repository.wikidot.com/interacts-index): A structured catalog of reusable, interactive Sage cells categorized by mathematical subject and tagged for instructors and students to run or embed directly into web pages.
 
+<!-- NAV START -->
+
+---
+
+[← Previous: Beyond Calculus II](Section6.md) | [Contents](index.md)
+
+<!-- NAV END -->

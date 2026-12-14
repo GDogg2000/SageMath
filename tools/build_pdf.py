@@ -76,7 +76,10 @@ def convert(path, prefix=None):
             out.append(protect_math(fix_links("\n".join(prose))))
             prose.clear()
 
-    for line in path.read_text(encoding="utf-8-sig").splitlines():
+    page = path.read_text(encoding="utf-8-sig")
+    # Previous / Next links make no sense inside a single document
+    page = re.sub(r"<!-- NAV START -->.*?<!-- NAV END -->", "", page, flags=re.S)
+    for line in page.splitlines():
         if re.match(r"\s*(>\s*)?```", line):
             flush()
             in_code = not in_code

@@ -596,5 +596,10 @@ show( "det(C) = " + latex( C.det() ))    # determinant of a matrix
   <img src="./Images/Section6Images/section6_matrixOperations1.png" alt="SageMath output of above code execution." width="450">
 </p>
 
+<!-- NAV START -->
 
+---
 
+[← Previous: Precalculus to Integral Calculus](Section5.md) | [Contents](index.md) | [Next: Interactive Cells →](Section7.md)
+
+<!-- NAV END -->

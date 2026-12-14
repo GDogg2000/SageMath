@@ -4,13 +4,22 @@ This is a repository of my notes for my sabbatical.  Notes are written in markdo
 
 # Commands/Tools when working with this repository.
 
-## Rebuilding the Table of Contents
+## Rebuilding the Table of Contents and Navigation Links
 
-The table of contents in `index.md` is generated from the `##` and `###` headings in the `Section*.md` files.  After adding, renaming, removing, or changing the level of a heading, rebuild it by running this command from the top folder of the repository:
+The table of contents in `index.md` is generated from the `##` and `###` headings in the `Section*.md` files, and the same script writes the Previous / Contents / Next links at the bottom of each section.  Rebuild them after you add, rename, remove, or change the level of a heading, or add a section:
 
-> `python -I .claude/skills/rebuild-toc/build_toc.py`
+1. Save your changes to the section files.
+2. From the top folder of the repository, run:
 
-Only the text between the `<!-- TOC START -->` and `<!-- TOC END -->` comments in `index.md` is replaced, so the rest of that file can be edited by hand.  In Claude Code, you can also type `/rebuild-toc`.
+   > `python -I .claude/skills/rebuild-toc/build_toc.py`
+
+3. Click a few of the links in `index.md` to check them, then commit the changed files.
+
+The script only replaces the text between the `<!-- TOC START -->` / `<!-- TOC END -->` comments in `index.md` and the `<!-- NAV START -->` / `<!-- NAV END -->` comments in each section, so don't edit those parts by hand.  Everything else can be edited freely.
+
+The short names used in the navigation links are listed under `SHORT_TITLES` near the top of the script.  Edit them there, and add one for each new section.
+
+In Claude Code, you can also type `/rebuild-toc`.
 
 ## Building a Single PDF of All the Notes
 

@@ -439,12 +439,10 @@ plot_semilogx(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 8
 plot_semilogy(x^4, (x, 1, 15), gridlines="minor") + scatter_plot( [(2,16), (3, 81), (5, 625), (10, 10_000) ], facecolor='red')
 ```
 
+<!-- NAV START -->
 
+---
 
+[← Previous: CoCalc and Installing](Section2.md) | [Contents](index.md) | [Next: 3-D Plots →](Section4.md)
 
-
-
-
-
-
-
+<!-- NAV END -->

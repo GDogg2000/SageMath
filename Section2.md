@@ -98,4 +98,10 @@ From then on, any output that includes a `text/latex` version renders as math by
 
 If you only want this setting for this one project, put the same line in `.vscode/settings.json` in that folder instead of your user settings.
 
+<!-- NAV START -->
 
+---
+
+[← Previous: SageCell Basics](Section1.md) | [Contents](index.md) | [Next: Graphing →](Section3.md)
+
+<!-- NAV END -->

@@ -1,7 +1,8 @@
-"""Rebuild the table of contents in index.md from the headings in Section*.md.
+"""Rebuild the table of contents and navigation links.
 
-Only the text between the START and END markers is replaced, so anything else
-in index.md (title, introduction, demo links) can be edited by hand.
+The contents in index.md come from the headings in Section*.md, and each section
+gets Previous / Contents / Next links at the bottom.  Only the text between the
+START and END markers is replaced, so everything else can be edited by hand.
 """
 import re
 from pathlib import Path
@@ -12,6 +13,18 @@ INDEX = ROOT / "index.md"
 START = "<!-- TOC START -->"
 END = "<!-- TOC END -->"
 LEVELS = (2, 3)  # heading levels listed under each section
+NAV_START = "<!-- NAV START -->"
+NAV_END = "<!-- NAV END -->"
+# Names used in the navigation links.  A section not listed uses its full title.
+SHORT_TITLES = {
+    1: "SageCell Basics",
+    2: "CoCalc and Installing",
+    3: "Graphing",
+    4: "3-D Plots",
+    5: "Precalculus to Integral Calculus",
+    6: "Beyond Calculus II",
+    7: "Interactive Cells",
+}
 
 
 def slug(text):
@@ -38,9 +51,42 @@ def headings(path):
         yield len(match.group(1)), match.group(2), anchor
 
 
-def build():
+def section_files():
     files = [p for p in ROOT.glob("Section*.md") if re.fullmatch(r"Section\d+", p.stem)]
-    files.sort(key=lambda p: int(p.stem[len("Section"):]))
+    return sorted(files, key=lambda p: int(p.stem[len("Section"):]))
+
+
+def short_title(path):
+    number = int(path.stem[len("Section"):])
+    if number in SHORT_TITLES:
+        return SHORT_TITLES[number]
+    title = next((text for level, text, _ in headings(path) if level == 1), path.stem)
+    return re.sub(r"^Section \d+:\s*", "", title)
+
+
+def add_navigation(files):
+    """Put Previous / Contents / Next links at the bottom of each section."""
+    for i, path in enumerate(files):
+        links = []
+        if i > 0:
+            links.append(f"[← Previous: {short_title(files[i - 1])}]({files[i - 1].name})")
+        links.append("[Contents](index.md)")
+        if i + 1 < len(files):
+            links.append(f"[Next: {short_title(files[i + 1])} →]({files[i + 1].name})")
+
+        page = path.read_text(encoding="utf-8-sig")  # newlines become "\n"
+        body = re.sub(f"{NAV_START}.*?{NAV_END}", "", page, flags=re.S).rstrip()
+        if len(re.findall(r"(?m)^\s*(?:>\s*)?```", body)) % 2:
+            print(f"WARNING: {path.name} has an unclosed code block; links not added")
+            continue
+        new_page = f"{body}\n\n{NAV_START}\n\n---\n\n{' | '.join(links)}\n\n{NAV_END}\n"
+        if new_page != page:
+            path.write_text(new_page, encoding="utf-8", newline="\r\n")
+            print(f"{path.name}: navigation links updated")
+
+
+def build():
+    files = section_files()
     out = []
     for path in files:
         number = int(path.stem[len("Section"):])
@@ -72,6 +118,7 @@ def main():
     changed = new_page != page
     INDEX.write_text(new_page, encoding="utf-8", newline="\r\n")
     print("index.md updated" if changed else "index.md already up to date")
+    add_navigation(section_files())
 
 
 if __name__ == "__main__":

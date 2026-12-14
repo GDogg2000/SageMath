@@ -132,3 +132,10 @@ parametric_plot3d((cos(u), sin(v), cos(v)+sin(u)), (u,0,2*pi), (v,-pi,pi), color
 
 In the above example, we used `plot_points=[150,150]` to smooth the surface.  For `parametric_plot3d`, the default value is `plot_points=[40,40]`.
 
+<!-- NAV START -->
+
+---
+
+[← Previous: Graphing](Section3.md) | [Contents](index.md) | [Next: Precalculus to Integral Calculus →](Section5.md)
+
+<!-- NAV END -->

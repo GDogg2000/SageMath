@@ -642,11 +642,10 @@ The following is a list of useful online documentation, tutorials, and reference
 3.  [Gregory Bard's Sage Resources Page](http://www.gregory-bard.com/Sage.html) -- includes a link to a .pdf copy of his text along with links to many other useful sources.
 4.  [SDSU Sage Tutorial](https://mosullivan.sdsu.edu/Teaching/sdsu-sage-tutorial/index.html)
 
+<!-- NAV START -->
 
+---
 
- 
+[Contents](index.md) | [Next: CoCalc and Installing →](Section2.md)
 
-
-
-
-
+<!-- NAV END -->

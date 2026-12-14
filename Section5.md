@@ -512,3 +512,10 @@ When you execute the above program, it will display the equations of the curve a
 | :---: | :---: |
 | ![Donut shape formed by revolving a circle about the x-axis](./Images/Section5Images/section5_donutPlot1.png) | ![Donut shape formed by revolving a circle about the z-axis](./Images/Section5Images/section5_donutPlot2.png) |
 
+<!-- NAV START -->
+
+---
+
+[← Previous: 3-D Plots](Section4.md) | [Contents](index.md) | [Next: Beyond Calculus II →](Section6.md)
+
+<!-- NAV END -->
