@@ -1,6 +1,6 @@
 # SageMath Notes
 
-An introduction to using SageMath in college mathematics courses -- notes made during my sabbatical.  If you prefer, you can access a pdf version of this document [here](.\SageMathNotes.pdf).
+In the Fall of 2026, I embarked on a journey to learn enough about SageMath so that I could use it as a replacement to Maple, which I had lost access to.  Knowing how easy it is to forget things that one has learned, I decided to keep notes about what I learned for future reference.  I also tried to write in such a way so that someone else who doesn't know anything about SageMath could use these notes as a starting point.  If you prefer, you can access a pdf version of this document at [https://gdogg2000.github.io/SageMath/SageMathNotes.pdf](https://gdogg2000.github.io/SageMath/SageMathNotes.pdf).
 
 ## Contents
 
