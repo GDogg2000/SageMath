@@ -1,6 +1,6 @@
 # SageMath Notes
 
-During Fall Quarter 2026, I focused on learning enough about SageMath so that I could use it as a replacement for Maple, which I am no longer able to access. To help make it easier for me to retain this knowledge over time, I kept notes throughout the process. I also tried to write these notes in such a way to be useful to somebody with little to no familiarity with SageMath and wanted to learn how to use it. If you prefer, you can access a pdf version of this document at [https://gdogg2000.github.io/SageMath/SageMathNotes.pdf](https://gdogg2000.github.io/SageMath/SageMathNotes.pdf).
+During Fall Quarter 2026, I focused on learning enough about SageMath so that I could use it as a replacement for Maple, which I no longer have access to. To help make it easier for me to retain this knowledge over time, I made these notes throughout the process. I tried to write these notes in such a way to be useful to somebody with little to no familiarity with SageMath and wanted to learn how to use it. If you prefer, you can access a pdf version of this document at [https://gdogg2000.github.io/SageMath/SageMathNotes.pdf](https://gdogg2000.github.io/SageMath/SageMathNotes.pdf).
 
 ## Contents
 
